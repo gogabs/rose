@@ -158,4 +158,4 @@ No léxico, `'` marca a vogal tônica: `festa	f 'E s t 6`.
 
 ### Timbre além dos formantes (experimental)
 
-`python tools\timbre.py gravacoes\voz1 quartzo` gera três vozes para comparar: `quartzo_eq` (equalização de timbre medida: chave `eq freq dB Q` no perfil), `quartzo_pulso` (pulso glotal médio medido por filtragem inversa: chaves `pulso arquivo` e `pulso_mix`) e `quartzo_real` (ciclos glotais reais da gravação em sequência: `pulso_seq 1`). Os arquivos de pulso são tirados da gravação e ficam fora do Git.
+`python tools\timbre.py gravacoes\voz1 quartzo` gera três vozes para comparar (nos testes de ouvido a Quartzo original ganhou das três, então nenhuma vem no pacote): `quartzo_eq` (equalização de timbre medida: chave `eq freq dB Q` no perfil), `quartzo_pulso` (pulso glotal médio medido por filtragem inversa: chaves `pulso arquivo` e `pulso_mix`) e `quartzo_real` (ciclos glotais reais da gravação em sequência: `pulso_seq 1`). Os arquivos de pulso são tirados da gravação e ficam fora do Git.

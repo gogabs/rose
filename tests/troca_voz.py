@@ -13,7 +13,7 @@ def say(r):
     return out
 r = d.rose_new(os.path.abspath("data/pt-BR").encode(), ctypes.create_string_buffer(256), 256)
 d.rose_set_voice(r, b"quartzo"); a = say(r)
-d.rose_set_voice(r, b"quartzo_pulso"); b = say(r)
+d.rose_set_voice(r, b"jade"); b = say(r)
 d.rose_set_voice(r, b"quartzo"); c = say(r)
 ok = a == c and a != b
 print("troca de voz:", "OK" if ok else "FALHOU"); sys.exit(0 if ok else 1)

@@ -38,7 +38,7 @@ VOICE_NAMES = {
 	"ambar": "Âmbar",
 	"jade": "Jade",
 	"onix": "Ônix",
-	"quartzo": "Quartzo", "quartzo_eq": "Quartzo (timbre)", "quartzo_pulso": "Quartzo (pulso medido)", "quartzo_real": "Quartzo (pulso real)",
+	"quartzo": "Quartzo",
 }
 
 
