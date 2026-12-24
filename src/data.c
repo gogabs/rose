@@ -388,6 +388,9 @@ void klatt_cfg_default(klatt_cfg *k, prosody_cfg *p)
     k->f3ref = 2500;
     k->f5 = 4200; k->b5 = 300;
     k->p4 = 3400; k->p5 = 4400; k->p6 = 5300;
+    k->neq = 0;          /* sem isso a equalização da voz anterior ficava */
+    k->src_mix = 0;
+    k->src_seq = 0;
     p->pitch = 110;
     p->range = 1.0;
     p->tempo = 1.0;
