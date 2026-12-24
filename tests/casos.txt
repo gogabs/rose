@@ -450,3 +450,8 @@ bairro
 sair
 Julia e Antonio
 video
+
+# fim de sujeito longo antes do verbo
+A casa da minha avó fica perto do rio.
+O professor de matemática explicou a matéria de novo.
+Ele fica perto do rio.

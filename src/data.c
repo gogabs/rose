@@ -294,6 +294,8 @@ int data_load(rose_data *d, const char *dir, char *err, size_t errlen)
     load_kv(path, &d->vq, &d->nvq);
     snprintf(path, sizeof path, "%s/homografos.txt", dir);
     load_kv(path, &d->hg, &d->nhg);
+    snprintf(path, sizeof path, "%s/verbos.txt", dir);
+    load_kv(path, &d->vb, &d->nvb);
     snprintf(path, sizeof path, "%s/cjk.txt", dir);
     load_cjk(d, path);
     snprintf(path, sizeof path, "%s/abbrev.txt", dir);
@@ -490,6 +492,8 @@ void data_free(rose_data *d)
     free(d->vq);
     for (int i = 0; i < d->nhg; i++) { free(d->hg[i].k); free(d->hg[i].v); }
     free(d->hg);
+    for (int i = 0; i < d->nvb; i++) { free(d->vb[i].k); free(d->vb[i].v); }
+    free(d->vb);
     free(d->cjm);
     free(d->cjj);
     free(d->cjstr);

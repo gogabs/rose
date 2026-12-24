@@ -124,6 +124,21 @@ static void tag_range(phvec *ph, int a, int b, int t)
     for (int i = a; i < b; i++) ph->v[i].tag |= (unsigned char)t;
 }
 
+/* forma verbal conhecida ou terminação de verbo (verbos.txt) */
+static int verb_like(const rose_data *d, const char *w)
+{
+    if (kv_find(d->vb, d->nvb, w)) return 1;
+    size_t n = strlen(w);
+    for (int i = 0; i < d->nvb; i++) {
+        const char *k = d->vb[i].k;
+        if (k[0] != '-') continue;
+        size_t m = strlen(k + 1);
+        int stem = atoi(d->vb[i].v);
+        if (n >= m + (size_t)(stem > 0 ? stem : 2) && !strcmp(w + n - m, k + 1)) return 1;
+    }
+    return 0;
+}
+
 /* g2p da palavra e etiquetas para a prosódia. widx: posição na frase;
    pstart: começo da palavra anterior em ph (-1 se não houver). */
 static void add_word(rose *f, phvec *ph, const char *w, const char *prev, int widx, int *pstart)
@@ -136,6 +151,7 @@ static void add_word(rose *f, phvec *ph, const char *w, const char *prev, int wi
     if ((!strcmp(w, "e") || !strcmp(w, "ou")) && *pstart >= 0)
         tag_range(ph, *pstart, st, TAG_PRECONJ);
     if (widx > 0 && ph->n > st && in_words(CUES, w)) ph->v[st].tag |= TAG_CUE;
+    if (widx > 0 && ph->n > st && verb_like(&f->d, w)) ph->v[st].tag |= TAG_VERB;
     *pstart = st;
 }
 /* Texto -> segmentos (fonema, duração, F0), com pausa inicial curta. */

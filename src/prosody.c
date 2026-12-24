@@ -52,7 +52,7 @@ static int is_vow(const rose_data *d, const char *s)
 }
 
 /*
- * Grupos de entonação: frase longa sem pontuação se divide antes de palavras
+ * Grupos de entonação: o sujeito longo termina antes do primeiro verbo; frase\n * longa sem pontuação também se divide antes de palavras
  * como "que", "quando", "e", "para" (TAG_CUE), com pelo menos 7 sílabas
  * antes e 5 depois. Cada grupo recomeça a declinação um pouco mais baixo, e o
  * grupo que não é o último termina numa subida leve, como quem continua.
@@ -62,9 +62,25 @@ static int make_groups(const rose_data *d, const phvec *pv, int *grp)
 {
     int n = pv->n, total = 0;
     for (int i = 0; i < n; i++) total += is_vow(d, pv->v[i].s);
+    /* fim de sujeito longo: antes do primeiro verbo, com 5+ sílabas antes e
+       3+ depois ("A casa da minha avó | fica perto do rio") */
+    int verb_at = -1;
+    {
+        int sy = 0;
+        for (int i = 0; i < n; i++) {
+            if (pv->v[i].wstart && (pv->v[i].tag & TAG_VERB)) {
+                if (sy >= 5 && total - sy >= 3) verb_at = i;
+                break;
+            }
+            sy += is_vow(d, pv->v[i].s);
+        }
+    }
     int g = 0, since = 0, seen = 0;
     for (int i = 0; i < n; i++) {
-        if (pv->v[i].wstart && (pv->v[i].tag & TAG_CUE) && since >= 7 && total - seen >= 5) {
+        if (i == verb_at && g == 0) {
+            g++;
+            since = 0;
+        } else if (pv->v[i].wstart && (pv->v[i].tag & TAG_CUE) && since >= 7 && total - seen >= 5) {
             g++;
             since = 0;
         }

@@ -75,6 +75,7 @@ typedef struct {
     kv    *lex;  int nlex;
     kv    *vq;   int nvq;   /* vogais.txt: E/O tônico aberto ou fechado */
     kv    *hg;   int nhg;   /* homografos.txt: vogal tônica de verbo / de nome */
+    kv    *vb;   int nvb;   /* verbos.txt: formas e terminações (-ou) */
     struct cjkent *cjm; int ncjm;  /* cjk.txt: ideograma -> pinyin */
     struct cjkent *cjj; int ncjj;  /* ideograma -> leitura japonesa */
     char  *cjstr;                  /* leituras (texto do arquivo) */
@@ -102,6 +103,8 @@ typedef struct {
 #define TAG_PRECONJ 2
 /* começo de palavra onde uma frase longa pode se dividir (que, quando, e...) */
 #define TAG_CUE     4
+/* começo de palavra que parece verbo (verbos.txt): fim de sujeito longo antes dele */
+#define TAG_VERB    8
 
 typedef struct { ph_t *v; int n, cap; } phvec;
 void pv_push(phvec *p, const char *s, int stress);

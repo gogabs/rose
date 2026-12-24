@@ -418,3 +418,7 @@ bairro	bairro[b 'a j R u]
 sair	sair[s a 'i R]
 Julia e Antonio	júlia[Z 'u l j 6] e[j] antônio[a~ n t 'o~ n j u]
 video	vídeo[v 'i dZ j u]
+# fim de sujeito longo antes do verbo
+A casa da minha avó fica perto do rio.	a[a] casa[k 'a z 6] da[d a] minha[m 'i~ J] avó[a v 'O] fica[f 'i k 6] perto[p 'E R t u] do[d u] rio[R 'i u] |ponto
+O professor de matemática explicou a matéria de novo.	o[u] professor[p r o f e s 'o R] de[dZ i] matemática[m a t e m 'a tS i k 6] explicou[i s p l i k 'o w] a[a] matéria[m a t 'E r j 6] de[dZ i] novo[n 'o v u] |ponto
+Ele fica perto do rio.	ele['e l i] fica[f 'i k 6] perto[p 'E R t u] do[d u] rio[R 'i u] |ponto
