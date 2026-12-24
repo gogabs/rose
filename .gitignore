@@ -1,0 +1,8 @@
+build/
+__pycache__/
+*.pyc
+# gravações de voz pessoais e áudios gerados: ficam só na máquina
+gravacoes/
+amostras/
+*.wav
+*.flac

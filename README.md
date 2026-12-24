@@ -1,0 +1,149 @@
+# Rose
+
+Sintetizador de voz por formantes para leitores de tela (NVDA, SAPI5, Speech Dispatcher),
+pensado para ser leve como o eSpeak NG e soar mais humano. Rose = *Really Open Speech Engine*.
+
+Estado atual:
+- **front-end** pronto para testes (texto -> fonemas -> duração e entonação);
+- **síntese por formantes** (estilo Klatt) funcionando, sem nenhuma gravação: é a voz atual;
+- **driver do NVDA** (complemento `.nvda-addon`), com as vozes Âmbar, Jade, Ônix e Quartzo;
+- bateria de regressão (`tests/`) para cada mudança de pronúncia ou de som;
+- saída `.pho` do MBROLA e roteiro de gravação para um futuro motor de difones.
+
+## Compilar
+
+Windows (com [zig](https://ziglang.org) no PATH):
+
+```powershell
+.\build.ps1
+```
+
+Linux/macOS: `make`. Núcleo em C99 sem dependências.
+
+## Usar
+
+```powershell
+.\build\rose.exe -a "Olá, tudo bem?"                          # fala na hora (Windows)
+.\build\rose.exe -w saida.wav -r 200 -f texto.txt             # grava WAV, 2x mais rápido
+.\build\rose.exe -x "Paguei R$ 1.234,56 às 10h30."            # fonemas por palavra
+.\build\rose.exe "Você quer café?" > saida.pho                # .pho para o MBROLA
+```
+
+Opções: `-a` falar, `-w` WAV, `-o` saída .pho, `-f` entrada, `-d` pasta de dados,
+`-r` velocidade em %, `-p` tom em Hz, `-v` volume em %, `-l none|some|most|all`,
+`-m` mapa de fonemas MBROLA, `-V ambar|jade|onix|quartzo` voz, `-x` depuração.
+
+Também dá para ouvir o front-end com o MBROLA e uma voz br (licença só para uso não comercial):
+`rose "Olá" | mbrola br3 - saida.wav`.
+
+## NVDA
+
+```powershell
+.\nvda\build_addon.ps1      # -> build\rose-<versão>.nvda-addon
+```
+
+Abra o arquivo gerado com o NVDA rodando para instalar; depois escolha **Rose** em
+Preferências > Configurações > Fala. O complemento traz a DLL de 64 bits (NVDA 2026.1 em
+diante) e a de 32 bits (anteriores). Velocidade, reforço de velocidade, tom, entonação,
+volume e voz seguem os controles do NVDA; a pontuação fica a cargo do próprio NVDA.
+O áudio sai frase a frase enquanto é gerado e para na hora ao interromper.
+
+Para testar o driver sem o NVDA (módulos falsos, DLL de verdade):
+`python nvda\test_driver.py build\addon\synthDrivers`.
+
+## Testes
+
+```powershell
+python tests\run_tests.py              # compara com o esperado
+python tests\run_tests.py --atualizar  # regrava o esperado, depois de revisar as mudanças
+```
+
+[tests/casos.txt](tests/casos.txt) tem os casos por categoria; [tests/regressao.tsv](tests/regressao.tsv)
+guarda a transcrição esperada de cada um. Além da transcrição, cada caso é sintetizado nas
+quatro vozes e em três velocidades, conferindo se há som, se o pico não estoura e se o áudio
+não trava. Leva uns 8 segundos.
+
+## Ajustar a voz
+
+Cada voz é um perfil em `data/pt-BR/voices/<nome>.txt` (tom, faixa de entonação,
+fração aberta, inclinação, sopro, formantes altos) que aponta para uma tabela de
+formantes por fonema: [klatt.txt](data/pt-BR/klatt.txt) para a Âmbar e a Ônix,
+[klatt-jade.txt](data/pt-BR/klatt-jade.txt) para a Jade e
+[klatt-quartzo.txt](data/pt-BR/klatt-quartzo.txt) para a Quartzo. Tudo editável sem
+recompilar; uma voz nova é só um par de arquivos. Para ver o que mudou:
+
+```powershell
+.\build\rose.exe -w t.wav "a sacha"; .\build\rose.exe -o t.pho "a sacha"
+python tools\spectrogram.py t.wav t.png t.pho   # espectrograma + nível de cada fonema
+```
+
+A fonte glotal, os ganhos e as transições ficam em [src/klatt.c](src/klatt.c).
+
+Chaves extras do perfil: `rd` (qualidade da fonte LF; 0 = fonte antiga), `f3ref`
+(F4/F5 acompanham o F3 a partir daqui), `tempo` (ritmo próprio da voz, multiplica a
+velocidade) e `micro` (força da subida/descida de tom depois de consoantes).
+
+### Voz a partir de uma gravação
+
+[docs/GRAVACAO-FORMANTES.md](docs/GRAVACAO-FORMANTES.md) tem o roteiro (38 falas, ~4 min).
+`tools/split_rec.py` separa a gravação contínua; `tools/measure_voice.py` mede vogais,
+tom, faixa de entonação, ritmo e microentonação, e gera `klatt-<nome>.txt` e
+`voices/<nome>.txt`. As nasais e o F3 das vogais posteriores são corrigidos porque o LPC
+mede mal; os loci das consoantes são só informativos (o sopro de p/t/k encobre o começo
+da vogal).
+
+### Palavras de grafia igual
+
+[data/pt-BR/homografos.txt](data/pt-BR/homografos.txt): vogal tônica de verbo e de nome
+(`gosto  O  o`). A palavra anterior decide: "eu gosto" é verbo, "o gosto" é nome.
+
+### Outros alfabetos
+
+[src/translit.c](src/translit.c) translitera grego e cirílico para uma grafia que as regras
+do português leem bem (Москва → Moskva, Ελλάδα → Elláda). Alfabetos sem transliteração são
+anunciados ("texto em árabe") em vez de ficarem em silêncio. Letras latinas de outras línguas
+(ñ, ß, ø, ł, š, č...) são convertidas em [src/g2p.c](src/g2p.c).
+
+### E/O abertos e fechados
+
+[data/pt-BR/vogais.txt](data/pt-BR/vogais.txt) diz se o E/O tônico sem acento é aberto ou
+fechado, por terminação (`-osa aberta`) ou palavra inteira (`pode aberta`). Foi gerado
+comparando 50 mil palavras frequentes com a saída do eSpeak NG (usado só como referência;
+nenhum arquivo dele entra no projeto), com correções manuais onde ele erra:
+
+```powershell
+python tools\cmp_eo.py pt_br_50k.txt build\rose.exe data\pt-BR 50000 diff.tsv   # mede
+python tools\make_vogais.py diff.tsv.all data\pt-BR\vogais.txt resid.tsv        # gera
+```
+
+Se a voz usar nomes de fonemas diferentes, ajuste `data/voices/mbrola-br.map` e passe com `-m`.
+
+## Estrutura
+
+| caminho | o que é |
+|---|---|
+| `src/normalize.c` | números, datas, horas, moeda, %, ordinais, siglas, abreviações, símbolos |
+| `src/g2p.c` | regras de pronúncia do pt-BR: sílabas, tônica, ditongos, nasais, alofones |
+| `src/prosody.c` | duração e entonação (declarativa, pergunta sim/não e com palavra interrogativa, exclamação, listas, grupos em frases longas) |
+| `src/klatt.c` | regras de transição e sintetizador de formantes |
+| `data/pt-BR/klatt.txt` | alvos de formantes e amplitudes de cada fonema |
+| `data/pt-BR/symbols.txt` | **tabela de símbolos editável**, com níveis de pontuação do NVDA |
+| `data/pt-BR/lexicon.txt` | exceções de pronúncia (vogais abertas, x com som de ks...) |
+| `data/pt-BR/abbrev.txt` | abreviações e siglas lidas como palavra (USP, ONG) |
+| `data/pt-BR/homografos.txt` | vogal tônica de verbo x nome (eu gosto / o gosto) |
+| `nvda/` | driver do NVDA e script do complemento |
+| `tests/` | bateria de regressão |
+| `data/pt-BR/phonemes.txt` | inventário de fonemas e durações |
+| `tools/gen_corpus.py` | gera o roteiro de gravação dos difones |
+| `docs/GRAVACAO.md` | como gravar |
+
+Todos os dados são texto UTF-8: dá para corrigir uma pronúncia ou o nome de um símbolo
+sem recompilar.
+
+## Fonemas (SAMPA)
+
+Vogais `a 6 e E i o O u`, nasais `a~ e~ i~ o~ u~`, semivogais `j w j~ w~`,
+oclusivas `p b t d k g`, africadas `tS dZ`, fricativas `f v s z S Z`, nasais `m n J`,
+laterais `l L`, tepe `r`, erre forte `R`, pausa `_`.
+
+No léxico, `'` marca a vogal tônica: `festa	f 'E s t 6`.

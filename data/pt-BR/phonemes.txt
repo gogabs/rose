@@ -1,0 +1,47 @@
+# Inventário de fonemas do português do Brasil (SAMPA)
+# símbolo  classe  sonoro  duração_ms (velocidade normal, átona)
+#
+# classes: pause vowel nvowel glide stop affricate fricative nasal liquid tap rhotic
+_    pause      0  0
+a    vowel      1  95
+6    vowel      1  60
+e    vowel      1  90
+E    vowel      1  100
+i    vowel      1  80
+# I: i curto de apoio entre consoantes (advogado, ritmo), inserido pelas regras
+I    vowel      1  38
+o    vowel      1  90
+O    vowel      1  100
+u    vowel      1  80
+a~   nvowel     1  105
+e~   nvowel     1  100
+i~   nvowel     1  95
+o~   nvowel     1  100
+u~   nvowel     1  95
+j    glide      1  45
+w    glide      1  45
+j~   glide      1  50
+w~   glide      1  50
+p    stop       0  80
+b    stop       1  60
+t    stop       0  75
+d    stop       1  55
+k    stop       0  80
+g    stop       1  60
+tS   affricate  0  85
+dZ   affricate  1  75
+f    fricative  0  90
+v    fricative  1  70
+s    fricative  0  85
+z    fricative  1  75
+S    fricative  0  90
+Z    fricative  1  80
+m    nasal      1  65
+n    nasal      1  60
+J    nasal      1  85
+# N: murmúrio nasal velar entre vogal nasal e k/g (cinco, cinquenta), inserido pelas regras
+N    nasal      1  60
+l    liquid     1  60
+L    liquid     1  85
+r    tap        1  30
+R    rhotic     0  75

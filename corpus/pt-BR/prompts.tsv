@@ -1,0 +1,970 @@
+id	fonemas	leitura	difones
+0001	a p a	A-pa	_-a a-p p-a a-_
+0002	e p a	Ê-pa	_-e e-p
+0003	E p a	É-pa	_-E E-p
+0004	i p a	I-pa	_-i i-p
+0005	o p a	Ô-pa	_-o o-p
+0006	O p a	Ó-pa	_-O O-p
+0007	u p a	U-pa	_-u u-p
+0008	a~ p a	Ã-pa	_-a~ a~-p
+0009	e~ p a	Ẽ-pa	_-e~ e~-p
+0010	i~ p a	Ĩ-pa	_-i~ i~-p
+0011	o~ p a	Õ-pa	_-o~ o~-p
+0012	u~ p a	Ũ-pa	_-u~ u~-p
+0013	j a p a	IA-pa	_-j j-a
+0014	w a p a	UA-pa	_-w w-a
+0015	p a	PA	_-p
+0016	b a	BA	_-b b-a
+0017	t a	TA	_-t t-a
+0018	d a	DA	_-d d-a
+0019	k a	KA	_-k k-a
+0020	g a	GA	_-g g-a
+0021	tS i	TCHI	_-tS tS-i i-_
+0022	f a	FA	_-f f-a
+0023	v a	VA	_-v v-a
+0024	s a	SSA	_-s s-a
+0025	z a	ZA	_-z z-a
+0026	S a	XA	_-S S-a
+0027	Z a	JA	_-Z Z-a
+0028	m a	MA	_-m m-a
+0029	n a	NA	_-n n-a
+0030	N a	NA	_-N
+0031	l a	LA	_-l l-a
+0032	R a	RRA	_-R R-a
+0033	p a a p a	pa-A-pa	a-a
+0034	p a e p a	pa-Ê-pa	a-e
+0035	p a E p a	pa-É-pa	a-E
+0036	p a i p a	pa-I-pa	a-i
+0037	p a o p a	pa-Ô-pa	a-o
+0038	p a O p a	pa-Ó-pa	a-O
+0039	p a u p a	pa-U-pa	a-u
+0040	p a 6 p a	PA-a-pa	a-6 6-p
+0041	p a a~ p a	pa-Ã-pa	a-a~
+0042	p a e~ p a	pa-Ẽ-pa	a-e~
+0043	p a i~ p a	pa-Ĩ-pa	a-i~
+0044	p a o~ p a	pa-Õ-pa	a-o~
+0045	p a u~ p a	pa-Ũ-pa	a-u~
+0046	p a j p a	PAI-pa	a-j j-p
+0047	p a w p a	PAU-pa	a-w w-p
+0048	p a b a	pa-BA	a-b
+0049	p a t a	pa-TA	a-t
+0050	p a d a	pa-DA	a-d
+0051	p a k a	pa-KA	a-k
+0052	p a g a	pa-GA	a-g
+0053	p a tS i	pa-TCHI	a-tS
+0054	p a dZ i	pa-DJI	a-dZ dZ-i
+0055	p a f a	pa-FA	a-f
+0056	p a v a	pa-VA	a-v
+0057	p a s a	pa-SSA	a-s
+0058	p a z a	pa-ZA	a-z
+0059	p a S a	pa-XA	a-S
+0060	p a Z a	pa-JA	a-Z
+0061	p a m a	pa-MA	a-m
+0062	p a n a	pa-NA	a-n
+0063	p a J a	pa-NHA	a-J J-a
+0064	p a l a	pa-LA	a-l
+0065	p a L a	pa-LHA	a-L L-a
+0066	p a r a	pa-RA	a-r r-a
+0067	p a R a	pa-RRA	a-R
+0068	p e	PÊ	p-e e-_
+0069	p e a p a	pê-A-pa	e-a
+0070	p e e p a	pê-Ê-pa	e-e
+0071	p e E p a	pê-É-pa	e-E
+0072	p e i p a	pê-I-pa	e-i
+0073	p e o p a	pê-Ô-pa	e-o
+0074	p e O p a	pê-Ó-pa	e-O
+0075	p e u p a	pê-U-pa	e-u
+0076	p e 6 p a	PÊ-a-pa	e-6
+0077	p e a~ p a	pê-Ã-pa	e-a~
+0078	p e e~ p a	pê-Ẽ-pa	e-e~
+0079	p e i~ p a	pê-Ĩ-pa	e-i~
+0080	p e o~ p a	pê-Õ-pa	e-o~
+0081	p e u~ p a	pê-Ũ-pa	e-u~
+0082	p e j p a	PÊI-pa	e-j
+0083	p e w p a	PÊU-pa	e-w
+0084	p e b a	pê-BA	e-b
+0085	p e t a	pê-TA	e-t
+0086	p e d a	pê-DA	e-d
+0087	p e k a	pê-KA	e-k
+0088	p e g a	pê-GA	e-g
+0089	p e tS i	pê-TCHI	e-tS
+0090	p e dZ i	pê-DJI	e-dZ
+0091	p e f a	pê-FA	e-f
+0092	p e v a	pê-VA	e-v
+0093	p e s a	pê-SSA	e-s
+0094	p e z a	pê-ZA	e-z
+0095	p e S a	pê-XA	e-S
+0096	p e Z a	pê-JA	e-Z
+0097	p e m a	pê-MA	e-m
+0098	p e n a	pê-NA	e-n
+0099	p e J a	pê-NHA	e-J
+0100	p e l a	pê-LA	e-l
+0101	p e L a	pê-LHA	e-L
+0102	p e r a	pê-RA	e-r
+0103	p e R a	pê-RRA	e-R
+0104	p E	PÉ	p-E E-_
+0105	p E a p a	pé-A-pa	E-a
+0106	p E e p a	pé-Ê-pa	E-e
+0107	p E E p a	pé-É-pa	E-E
+0108	p E i p a	pé-I-pa	E-i
+0109	p E o p a	pé-Ô-pa	E-o
+0110	p E O p a	pé-Ó-pa	E-O
+0111	p E u p a	pé-U-pa	E-u
+0112	p E 6 p a	PÉ-a-pa	E-6
+0113	p E a~ p a	pé-Ã-pa	E-a~
+0114	p E e~ p a	pé-Ẽ-pa	E-e~
+0115	p E i~ p a	pé-Ĩ-pa	E-i~
+0116	p E o~ p a	pé-Õ-pa	E-o~
+0117	p E u~ p a	pé-Ũ-pa	E-u~
+0118	p E j p a	PÉI-pa	E-j
+0119	p E w p a	PÉU-pa	E-w
+0120	p E b a	pé-BA	E-b
+0121	p E t a	pé-TA	E-t
+0122	p E d a	pé-DA	E-d
+0123	p E k a	pé-KA	E-k
+0124	p E g a	pé-GA	E-g
+0125	p E tS i	pé-TCHI	E-tS
+0126	p E dZ i	pé-DJI	E-dZ
+0127	p E f a	pé-FA	E-f
+0128	p E v a	pé-VA	E-v
+0129	p E s a	pé-SSA	E-s
+0130	p E z a	pé-ZA	E-z
+0131	p E S a	pé-XA	E-S
+0132	p E Z a	pé-JA	E-Z
+0133	p E m a	pé-MA	E-m
+0134	p E n a	pé-NA	E-n
+0135	p E J a	pé-NHA	E-J
+0136	p E l a	pé-LA	E-l
+0137	p E L a	pé-LHA	E-L
+0138	p E r a	pé-RA	E-r
+0139	p E R a	pé-RRA	E-R
+0140	p i a p a	pi-A-pa	p-i i-a
+0141	p i e p a	pi-Ê-pa	i-e
+0142	p i E p a	pi-É-pa	i-E
+0143	p i i p a	pi-I-pa	i-i
+0144	p i o p a	pi-Ô-pa	i-o
+0145	p i O p a	pi-Ó-pa	i-O
+0146	p i u p a	pi-U-pa	i-u
+0147	p i 6 p a	PI-a-pa	i-6
+0148	p i a~ p a	pi-Ã-pa	i-a~
+0149	p i e~ p a	pi-Ẽ-pa	i-e~
+0150	p i i~ p a	pi-Ĩ-pa	i-i~
+0151	p i o~ p a	pi-Õ-pa	i-o~
+0152	p i u~ p a	pi-Ũ-pa	i-u~
+0153	p i j p a	PII-pa	i-j
+0154	p i w p a	PIU-pa	i-w
+0155	p i b a	pi-BA	i-b
+0156	p i t a	pi-TA	i-t
+0157	p i d a	pi-DA	i-d
+0158	p i k a	pi-KA	i-k
+0159	p i g a	pi-GA	i-g
+0160	p i tS i	pi-TCHI	i-tS
+0161	p i dZ i	pi-DJI	i-dZ
+0162	p i f a	pi-FA	i-f
+0163	p i v a	pi-VA	i-v
+0164	p i s a	pi-SSA	i-s
+0165	p i z a	pi-ZA	i-z
+0166	p i S a	pi-XA	i-S
+0167	p i Z a	pi-JA	i-Z
+0168	p i m a	pi-MA	i-m
+0169	p i n a	pi-NA	i-n
+0170	p i J a	pi-NHA	i-J
+0171	p i l a	pi-LA	i-l
+0172	p i L a	pi-LHA	i-L
+0173	p i r a	pi-RA	i-r
+0174	p i R a	pi-RRA	i-R
+0175	p o	PÔ	p-o o-_
+0176	p o a p a	pô-A-pa	o-a
+0177	p o e p a	pô-Ê-pa	o-e
+0178	p o E p a	pô-É-pa	o-E
+0179	p o i p a	pô-I-pa	o-i
+0180	p o o p a	pô-Ô-pa	o-o
+0181	p o O p a	pô-Ó-pa	o-O
+0182	p o u p a	pô-U-pa	o-u
+0183	p o 6 p a	PÔ-a-pa	o-6
+0184	p o a~ p a	pô-Ã-pa	o-a~
+0185	p o e~ p a	pô-Ẽ-pa	o-e~
+0186	p o i~ p a	pô-Ĩ-pa	o-i~
+0187	p o o~ p a	pô-Õ-pa	o-o~
+0188	p o u~ p a	pô-Ũ-pa	o-u~
+0189	p o j p a	PÔI-pa	o-j
+0190	p o w p a	PÔU-pa	o-w
+0191	p o b a	pô-BA	o-b
+0192	p o t a	pô-TA	o-t
+0193	p o d a	pô-DA	o-d
+0194	p o k a	pô-KA	o-k
+0195	p o g a	pô-GA	o-g
+0196	p o tS i	pô-TCHI	o-tS
+0197	p o dZ i	pô-DJI	o-dZ
+0198	p o f a	pô-FA	o-f
+0199	p o v a	pô-VA	o-v
+0200	p o s a	pô-SSA	o-s
+0201	p o z a	pô-ZA	o-z
+0202	p o S a	pô-XA	o-S
+0203	p o Z a	pô-JA	o-Z
+0204	p o m a	pô-MA	o-m
+0205	p o n a	pô-NA	o-n
+0206	p o J a	pô-NHA	o-J
+0207	p o l a	pô-LA	o-l
+0208	p o L a	pô-LHA	o-L
+0209	p o r a	pô-RA	o-r
+0210	p o R a	pô-RRA	o-R
+0211	p O	PÓ	p-O O-_
+0212	p O a p a	pó-A-pa	O-a
+0213	p O e p a	pó-Ê-pa	O-e
+0214	p O E p a	pó-É-pa	O-E
+0215	p O i p a	pó-I-pa	O-i
+0216	p O o p a	pó-Ô-pa	O-o
+0217	p O O p a	pó-Ó-pa	O-O
+0218	p O u p a	pó-U-pa	O-u
+0219	p O 6 p a	PÓ-a-pa	O-6
+0220	p O a~ p a	pó-Ã-pa	O-a~
+0221	p O e~ p a	pó-Ẽ-pa	O-e~
+0222	p O i~ p a	pó-Ĩ-pa	O-i~
+0223	p O o~ p a	pó-Õ-pa	O-o~
+0224	p O u~ p a	pó-Ũ-pa	O-u~
+0225	p O j p a	PÓI-pa	O-j
+0226	p O w p a	PÓU-pa	O-w
+0227	p O b a	pó-BA	O-b
+0228	p O t a	pó-TA	O-t
+0229	p O d a	pó-DA	O-d
+0230	p O k a	pó-KA	O-k
+0231	p O g a	pó-GA	O-g
+0232	p O tS i	pó-TCHI	O-tS
+0233	p O dZ i	pó-DJI	O-dZ
+0234	p O f a	pó-FA	O-f
+0235	p O v a	pó-VA	O-v
+0236	p O s a	pó-SSA	O-s
+0237	p O z a	pó-ZA	O-z
+0238	p O S a	pó-XA	O-S
+0239	p O Z a	pó-JA	O-Z
+0240	p O m a	pó-MA	O-m
+0241	p O n a	pó-NA	O-n
+0242	p O J a	pó-NHA	O-J
+0243	p O l a	pó-LA	O-l
+0244	p O L a	pó-LHA	O-L
+0245	p O r a	pó-RA	O-r
+0246	p O R a	pó-RRA	O-R
+0247	p u	PU	p-u u-_
+0248	p u a p a	pu-A-pa	u-a
+0249	p u e p a	pu-Ê-pa	u-e
+0250	p u E p a	pu-É-pa	u-E
+0251	p u i p a	pu-I-pa	u-i
+0252	p u o p a	pu-Ô-pa	u-o
+0253	p u O p a	pu-Ó-pa	u-O
+0254	p u u p a	pu-U-pa	u-u
+0255	p u 6 p a	PU-a-pa	u-6
+0256	p u a~ p a	pu-Ã-pa	u-a~
+0257	p u e~ p a	pu-Ẽ-pa	u-e~
+0258	p u i~ p a	pu-Ĩ-pa	u-i~
+0259	p u o~ p a	pu-Õ-pa	u-o~
+0260	p u u~ p a	pu-Ũ-pa	u-u~
+0261	p u j p a	PUI-pa	u-j
+0262	p u w p a	PUU-pa	u-w
+0263	p u b a	pu-BA	u-b
+0264	p u t a	pu-TA	u-t
+0265	p u d a	pu-DA	u-d
+0266	p u k a	pu-KA	u-k
+0267	p u g a	pu-GA	u-g
+0268	p u tS i	pu-TCHI	u-tS
+0269	p u dZ i	pu-DJI	u-dZ
+0270	p u f a	pu-FA	u-f
+0271	p u v a	pu-VA	u-v
+0272	p u s a	pu-SSA	u-s
+0273	p u z a	pu-ZA	u-z
+0274	p u S a	pu-XA	u-S
+0275	p u Z a	pu-JA	u-Z
+0276	p u m a	pu-MA	u-m
+0277	p u n a	pu-NA	u-n
+0278	p u J a	pu-NHA	u-J
+0279	p u l a	pu-LA	u-l
+0280	p u L a	pu-LHA	u-L
+0281	p u r a	pu-RA	u-r
+0282	p u R a	pu-RRA	u-R
+0283	p a p 6	PA-pa	p-6 6-_
+0284	p a p 6 a p a	PA-pa-a-pa	6-a
+0285	p a p 6 e p a	PA-pa-ê-pa	6-e
+0286	p a p 6 E p a	PA-pa-é-pa	6-E
+0287	p a p 6 i p a	PA-pa-i-pa	6-i
+0288	p a p 6 o p a	PA-pa-ô-pa	6-o
+0289	p a p 6 O p a	PA-pa-ó-pa	6-O
+0290	p a p 6 u p a	PA-pa-u-pa	6-u
+0291	p a p 6 6 p a	PA-pa-a-pa	6-6
+0292	p a p 6 a~ p a	PA-pa-ã-pa	6-a~
+0293	p a p 6 e~ p a	PA-pa-ẽ-pa	6-e~
+0294	p a p 6 i~ p a	PA-pa-ĩ-pa	6-i~
+0295	p a p 6 o~ p a	PA-pa-õ-pa	6-o~
+0296	p a p 6 u~ p a	PA-pa-ũ-pa	6-u~
+0297	p a p 6 j p a	PA-pai-pa	6-j
+0298	p a p 6 w p a	PA-pau-pa	6-w
+0299	p a p 6 b a	PA-pa-ba	6-b
+0300	p a p 6 t a	PA-pa-ta	6-t
+0301	p a p 6 d a	PA-pa-da	6-d
+0302	p a p 6 k a	PA-pa-ka	6-k
+0303	p a p 6 g a	PA-pa-ga	6-g
+0304	p a p 6 tS i	PA-pa-tchi	6-tS
+0305	p a p 6 dZ i	PA-pa-dji	6-dZ
+0306	p a p 6 f a	PA-pa-fa	6-f
+0307	p a p 6 v a	PA-pa-va	6-v
+0308	p a p 6 s a	PA-pa-ssa	6-s
+0309	p a p 6 z a	PA-pa-za	6-z
+0310	p a p 6 S a	PA-pa-xa	6-S
+0311	p a p 6 Z a	PA-pa-ja	6-Z
+0312	p a p 6 m a	PA-pa-ma	6-m
+0313	p a p 6 n a	PA-pa-na	6-n
+0314	p a p 6 J a	PA-pa-nha	6-J
+0315	p a p 6 l a	PA-pa-la	6-l
+0316	p a p 6 L a	PA-pa-lha	6-L
+0317	p a p 6 r a	PA-pa-ra	6-r
+0318	p a p 6 R a	PA-pa-rra	6-R
+0319	p a~	PÃ	p-a~ a~-_
+0320	p a~ a p a	pã-A-pa	a~-a
+0321	p a~ e p a	pã-Ê-pa	a~-e
+0322	p a~ E p a	pã-É-pa	a~-E
+0323	p a~ i p a	pã-I-pa	a~-i
+0324	p a~ o p a	pã-Ô-pa	a~-o
+0325	p a~ O p a	pã-Ó-pa	a~-O
+0326	p a~ u p a	pã-U-pa	a~-u
+0327	p a~ 6 p a	PÃ-a-pa	a~-6
+0328	p a~ a~ p a	pã-Ã-pa	a~-a~
+0329	p a~ e~ p a	pã-Ẽ-pa	a~-e~
+0330	p a~ i~ p a	pã-Ĩ-pa	a~-i~
+0331	p a~ o~ p a	pã-Õ-pa	a~-o~
+0332	p a~ u~ p a	pã-Ũ-pa	a~-u~
+0333	p a~ j~ p a	PÃI-pa	a~-j~ j~-p
+0334	p a~ w~ p a	PÃO-pa	a~-w~ w~-p
+0335	p a~ b a	pã-BA	a~-b
+0336	p a~ t a	pã-TA	a~-t
+0337	p a~ d a	pã-DA	a~-d
+0338	p a~ k a	pã-KA	a~-k
+0339	p a~ g a	pã-GA	a~-g
+0340	p a~ tS i	pã-TCHI	a~-tS
+0341	p a~ dZ i	pã-DJI	a~-dZ
+0342	p a~ f a	pã-FA	a~-f
+0343	p a~ v a	pã-VA	a~-v
+0344	p a~ s a	pã-SSA	a~-s
+0345	p a~ z a	pã-ZA	a~-z
+0346	p a~ S a	pã-XA	a~-S
+0347	p a~ Z a	pã-JA	a~-Z
+0348	p a~ m a	pã-MA	a~-m
+0349	p a~ n a	pã-NA	a~-n
+0350	p a~ J a	pã-NHA	a~-J
+0351	p a~ N a	pã-NA	a~-N
+0352	p a~ l a	pã-LA	a~-l
+0353	p a~ L a	pã-LHA	a~-L
+0354	p a~ r a	pã-RA	a~-r
+0355	p a~ R a	pã-RRA	a~-R
+0356	p e~	PẼ	p-e~ e~-_
+0357	p e~ a p a	pẽ-A-pa	e~-a
+0358	p e~ e p a	pẽ-Ê-pa	e~-e
+0359	p e~ E p a	pẽ-É-pa	e~-E
+0360	p e~ i p a	pẽ-I-pa	e~-i
+0361	p e~ o p a	pẽ-Ô-pa	e~-o
+0362	p e~ O p a	pẽ-Ó-pa	e~-O
+0363	p e~ u p a	pẽ-U-pa	e~-u
+0364	p e~ 6 p a	PẼ-a-pa	e~-6
+0365	p e~ a~ p a	pẽ-Ã-pa	e~-a~
+0366	p e~ e~ p a	pẽ-Ẽ-pa	e~-e~
+0367	p e~ i~ p a	pẽ-Ĩ-pa	e~-i~
+0368	p e~ o~ p a	pẽ-Õ-pa	e~-o~
+0369	p e~ u~ p a	pẽ-Ũ-pa	e~-u~
+0370	p e~ j~ p a	PẼI-pa	e~-j~
+0371	p e~ w~ p a	PẼO-pa	e~-w~
+0372	p e~ b a	pẽ-BA	e~-b
+0373	p e~ t a	pẽ-TA	e~-t
+0374	p e~ d a	pẽ-DA	e~-d
+0375	p e~ k a	pẽ-KA	e~-k
+0376	p e~ g a	pẽ-GA	e~-g
+0377	p e~ tS i	pẽ-TCHI	e~-tS
+0378	p e~ dZ i	pẽ-DJI	e~-dZ
+0379	p e~ f a	pẽ-FA	e~-f
+0380	p e~ v a	pẽ-VA	e~-v
+0381	p e~ s a	pẽ-SSA	e~-s
+0382	p e~ z a	pẽ-ZA	e~-z
+0383	p e~ S a	pẽ-XA	e~-S
+0384	p e~ Z a	pẽ-JA	e~-Z
+0385	p e~ m a	pẽ-MA	e~-m
+0386	p e~ n a	pẽ-NA	e~-n
+0387	p e~ J a	pẽ-NHA	e~-J
+0388	p e~ N a	pẽ-NA	e~-N
+0389	p e~ l a	pẽ-LA	e~-l
+0390	p e~ L a	pẽ-LHA	e~-L
+0391	p e~ r a	pẽ-RA	e~-r
+0392	p e~ R a	pẽ-RRA	e~-R
+0393	p i~	PĨ	p-i~ i~-_
+0394	p i~ a p a	pĩ-A-pa	i~-a
+0395	p i~ e p a	pĩ-Ê-pa	i~-e
+0396	p i~ E p a	pĩ-É-pa	i~-E
+0397	p i~ i p a	pĩ-I-pa	i~-i
+0398	p i~ o p a	pĩ-Ô-pa	i~-o
+0399	p i~ O p a	pĩ-Ó-pa	i~-O
+0400	p i~ u p a	pĩ-U-pa	i~-u
+0401	p i~ 6 p a	PĨ-a-pa	i~-6
+0402	p i~ a~ p a	pĩ-Ã-pa	i~-a~
+0403	p i~ e~ p a	pĩ-Ẽ-pa	i~-e~
+0404	p i~ i~ p a	pĩ-Ĩ-pa	i~-i~
+0405	p i~ o~ p a	pĩ-Õ-pa	i~-o~
+0406	p i~ u~ p a	pĩ-Ũ-pa	i~-u~
+0407	p i~ j~ p a	PĨI-pa	i~-j~
+0408	p i~ w~ p a	PĨO-pa	i~-w~
+0409	p i~ b a	pĩ-BA	i~-b
+0410	p i~ t a	pĩ-TA	i~-t
+0411	p i~ d a	pĩ-DA	i~-d
+0412	p i~ k a	pĩ-KA	i~-k
+0413	p i~ g a	pĩ-GA	i~-g
+0414	p i~ tS i	pĩ-TCHI	i~-tS
+0415	p i~ dZ i	pĩ-DJI	i~-dZ
+0416	p i~ f a	pĩ-FA	i~-f
+0417	p i~ v a	pĩ-VA	i~-v
+0418	p i~ s a	pĩ-SSA	i~-s
+0419	p i~ z a	pĩ-ZA	i~-z
+0420	p i~ S a	pĩ-XA	i~-S
+0421	p i~ Z a	pĩ-JA	i~-Z
+0422	p i~ m a	pĩ-MA	i~-m
+0423	p i~ n a	pĩ-NA	i~-n
+0424	p i~ J a	pĩ-NHA	i~-J
+0425	p i~ N a	pĩ-NA	i~-N
+0426	p i~ l a	pĩ-LA	i~-l
+0427	p i~ L a	pĩ-LHA	i~-L
+0428	p i~ r a	pĩ-RA	i~-r
+0429	p i~ R a	pĩ-RRA	i~-R
+0430	p o~	PÕ	p-o~ o~-_
+0431	p o~ a p a	põ-A-pa	o~-a
+0432	p o~ e p a	põ-Ê-pa	o~-e
+0433	p o~ E p a	põ-É-pa	o~-E
+0434	p o~ i p a	põ-I-pa	o~-i
+0435	p o~ o p a	põ-Ô-pa	o~-o
+0436	p o~ O p a	põ-Ó-pa	o~-O
+0437	p o~ u p a	põ-U-pa	o~-u
+0438	p o~ 6 p a	PÕ-a-pa	o~-6
+0439	p o~ a~ p a	põ-Ã-pa	o~-a~
+0440	p o~ e~ p a	põ-Ẽ-pa	o~-e~
+0441	p o~ i~ p a	põ-Ĩ-pa	o~-i~
+0442	p o~ o~ p a	põ-Õ-pa	o~-o~
+0443	p o~ u~ p a	põ-Ũ-pa	o~-u~
+0444	p o~ j~ p a	PÕI-pa	o~-j~
+0445	p o~ w~ p a	PÕO-pa	o~-w~
+0446	p o~ b a	põ-BA	o~-b
+0447	p o~ t a	põ-TA	o~-t
+0448	p o~ d a	põ-DA	o~-d
+0449	p o~ k a	põ-KA	o~-k
+0450	p o~ g a	põ-GA	o~-g
+0451	p o~ tS i	põ-TCHI	o~-tS
+0452	p o~ dZ i	põ-DJI	o~-dZ
+0453	p o~ f a	põ-FA	o~-f
+0454	p o~ v a	põ-VA	o~-v
+0455	p o~ s a	põ-SSA	o~-s
+0456	p o~ z a	põ-ZA	o~-z
+0457	p o~ S a	põ-XA	o~-S
+0458	p o~ Z a	põ-JA	o~-Z
+0459	p o~ m a	põ-MA	o~-m
+0460	p o~ n a	põ-NA	o~-n
+0461	p o~ J a	põ-NHA	o~-J
+0462	p o~ N a	põ-NA	o~-N
+0463	p o~ l a	põ-LA	o~-l
+0464	p o~ L a	põ-LHA	o~-L
+0465	p o~ r a	põ-RA	o~-r
+0466	p o~ R a	põ-RRA	o~-R
+0467	p u~	PŨ	p-u~ u~-_
+0468	p u~ a p a	pũ-A-pa	u~-a
+0469	p u~ e p a	pũ-Ê-pa	u~-e
+0470	p u~ E p a	pũ-É-pa	u~-E
+0471	p u~ i p a	pũ-I-pa	u~-i
+0472	p u~ o p a	pũ-Ô-pa	u~-o
+0473	p u~ O p a	pũ-Ó-pa	u~-O
+0474	p u~ u p a	pũ-U-pa	u~-u
+0475	p u~ 6 p a	PŨ-a-pa	u~-6
+0476	p u~ a~ p a	pũ-Ã-pa	u~-a~
+0477	p u~ e~ p a	pũ-Ẽ-pa	u~-e~
+0478	p u~ i~ p a	pũ-Ĩ-pa	u~-i~
+0479	p u~ o~ p a	pũ-Õ-pa	u~-o~
+0480	p u~ u~ p a	pũ-Ũ-pa	u~-u~
+0481	p u~ j~ p a	PŨI-pa	u~-j~
+0482	p u~ w~ p a	PŨO-pa	u~-w~
+0483	p u~ b a	pũ-BA	u~-b
+0484	p u~ t a	pũ-TA	u~-t
+0485	p u~ d a	pũ-DA	u~-d
+0486	p u~ k a	pũ-KA	u~-k
+0487	p u~ g a	pũ-GA	u~-g
+0488	p u~ tS i	pũ-TCHI	u~-tS
+0489	p u~ dZ i	pũ-DJI	u~-dZ
+0490	p u~ f a	pũ-FA	u~-f
+0491	p u~ v a	pũ-VA	u~-v
+0492	p u~ s a	pũ-SSA	u~-s
+0493	p u~ z a	pũ-ZA	u~-z
+0494	p u~ S a	pũ-XA	u~-S
+0495	p u~ Z a	pũ-JA	u~-Z
+0496	p u~ m a	pũ-MA	u~-m
+0497	p u~ n a	pũ-NA	u~-n
+0498	p u~ J a	pũ-NHA	u~-J
+0499	p u~ N a	pũ-NA	u~-N
+0500	p u~ l a	pũ-LA	u~-l
+0501	p u~ L a	pũ-LHA	u~-L
+0502	p u~ r a	pũ-RA	u~-r
+0503	p u~ R a	pũ-RRA	u~-R
+0504	p a j	PAI	j-_
+0505	p a j e p a	pai-Ê-pa	j-e
+0506	p a j E p a	pai-É-pa	j-E
+0507	p a j i p a	pai-I-pa	j-i
+0508	p a j o p a	pai-Ô-pa	j-o
+0509	p a j O p a	pai-Ó-pa	j-O
+0510	p a j u p a	pai-U-pa	j-u
+0511	p a j 6 p a	PAI-a-pa	j-6
+0512	p a j a~ p a	pai-Ã-pa	j-a~
+0513	p a j e~ p a	pai-Ẽ-pa	j-e~
+0514	p a j i~ p a	pai-Ĩ-pa	j-i~
+0515	p a j o~ p a	pai-Õ-pa	j-o~
+0516	p a j u~ p a	pai-Ũ-pa	j-u~
+0517	p a j b a	pai-BA	j-b
+0518	p a j t a	pai-TA	j-t
+0519	p a j d a	pai-DA	j-d
+0520	p a j k a	pai-KA	j-k
+0521	p a j g a	pai-GA	j-g
+0522	p a j tS i	pai-TCHI	j-tS
+0523	p a j dZ i	pai-DJI	j-dZ
+0524	p a j f a	pai-FA	j-f
+0525	p a j v a	pai-VA	j-v
+0526	p a j s a	pai-SSA	j-s
+0527	p a j z a	pai-ZA	j-z
+0528	p a j S a	pai-XA	j-S
+0529	p a j Z a	pai-JA	j-Z
+0530	p a j m a	pai-MA	j-m
+0531	p a j n a	pai-NA	j-n
+0532	p a j J a	pai-NHA	j-J
+0533	p a j l a	pai-LA	j-l
+0534	p a j L a	pai-LHA	j-L
+0535	p a j r a	pai-RA	j-r
+0536	p a j R a	pai-RRA	j-R
+0537	p a w	PAU	w-_
+0538	p a w e p a	pau-Ê-pa	w-e
+0539	p a w E p a	pau-É-pa	w-E
+0540	p a w i p a	pau-I-pa	w-i
+0541	p a w o p a	pau-Ô-pa	w-o
+0542	p a w O p a	pau-Ó-pa	w-O
+0543	p a w u p a	pau-U-pa	w-u
+0544	p a w 6 p a	PAU-a-pa	w-6
+0545	p a w a~ p a	pau-Ã-pa	w-a~
+0546	p a w e~ p a	pau-Ẽ-pa	w-e~
+0547	p a w i~ p a	pau-Ĩ-pa	w-i~
+0548	p a w o~ p a	pau-Õ-pa	w-o~
+0549	p a w u~ p a	pau-Ũ-pa	w-u~
+0550	p a w b a	pau-BA	w-b
+0551	p a w t a	pau-TA	w-t
+0552	p a w d a	pau-DA	w-d
+0553	p a w k a	pau-KA	w-k
+0554	p a w g a	pau-GA	w-g
+0555	p a w tS i	pau-TCHI	w-tS
+0556	p a w dZ i	pau-DJI	w-dZ
+0557	p a w f a	pau-FA	w-f
+0558	p a w v a	pau-VA	w-v
+0559	p a w s a	pau-SSA	w-s
+0560	p a w z a	pau-ZA	w-z
+0561	p a w S a	pau-XA	w-S
+0562	p a w Z a	pau-JA	w-Z
+0563	p a w m a	pau-MA	w-m
+0564	p a w n a	pau-NA	w-n
+0565	p a w J a	pau-NHA	w-J
+0566	p a w l a	pau-LA	w-l
+0567	p a w L a	pau-LHA	w-L
+0568	p a w r a	pau-RA	w-r
+0569	p a w R a	pau-RRA	w-R
+0570	p a~ j~	PÃI	j~-_
+0571	p a~ j~ a p a	pãi-A-pa	j~-a
+0572	p a~ j~ e p a	pãi-Ê-pa	j~-e
+0573	p a~ j~ E p a	pãi-É-pa	j~-E
+0574	p a~ j~ i p a	pãi-I-pa	j~-i
+0575	p a~ j~ o p a	pãi-Ô-pa	j~-o
+0576	p a~ j~ O p a	pãi-Ó-pa	j~-O
+0577	p a~ j~ u p a	pãi-U-pa	j~-u
+0578	p a~ j~ 6 p a	PÃI-a-pa	j~-6
+0579	p a~ j~ a~ p a	pãi-Ã-pa	j~-a~
+0580	p a~ j~ e~ p a	pãi-Ẽ-pa	j~-e~
+0581	p a~ j~ i~ p a	pãi-Ĩ-pa	j~-i~
+0582	p a~ j~ o~ p a	pãi-Õ-pa	j~-o~
+0583	p a~ j~ u~ p a	pãi-Ũ-pa	j~-u~
+0584	p a~ j~ b a	pãi-BA	j~-b
+0585	p a~ j~ t a	pãi-TA	j~-t
+0586	p a~ j~ d a	pãi-DA	j~-d
+0587	p a~ j~ k a	pãi-KA	j~-k
+0588	p a~ j~ g a	pãi-GA	j~-g
+0589	p a~ j~ tS i	pãi-TCHI	j~-tS
+0590	p a~ j~ dZ i	pãi-DJI	j~-dZ
+0591	p a~ j~ f a	pãi-FA	j~-f
+0592	p a~ j~ v a	pãi-VA	j~-v
+0593	p a~ j~ s a	pãi-SSA	j~-s
+0594	p a~ j~ z a	pãi-ZA	j~-z
+0595	p a~ j~ S a	pãi-XA	j~-S
+0596	p a~ j~ Z a	pãi-JA	j~-Z
+0597	p a~ j~ m a	pãi-MA	j~-m
+0598	p a~ j~ n a	pãi-NA	j~-n
+0599	p a~ j~ J a	pãi-NHA	j~-J
+0600	p a~ j~ l a	pãi-LA	j~-l
+0601	p a~ j~ L a	pãi-LHA	j~-L
+0602	p a~ j~ r a	pãi-RA	j~-r
+0603	p a~ j~ R a	pãi-RRA	j~-R
+0604	p a~ w~	PÃO	w~-_
+0605	p a~ w~ a p a	pão-A-pa	w~-a
+0606	p a~ w~ e p a	pão-Ê-pa	w~-e
+0607	p a~ w~ E p a	pão-É-pa	w~-E
+0608	p a~ w~ i p a	pão-I-pa	w~-i
+0609	p a~ w~ o p a	pão-Ô-pa	w~-o
+0610	p a~ w~ O p a	pão-Ó-pa	w~-O
+0611	p a~ w~ u p a	pão-U-pa	w~-u
+0612	p a~ w~ 6 p a	PÃO-a-pa	w~-6
+0613	p a~ w~ a~ p a	pão-Ã-pa	w~-a~
+0614	p a~ w~ e~ p a	pão-Ẽ-pa	w~-e~
+0615	p a~ w~ i~ p a	pão-Ĩ-pa	w~-i~
+0616	p a~ w~ o~ p a	pão-Õ-pa	w~-o~
+0617	p a~ w~ u~ p a	pão-Ũ-pa	w~-u~
+0618	p a~ w~ b a	pão-BA	w~-b
+0619	p a~ w~ t a	pão-TA	w~-t
+0620	p a~ w~ d a	pão-DA	w~-d
+0621	p a~ w~ k a	pão-KA	w~-k
+0622	p a~ w~ g a	pão-GA	w~-g
+0623	p a~ w~ tS i	pão-TCHI	w~-tS
+0624	p a~ w~ dZ i	pão-DJI	w~-dZ
+0625	p a~ w~ f a	pão-FA	w~-f
+0626	p a~ w~ v a	pão-VA	w~-v
+0627	p a~ w~ s a	pão-SSA	w~-s
+0628	p a~ w~ z a	pão-ZA	w~-z
+0629	p a~ w~ S a	pão-XA	w~-S
+0630	p a~ w~ Z a	pão-JA	w~-Z
+0631	p a~ w~ m a	pão-MA	w~-m
+0632	p a~ w~ n a	pão-NA	w~-n
+0633	p a~ w~ J a	pão-NHA	w~-J
+0634	p a~ w~ l a	pão-LA	w~-l
+0635	p a~ w~ L a	pão-LHA	w~-L
+0636	p a~ w~ r a	pão-RA	w~-r
+0637	p a~ w~ R a	pão-RRA	w~-R
+0638	a p j a p a	a-PIA-pa	p-j
+0639	a p w a p a	a-PUA-pa	p-w
+0640	a p t a	ap-TA	p-t
+0641	a p s a	ap-SSA	p-s
+0642	a p n a	ap-NA	p-n
+0643	a p l a	a-PLA	p-l
+0644	a p r a	a-PRA	p-r
+0645	a b e p a	a-BÊ-pa	b-e
+0646	a b E p a	a-BÉ-pa	b-E
+0647	a b i p a	a-BI-pa	b-i
+0648	a b o p a	a-BÔ-pa	b-o
+0649	a b O p a	a-BÓ-pa	b-O
+0650	a b u p a	a-BU-pa	b-u
+0651	a b 6 p a	A-ba-pa	b-6
+0652	a b a~ p a	a-BÃ-pa	b-a~
+0653	a b e~ p a	a-BẼ-pa	b-e~
+0654	a b i~ p a	a-BĨ-pa	b-i~
+0655	a b o~ p a	a-BÕ-pa	b-o~
+0656	a b u~ p a	a-BŨ-pa	b-u~
+0657	a b j a p a	a-BIA-pa	b-j
+0658	a b w a p a	a-BUA-pa	b-w
+0659	a b t a	ab-TA	b-t
+0660	a b d a	ab-DA	b-d
+0661	a b v a	ab-VA	b-v
+0662	a b s a	ab-SSA	b-s
+0663	a b Z a	ab-JA	b-Z
+0664	a b m a	ab-MA	b-m
+0665	a b l a	a-BLA	b-l
+0666	a b r a	a-BRA	b-r
+0667	a t e p a	a-TÊ-pa	t-e
+0668	a t E p a	a-TÉ-pa	t-E
+0669	a t i p a	a-TI-pa	t-i
+0670	a t o p a	a-TÔ-pa	t-o
+0671	a t O p a	a-TÓ-pa	t-O
+0672	a t u p a	a-TU-pa	t-u
+0673	a t 6 p a	A-ta-pa	t-6
+0674	a t a~ p a	a-TÃ-pa	t-a~
+0675	a t e~ p a	a-TẼ-pa	t-e~
+0676	a t i~ p a	a-TĨ-pa	t-i~
+0677	a t o~ p a	a-TÕ-pa	t-o~
+0678	a t u~ p a	a-TŨ-pa	t-u~
+0679	a t j a p a	a-TIA-pa	t-j
+0680	a t w a p a	a-TUA-pa	t-w
+0681	a t m a	at-MA	t-m
+0682	a t n a	at-NA	t-n
+0683	a t l a	a-TLA	t-l
+0684	a t r a	a-TRA	t-r
+0685	a d e p a	a-DÊ-pa	d-e
+0686	a d E p a	a-DÉ-pa	d-E
+0687	a d i p a	a-DI-pa	d-i
+0688	a d o p a	a-DÔ-pa	d-o
+0689	a d O p a	a-DÓ-pa	d-O
+0690	a d u p a	a-DU-pa	d-u
+0691	a d 6 p a	A-da-pa	d-6
+0692	a d a~ p a	a-DÃ-pa	d-a~
+0693	a d e~ p a	a-DẼ-pa	d-e~
+0694	a d i~ p a	a-DĨ-pa	d-i~
+0695	a d o~ p a	a-DÕ-pa	d-o~
+0696	a d u~ p a	a-DŨ-pa	d-u~
+0697	a d j a p a	a-DIA-pa	d-j
+0698	a d w a p a	a-DUA-pa	d-w
+0699	a d v a	ad-VA	d-v
+0700	a d Z a	ad-JA	d-Z
+0701	a d m a	ad-MA	d-m
+0702	a d l a	a-DLA	d-l
+0703	a d r a	a-DRA	d-r
+0704	a k e p a	a-KÊ-pa	k-e
+0705	a k E p a	a-KÉ-pa	k-E
+0706	a k i p a	a-KI-pa	k-i
+0707	a k o p a	a-KÔ-pa	k-o
+0708	a k O p a	a-KÓ-pa	k-O
+0709	a k u p a	a-KU-pa	k-u
+0710	a k 6 p a	A-ka-pa	k-6
+0711	a k a~ p a	a-KÃ-pa	k-a~
+0712	a k e~ p a	a-KẼ-pa	k-e~
+0713	a k i~ p a	a-KĨ-pa	k-i~
+0714	a k o~ p a	a-KÕ-pa	k-o~
+0715	a k u~ p a	a-KŨ-pa	k-u~
+0716	a k j a p a	a-KIA-pa	k-j
+0717	a k w a p a	a-KUA-pa	k-w
+0718	a k t a	ak-TA	k-t
+0719	a k s a	ak-SSA	k-s
+0720	a k S a	ak-XA	k-S
+0721	a k n a	ak-NA	k-n
+0722	a k l a	a-KLA	k-l
+0723	a k r a	a-KRA	k-r
+0724	a g e p a	a-GÊ-pa	g-e
+0725	a g E p a	a-GÉ-pa	g-E
+0726	a g i p a	a-GI-pa	g-i
+0727	a g o p a	a-GÔ-pa	g-o
+0728	a g O p a	a-GÓ-pa	g-O
+0729	a g u p a	a-GU-pa	g-u
+0730	a g 6 p a	A-ga-pa	g-6
+0731	a g a~ p a	a-GÃ-pa	g-a~
+0732	a g e~ p a	a-GẼ-pa	g-e~
+0733	a g i~ p a	a-GĨ-pa	g-i~
+0734	a g o~ p a	a-GÕ-pa	g-o~
+0735	a g u~ p a	a-GŨ-pa	g-u~
+0736	a g j a p a	a-GIA-pa	g-j
+0737	a g w a p a	a-GUA-pa	g-w
+0738	a g m a	ag-MA	g-m
+0739	a g n a	ag-NA	g-n
+0740	a g l a	a-GLA	g-l
+0741	a g r a	a-GRA	g-r
+0742	a tS i~ p a	a-TCHĨ-pa	tS-i~
+0743	a tS j a p a	a-TCHIA-pa	tS-j
+0744	a dZ i~ p a	a-DJĨ-pa	dZ-i~
+0745	a dZ j a p a	a-DJIA-pa	dZ-j
+0746	a f e p a	a-FÊ-pa	f-e
+0747	a f E p a	a-FÉ-pa	f-E
+0748	a f i p a	a-FI-pa	f-i
+0749	a f o p a	a-FÔ-pa	f-o
+0750	a f O p a	a-FÓ-pa	f-O
+0751	a f u p a	a-FU-pa	f-u
+0752	a f 6 p a	A-fa-pa	f-6
+0753	a f a~ p a	a-FÃ-pa	f-a~
+0754	a f e~ p a	a-FẼ-pa	f-e~
+0755	a f i~ p a	a-FĨ-pa	f-i~
+0756	a f o~ p a	a-FÕ-pa	f-o~
+0757	a f u~ p a	a-FŨ-pa	f-u~
+0758	a f j a p a	a-FIA-pa	f-j
+0759	a f w a p a	a-FUA-pa	f-w
+0760	a f t a	af-TA	f-t
+0761	a f l a	a-FLA	f-l
+0762	a f r a	a-FRA	f-r
+0763	a v e p a	a-VÊ-pa	v-e
+0764	a v E p a	a-VÉ-pa	v-E
+0765	a v i p a	a-VI-pa	v-i
+0766	a v o p a	a-VÔ-pa	v-o
+0767	a v O p a	a-VÓ-pa	v-O
+0768	a v u p a	a-VU-pa	v-u
+0769	a v 6 p a	A-va-pa	v-6
+0770	a v a~ p a	a-VÃ-pa	v-a~
+0771	a v e~ p a	a-VẼ-pa	v-e~
+0772	a v i~ p a	a-VĨ-pa	v-i~
+0773	a v o~ p a	a-VÕ-pa	v-o~
+0774	a v u~ p a	a-VŨ-pa	v-u~
+0775	a v j a p a	a-VIA-pa	v-j
+0776	a v w a p a	a-VUA-pa	v-w
+0777	a v l a	a-VLA	v-l
+0778	a v r a	a-VRA	v-r
+0779	a s	ASS	s-_
+0780	a s e p a	a-SSÊ-pa	s-e
+0781	a s E p a	a-SSÉ-pa	s-E
+0782	a s i p a	a-SSI-pa	s-i
+0783	a s o p a	a-SSÔ-pa	s-o
+0784	a s O p a	a-SSÓ-pa	s-O
+0785	a s u p a	a-SSU-pa	s-u
+0786	a s 6 p a	A-ssa-pa	s-6
+0787	a s a~ p a	a-SSÃ-pa	s-a~
+0788	a s e~ p a	a-SSẼ-pa	s-e~
+0789	a s i~ p a	a-SSĨ-pa	s-i~
+0790	a s o~ p a	a-SSÕ-pa	s-o~
+0791	a s u~ p a	a-SSŨ-pa	s-u~
+0792	a s j a p a	a-SSIA-pa	s-j
+0793	a s w a p a	a-SSUA-pa	s-w
+0794	a s p a	ass-PA	s-p
+0795	a s t a	ass-TA	s-t
+0796	a s k a	ass-KA	s-k
+0797	a s tS i	ass-TCHI	s-tS
+0798	a s f a	ass-FA	s-f
+0799	a s s a	ass-SSA	s-s
+0800	a s S a	ass-XA	s-S
+0801	a s R a	ass-RRA	s-R
+0802	a z e p a	a-ZÊ-pa	z-e
+0803	a z E p a	a-ZÉ-pa	z-E
+0804	a z i p a	a-ZI-pa	z-i
+0805	a z o p a	a-ZÔ-pa	z-o
+0806	a z O p a	a-ZÓ-pa	z-O
+0807	a z u p a	a-ZU-pa	z-u
+0808	a z 6 p a	A-za-pa	z-6
+0809	a z a~ p a	a-ZÃ-pa	z-a~
+0810	a z e~ p a	a-ZẼ-pa	z-e~
+0811	a z i~ p a	a-ZĨ-pa	z-i~
+0812	a z o~ p a	a-ZÕ-pa	z-o~
+0813	a z u~ p a	a-ZŨ-pa	z-u~
+0814	a z j a p a	a-ZIA-pa	z-j
+0815	a z w a p a	a-ZUA-pa	z-w
+0816	a z b a	az-BA	z-b
+0817	a z d a	az-DA	z-d
+0818	a z g a	az-GA	z-g
+0819	a z dZ i	az-DJI	z-dZ
+0820	a z v a	az-VA	z-v
+0821	a z z a	az-ZA	z-z
+0822	a z Z a	az-JA	z-Z
+0823	a z m a	az-MA	z-m
+0824	a z n a	az-NA	z-n
+0825	a z l a	az-LA	z-l
+0826	a S	AX	S-_
+0827	a S e p a	a-XÊ-pa	S-e
+0828	a S E p a	a-XÉ-pa	S-E
+0829	a S i p a	a-XI-pa	S-i
+0830	a S o p a	a-XÔ-pa	S-o
+0831	a S O p a	a-XÓ-pa	S-O
+0832	a S u p a	a-XU-pa	S-u
+0833	a S 6 p a	A-xa-pa	S-6
+0834	a S a~ p a	a-XÃ-pa	S-a~
+0835	a S e~ p a	a-XẼ-pa	S-e~
+0836	a S i~ p a	a-XĨ-pa	S-i~
+0837	a S o~ p a	a-XÕ-pa	S-o~
+0838	a S u~ p a	a-XŨ-pa	S-u~
+0839	a S j a p a	a-XIA-pa	S-j
+0840	a S w a p a	a-XUA-pa	S-w
+0841	a Z e p a	a-JÊ-pa	Z-e
+0842	a Z E p a	a-JÉ-pa	Z-E
+0843	a Z i p a	a-JI-pa	Z-i
+0844	a Z o p a	a-JÔ-pa	Z-o
+0845	a Z O p a	a-JÓ-pa	Z-O
+0846	a Z u p a	a-JU-pa	Z-u
+0847	a Z 6 p a	A-ja-pa	Z-6
+0848	a Z a~ p a	a-JÃ-pa	Z-a~
+0849	a Z e~ p a	a-JẼ-pa	Z-e~
+0850	a Z i~ p a	a-JĨ-pa	Z-i~
+0851	a Z o~ p a	a-JÕ-pa	Z-o~
+0852	a Z u~ p a	a-JŨ-pa	Z-u~
+0853	a Z j a p a	a-JIA-pa	Z-j
+0854	a Z w a p a	a-JUA-pa	Z-w
+0855	a m e p a	a-MÊ-pa	m-e
+0856	a m E p a	a-MÉ-pa	m-E
+0857	a m i p a	a-MI-pa	m-i
+0858	a m o p a	a-MÔ-pa	m-o
+0859	a m O p a	a-MÓ-pa	m-O
+0860	a m u p a	a-MU-pa	m-u
+0861	a m 6 p a	A-ma-pa	m-6
+0862	a m a~ p a	a-MÃ-pa	m-a~
+0863	a m e~ p a	a-MẼ-pa	m-e~
+0864	a m i~ p a	a-MĨ-pa	m-i~
+0865	a m o~ p a	a-MÕ-pa	m-o~
+0866	a m u~ p a	a-MŨ-pa	m-u~
+0867	a m j a p a	a-MIA-pa	m-j
+0868	a m w a p a	a-MUA-pa	m-w
+0869	a n e p a	a-NÊ-pa	n-e
+0870	a n E p a	a-NÉ-pa	n-E
+0871	a n i p a	a-NI-pa	n-i
+0872	a n o p a	a-NÔ-pa	n-o
+0873	a n O p a	a-NÓ-pa	n-O
+0874	a n u p a	a-NU-pa	n-u
+0875	a n 6 p a	A-na-pa	n-6
+0876	a n a~ p a	a-NÃ-pa	n-a~
+0877	a n e~ p a	a-NẼ-pa	n-e~
+0878	a n i~ p a	a-NĨ-pa	n-i~
+0879	a n o~ p a	a-NÕ-pa	n-o~
+0880	a n u~ p a	a-NŨ-pa	n-u~
+0881	a n j a p a	a-NIA-pa	n-j
+0882	a n w a p a	a-NUA-pa	n-w
+0883	a J e p a	a-NHÊ-pa	J-e
+0884	a J E p a	a-NHÉ-pa	J-E
+0885	a J i p a	a-NHI-pa	J-i
+0886	a J o p a	a-NHÔ-pa	J-o
+0887	a J O p a	a-NHÓ-pa	J-O
+0888	a J u p a	a-NHU-pa	J-u
+0889	a J 6 p a	A-nha-pa	J-6
+0890	a J a~ p a	a-NHÃ-pa	J-a~
+0891	a J e~ p a	a-NHẼ-pa	J-e~
+0892	a J i~ p a	a-NHĨ-pa	J-i~
+0893	a J o~ p a	a-NHÕ-pa	J-o~
+0894	a J u~ p a	a-NHŨ-pa	J-u~
+0895	a N k a	aN-KA	N-k
+0896	a N g a	aN-GA	N-g
+0897	a l e p a	a-LÊ-pa	l-e
+0898	a l E p a	a-LÉ-pa	l-E
+0899	a l i p a	a-LI-pa	l-i
+0900	a l o p a	a-LÔ-pa	l-o
+0901	a l O p a	a-LÓ-pa	l-O
+0902	a l u p a	a-LU-pa	l-u
+0903	a l 6 p a	A-la-pa	l-6
+0904	a l a~ p a	a-LÃ-pa	l-a~
+0905	a l e~ p a	a-LẼ-pa	l-e~
+0906	a l i~ p a	a-LĨ-pa	l-i~
+0907	a l o~ p a	a-LÕ-pa	l-o~
+0908	a l u~ p a	a-LŨ-pa	l-u~
+0909	a l j a p a	a-LIA-pa	l-j
+0910	a l w a p a	a-LUA-pa	l-w
+0911	a L e p a	a-LHÊ-pa	L-e
+0912	a L E p a	a-LHÉ-pa	L-E
+0913	a L i p a	a-LHI-pa	L-i
+0914	a L o p a	a-LHÔ-pa	L-o
+0915	a L O p a	a-LHÓ-pa	L-O
+0916	a L u p a	a-LHU-pa	L-u
+0917	a L 6 p a	A-lha-pa	L-6
+0918	a L a~ p a	a-LHÃ-pa	L-a~
+0919	a L e~ p a	a-LHẼ-pa	L-e~
+0920	a L i~ p a	a-LHĨ-pa	L-i~
+0921	a L o~ p a	a-LHÕ-pa	L-o~
+0922	a L u~ p a	a-LHŨ-pa	L-u~
+0923	a r e p a	a-RÊ-pa	r-e
+0924	a r E p a	a-RÉ-pa	r-E
+0925	a r i p a	a-RI-pa	r-i
+0926	a r o p a	a-RÔ-pa	r-o
+0927	a r O p a	a-RÓ-pa	r-O
+0928	a r u p a	a-RU-pa	r-u
+0929	a r 6 p a	A-ra-pa	r-6
+0930	a r a~ p a	a-RÃ-pa	r-a~
+0931	a r e~ p a	a-RẼ-pa	r-e~
+0932	a r i~ p a	a-RĨ-pa	r-i~
+0933	a r o~ p a	a-RÕ-pa	r-o~
+0934	a r u~ p a	a-RŨ-pa	r-u~
+0935	a r j a p a	a-RIA-pa	r-j
+0936	a r w a p a	a-RUA-pa	r-w
+0937	a R	ARR	R-_
+0938	a R e p a	a-RRÊ-pa	R-e
+0939	a R E p a	a-RRÉ-pa	R-E
+0940	a R i p a	a-RRI-pa	R-i
+0941	a R o p a	a-RRÔ-pa	R-o
+0942	a R O p a	a-RRÓ-pa	R-O
+0943	a R u p a	a-RRU-pa	R-u
+0944	a R 6 p a	A-rra-pa	R-6
+0945	a R a~ p a	a-RRÃ-pa	R-a~
+0946	a R e~ p a	a-RRẼ-pa	R-e~
+0947	a R i~ p a	a-RRĨ-pa	R-i~
+0948	a R o~ p a	a-RRÕ-pa	R-o~
+0949	a R u~ p a	a-RRŨ-pa	R-u~
+0950	a R j a p a	a-RRIA-pa	R-j
+0951	a R w a p a	a-RRUA-pa	R-w
+0952	a R p a	arr-PA	R-p
+0953	a R b a	arr-BA	R-b
+0954	a R t a	arr-TA	R-t
+0955	a R d a	arr-DA	R-d
+0956	a R k a	arr-KA	R-k
+0957	a R g a	arr-GA	R-g
+0958	a R tS i	arr-TCHI	R-tS
+0959	a R dZ i	arr-DJI	R-dZ
+0960	a R f a	arr-FA	R-f
+0961	a R v a	arr-VA	R-v
+0962	a R s a	arr-SSA	R-s
+0963	a R z a	arr-ZA	R-z
+0964	a R S a	arr-XA	R-S
+0965	a R Z a	arr-JA	R-Z
+0966	a R m a	arr-MA	R-m
+0967	a R n a	arr-NA	R-n
+0968	a R l a	arr-LA	R-l
+0969	a R R a	arr-RRA	R-R

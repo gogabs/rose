@@ -1,0 +1,22 @@
+# Ônix: voz grave, trato vocal mais longo (formantes ~6% abaixo),
+# fonte mais fechada (harmônicos graves mais cheios), bandas estreitas
+# para mais ressonância e entonação um pouco mais contida.
+klatt     klatt.txt
+pitch     88
+range     0.9
+oq        0.54
+tilt      0.03
+rd        0.65     # fonte LF: 0,3 tensa .. 2,7 soprosa (0 = fonte antiga)
+breath    0
+flutter   0.005
+bwscale   0.85
+fscale    0.94
+gain      0.94
+f4        3150
+b4        230
+f5        3950
+b5        280
+p4        3200
+p5        4200
+p6        5100
+f3ref     2350

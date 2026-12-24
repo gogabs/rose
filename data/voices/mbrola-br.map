@@ -1,0 +1,18 @@
+# Mapa: fonema do fala -> fonema da voz MBROLA.
+# Os nomes abaixo seguem SAMPA, como as vozes br*. Confira na documentação
+# da voz (arquivo .txt que vem com ela) e ajuste só as linhas diferentes.
+# Fonemas não listados passam com o mesmo nome.
+_    _
+6    6
+a~   a~
+e~   e~
+i~   i~
+o~   o~
+u~   u~
+j~   j~
+w~   w~
+tS   tS
+dZ   dZ
+# Exemplo, se a voz usar X para o erre forte:
+# R    X
+I    i

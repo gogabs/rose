@@ -1,0 +1,155 @@
+# Símbolos: símbolo<TAB>como falar<TAB>nível<TAB>pausa (opcional)
+#
+# nível: o símbolo é falado quando o nível de pontuação do usuário é
+#        igual ou maior: none (sempre), some, most, all, char (só soletrando)
+# pausa: comma, semicolon, colon, period, question, exclamation
+#        (a pausa acontece mesmo quando o nome do símbolo não é falado)
+#
+# Vale o casamento mais longo ("..." antes de ".").
+
+# ---- pontuação ----
+.	ponto	all	period
+,	vírgula	all	comma
+;	ponto e vírgula	most	semicolon
+:	dois pontos	most	colon
+?	interrogação	all	question
+!	exclamação	all	exclamation
+¿	abre interrogação	most
+¡	abre exclamação	most
+...	reticências	all	period
+…	reticências	all	period
+"	aspas	most
+“	abre aspas	most
+”	fecha aspas	most
+'	apóstrofo	all
+‘	abre aspas simples	most
+’	apóstrofo	most
+«	abre aspas angulares	most
+»	fecha aspas angulares	most
+(	abre parêntese	most	comma
+)	fecha parêntese	most	comma
+[	abre colchete	most
+]	fecha colchete	most
+{	abre chave	most
+}	fecha chave	most
+-	hífen	most
+‐	hífen	most
+–	traço	most	comma
+—	travessão	most	comma
+_	sublinhado	most
+/	barra	some
+\	barra invertida	most
+|	barra vertical	most
+¦	barra vertical interrompida	most
+·	ponto médio	most
+
+# ---- símbolos comuns ----
+@	arroba	some
+#	cerquilha	some
+$	cifrão	some
+%	por cento	some
+‰	por mil	some
+&	e comercial	some
+*	asterisco	some
++	mais	some
+=	igual	some
+<	menor que	some
+>	maior que	some
+^	circunflexo	most
+~	til	most
+`	crase	most
+´	acento agudo	most
+¨	trema	most
+§	parágrafo	some
+¶	marca de parágrafo	some
+°	graus	some
+º	ordinal masculino	most
+ª	ordinal feminino	most
+†	cruz	some
+•	marcador	some
+◦	marcador vazio	some
+▪	marcador quadrado	some
+
+# ---- matemática ----
+×	vezes	some
+÷	dividido por	some
+±	mais ou menos	some
+−	menos	some
+≠	diferente de	some
+≈	aproximadamente igual a	some
+≤	menor ou igual a	some
+≥	maior ou igual a	some
+∞	infinito	some
+√	raiz quadrada	some
+∑	somatório	some
+π	pi	some
+µ	micro	some
+²	ao quadrado	some
+³	ao cubo	some
+½	meio	some
+¼	um quarto	some
+¾	três quartos	some
+==	igual igual	most
+!=	diferente	most
+<=	menor ou igual	most
+>=	maior ou igual	most
+->	seta	most
+=>	seta dupla	most
+
+# ---- moedas e marcas ----
+€	euro	some
+£	libra	some
+¥	iene	some
+¢	centavo	some
+©	copyright	some
+®	marca registrada	some
+™	marca comercial	some
+
+# ---- setas e marcas de seleção ----
+→	seta para a direita	some
+←	seta para a esquerda	some
+↑	seta para cima	some
+↓	seta para baixo	some
+↔	seta dupla	some
+✓	visto	some
+✔	visto	some
+✗	xis	some
+✘	xis	some
+★	estrela	some
+☆	estrela vazia	some
+
+# ---- emojis frequentes ----
+😀	rosto sorridente	some
+😃	rosto sorridente de boca aberta	some
+😄	rosto sorridente com olhos sorridentes	some
+😁	rosto radiante	some
+😂	rosto chorando de rir	some
+🤣	rolando de rir	some
+😊	rosto sorridente corado	some
+😉	piscadela	some
+😍	apaixonado	some
+😘	mandando beijo	some
+😎	rosto de óculos escuros	some
+🤔	pensativo	some
+😐	rosto neutro	some
+😢	chorando	some
+😭	chorando muito	some
+😡	furioso	some
+😱	gritando de medo	some
+🙄	revirando os olhos	some
+🙂	sorriso leve	some
+🙃	rosto de cabeça para baixo	some
+👍	joinha	some
+👎	polegar para baixo	some
+👏	palmas	some
+🙏	mãos juntas	some
+👋	acenando	some
+💪	bíceps	some
+❤	coração vermelho	some
+💔	coração partido	some
+🔥	fogo	some
+🎉	confete	some
+✨	brilhos	some
+⚠	aviso	some
+❌	xis vermelho	some
+✅	visto verde	some

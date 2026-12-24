@@ -1,0 +1,26 @@
+﻿# Palavras de grafia igual cuja vogal tônica muda entre verbo e nome.
+# palavra  vogal_se_verbo  vogal_se_nome   (E/e = é/ê, O/o = ó/ô)
+# A palavra anterior decide (src/g2p.c): "eu gosto" é verbo, "o gosto" é nome.
+# Sem pista, fica a pronúncia normal (vogais.txt).
+gosto       O  o
+jogo        O  o
+almoço      O  o
+começo      E  e
+olho        O  o
+molho       O  o
+choro       O  o
+acordo      O  o
+esforço     O  o
+troco       O  o
+sopro       O  o
+torno       O  o
+retorno     O  o
+conforto    O  o
+transtorno  O  o
+governo     E  e
+interesse   E  e
+apelo       E  e
+cerco       E  e
+seco        E  e
+rego        E  e
+colher      e  E

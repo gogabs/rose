@@ -1,0 +1,22 @@
+# Jade: voz aguda
+# Não é a Âmbar com tom alto: tem tabela de formantes própria
+# (trato vocal mais curto), fonte mais aberta e soprosa, harmônicos
+# agudos mais fracos e entonação mais melódica.
+klatt     klatt-jade.txt
+pitch     228
+range     1.4
+oq        0.64
+tilt      0.05
+rd        1.20     # fonte LF: 0,3 tensa .. 2,7 soprosa (0 = fonte antiga)
+breath    30
+flutter   0.003
+bwscale   1.0
+gain      0.62
+f4        4200
+b4        300
+f5        5000
+b5        350
+p4        3800
+p5        4900
+p6        5900
+f3ref     2900     # F3 típico: F4/F5 acompanham a vogal a partir daqui

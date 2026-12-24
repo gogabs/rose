@@ -1,0 +1,429 @@
+# Casos da bateria de regressão: um por linha, "# " começa uma categoria.
+# O esperado de cada caso fica em tests/regressao.tsv (gerado e revisado).
+
+# vogais abertas e fechadas
+pé
+pelo
+pele
+café
+você
+avó
+avô
+porta
+porto
+olho
+olhos
+molho
+fogo
+jogo
+bolo
+bola
+cebola
+moeda
+sorvete
+pessoa
+festa
+mesa
+gelo
+pedra
+neto
+sete
+treze
+novo
+nova
+nove
+forte
+morte
+corpo
+tempo
+problema
+sistema
+época
+médico
+ótimo
+órgão
+esqueleto
+tijolo
+garoto
+
+# nasais
+também
+mãe
+pão
+pães
+irmão
+irmãos
+cantam
+cantaram
+falando
+mundo
+ontem
+homem
+bem
+nem
+ninguém
+banco
+campo
+tampa
+tempo
+sinto
+ponte
+muito
+um
+uma
+algum
+amanhã
+
+# erres
+rato
+carro
+honra
+porta
+mar
+amor
+comer
+prato
+cravo
+Israel
+guelra
+genro
+
+# esses e xis
+casa
+cassa
+mesmo
+estes
+os amigos
+as casas
+três ovos
+táxi
+exame
+caixa
+enxada
+próximo
+texto
+excelente
+exceção
+sexo
+xícara
+fixo
+auxílio
+
+# lh, nh, l final
+filho
+palha
+olhar
+milho
+vinha
+ninho
+banho
+Sônia
+sal
+mel
+anel
+sol
+azul
+Brasil
+Portugal
+alto
+
+# t, d e africadas
+tia
+dia
+leite
+cidade
+noite
+verde
+quente
+pente
+tipo
+diferente
+prédio
+digital
+atitude
+
+# grupos e epêntese
+psicologia
+pneu
+advogado
+ritmo
+absoluto
+técnico
+opção
+admirar
+afta
+étnico
+captar
+objeto
+
+# qu e gu
+quero
+quando
+aquilo
+quatro
+guerra
+água
+linguiça
+pinguim
+seguir
+cinquenta
+frequente
+
+# ditongos e hiatos
+rainha
+saindo
+juiz
+ruim
+cair
+saiu
+praia
+meio
+feio
+pais
+país
+baú
+saúde
+nós
+voz
+luz
+dez
+três
+mas
+
+# juntura entre palavras
+casa amarela
+a amiga
+de onde
+uma hora
+quase igual
+para ele
+como uma
+meu irmão
+
+# números
+0
+1
+2
+10
+15
+21
+100
+101
+123
+1000
+1001
+1234
+2026
+10000
+1000000
+2500000
+3,14
+1.234,56
+-5
+1º
+2ª
+22º
+1/2
+50%
+3x4
+
+# datas e horas
+22/12/2026
+1/1/2000
+10h30
+8:05
+às 14h
+dia 3
+
+# dinheiro e medidas
+R$ 10
+R$ 1.234,56
+US$ 5
+€ 20
+3 kg
+10 km
+5 m
+2 l
+30 °C
+
+# símbolos e endereços
+fulano@exemplo.com.br
+www.site.com
+https://exemplo.com/pagina
+a & b
+#tag
+C++
+1 + 1 = 2
+10 > 5
+(entre parênteses)
+"entre aspas"
+item 1; item 2
+
+# abreviações e siglas
+Sr. Pedro
+Dra. Ana
+etc.
+CPF
+IBGE
+ONU
+USP
+INSS
+PT
+EUA
+SP
+RJ
+TV
+PDF
+HTML
+
+# pontuação e entonação
+Olá!
+Você quer café?
+Que dia lindo!
+Ele chegou, sentou e dormiu.
+Primeiro: abra a porta.
+Bom dia. Tudo bem?
+
+# letras soltas e soletração
+a
+b
+c
+ç
+h
+k
+w
+y
+z
+A
+B
+
+# estrangeirismos e outras letras
+Müller
+São Paulo
+Ñandú
+Łódź
+Dvořák
+straße
+Œuvre
+Kraków
+
+# outros alfabetos
+Москва
+Ελλάδα
+你好
+こんにちは
+안녕하세요
+مرحبا
+שלום
+
+# frases
+Olá! Meu nome é Gabriel e eu moro no Brasil.
+A casa da minha mãe tem um jardim muito bonito, com flores e árvores.
+Ontem o carro parou na rua, perto da escola.
+O arquivo foi salvo com sucesso.
+Pressione Enter para continuar.
+Nenhuma mensagem nova.
+Caixa de seleção marcada.
+Botão Cancelar.
+
+# homógrafos (verbo x nome)
+eu gosto
+o gosto
+eu jogo bola
+o jogo
+eu almoço cedo
+o almoço
+eu começo agora
+o começo
+não molho
+o molho
+a colher
+vou colher
+
+# hiato e ex-
+teatro
+passear
+real
+leão
+voar
+poeta
+coelho
+teoria
+oeste
+exemplo
+existir
+exato
+êxito
+
+# siglas e unidades
+EUA
+UE
+OMS
+ONGs
+CDs
+MEC
+1 m
+5 m
+2 l
+1 kg
+10 km/h
+16 GB
+5 mesas
+
+# africadas estrangeiras
+tchau
+tcheco
+Djalma
+
+# caracteres sozinhos (digitação)
+o
+E
+é
+ê
+ã
+ç
+õ
+ü
+ñ
+α
+?
+@
+
+# x com som de ks
+inflexão
+flexível
+circunflexo
+complexidade
+conexão
+fixar
+sexual
+sexta
+intoxicação
+paradoxo
+oxigênio
+taxista
+taxa
+léxico
+enxame
+luxo
+
+# um no fim da palavra
+um
+algum dia
+umas e uns
+comum
+um amigo
+
+# im no fim da palavra
+jardim
+sim, claro
+jardins
+
+# trans- + vogal
+trânsito
+transeunte
+transa
+transação
+intransitivo
+transporte
+cansado

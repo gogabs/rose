@@ -1,0 +1,19 @@
+# Âmbar (padrão): voz de tom médio-grave
+klatt     klatt.txt
+pitch     110      # F0 de base (Hz)
+range     1.0      # faixa de entonação
+oq        0.58     # fração aberta do ciclo glotal
+tilt      0.0
+rd        0.70     # fonte LF: 0,3 tensa .. 2,7 soprosa (0 = fonte antiga)
+breath    0        # sopro misturado à voz (dB)
+flutter   0.006    # oscilação lenta do tom
+bwscale   1.0      # escala das larguras de banda
+gain      0.88
+f4        3400
+b4        250
+f5        4200
+b5        300
+p4        3400
+p5        4400
+p6        5300
+f3ref     2500     # F3 típico: F4/F5 acompanham a vogal a partir daqui
