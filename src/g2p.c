@@ -694,34 +694,15 @@ static void epenthesis(const rose_data *d, phvec *p)
 static void sandhi(const rose_data *d, phvec *p)
 {
     phvec o = {0};
-    int carry = 0;   /* palavra perdeu o primeiro fonema: o próximo começa a palavra */
     for (int i = 0; i < p->n; i++) {
         ph_t a = p->v[i];
-        if (carry) { a.wstart = 1; carry = 0; }
         int last = i + 1 < p->n && p->v[i + 1].wstart;
-        /* você elabora, aqui imagino: vogal átona igual à tônica que acabou de
-           soar se funde nela */
-        if (p->v[i].wstart && !a.stress && o.n > 0 && vowelish(d, a.s) && !strcmp(o.v[o.n - 1].s, a.s) && !o.v[o.n - 1].wstart &&
-            !(i + 1 < p->n && p->v[i + 1].wstart)) {
-            carry = 1;
-            continue;
-        }
         if (last && !a.stress) {
             const char *b = p->v[i + 1].s;
             int bv = vowelish(d, b);
             char b0 = b[0];
-            /* casa alta, uma escola, elabora a amizade: o a átono final some
-               antes de vogal (também o artigo "a" antes de a: a amizade) */
-            int nv = 0;  /* vogais da palavra atual (da, na, pra ficam inteiras) */
-            for (int q = i; q >= 0; q--) {
-                nv += vowelish(d, p->v[q].s) && strcmp(p->v[q].s, "j") && strcmp(p->v[q].s, "w");
-                if (p->v[q].wstart) break;
-            }
-            /* palavra seguinte de uma vogal só (e, é, o): "trinta e quatro" fica claro */
+            /* palavra seguinte de uma vogal só (e, o): esse e aquele fica claro */
             int nx1 = i + 2 >= p->n || p->v[i + 2].wstart;
-            if (bv && (!strcmp(a.s, "6") || !strcmp(a.s, "a")) && strcmp(b, "j") && strcmp(b, "w") &&
-                !a.wstart && nv >= 2 && (b0 == 'a' || b0 == '6'))  /* só a + a: casa alta; para isso fica */
-                continue;
             if (bv && (!strcmp(a.s, "i") || !strcmp(a.s, "I"))) {
                 if (b0 == 'i') { if (!a.wstart && !nx1) continue; }   /* esse e aquele: fica */
                 else strcpy(a.s, "j");

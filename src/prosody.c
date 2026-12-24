@@ -171,6 +171,9 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
                 if (pre) x *= 0.88;
             }
             else if (isv && word_end && (!strcmp(pv->v[i].s, "i") || !strcmp(pv->v[i].s, "u"))) x *= 0.8;
+            /* você elabora, aqui imagino: átona inicial igual à vogal que acabou de soar */
+            if (isv && pv->v[i].wstart && !pv->v[i].stress && i > 0 && !strcmp(pv->v[i - 1].s, pv->v[i].s) &&
+                !(i + 1 < n && pv->v[i + 1].wstart)) x *= 0.45;
             /* para isso, uma escola: átona final antes de vogal vira passagem curta */
             if (isv && word_end && !pv->v[i].stress && i + 1 < n && isvow_cls(P(d, pv->v[i + 1].s))) x *= 0.55;
             if (last_st >= 0 && i >= last_st && brk != BRK_NONE) x *= 1.25;

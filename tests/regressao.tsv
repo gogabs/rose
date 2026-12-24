@@ -180,7 +180,7 @@ dez	dez[d 'E j s]
 três	três[t r 'e j s]
 mas	mas[m a j s]
 # juntura entre palavras
-casa amarela	casa[k 'a z] amarela[a m a r 'E l 6]
+casa amarela	casa[k 'a z 6] amarela[a m a r 'E l 6]
 a amiga	a[a] amiga[a m 'i g 6]
 de onde	de[dZ j] onde['o~ n dZ i]
 uma hora	uma['u~ m 6] hora['O r 6]
@@ -244,7 +244,7 @@ C++	cê[s 'e] mais[m 'a j z] mais[m 'a j s]
 item 1; item 2	item['i t e~ j~] um['u~ N] |ponto e vírgula item['i t e~ j~] dois[d 'o j s]
 # abreviações e siglas
 Sr. Pedro	senhor[s e~ J 'o R] pedro[p 'e d r u]
-Dra. Ana	doutora[d o w t 'o r] ana['a~ n 6]
+Dra. Ana	doutora[d o w t 'o r 6] ana['a~ n 6]
 etc.	etcétera[e tS I s 'E t e r 6] |ponto
 CPF	cê[s 'e] pê[p 'e] éfe['E f i]
 IBGE	i['i] bê[b 'e] gê[Z 'e] é['E]
@@ -263,7 +263,7 @@ Olá!	olá[o l 'a] |exclamação
 Você quer café?	você[v o s 'e] quer[k 'E R] café[k a f 'E] |interrogação
 Que dia lindo!	que[k i] dia[dZ 'i 6] lindo[l 'i~ n d u] |exclamação
 Ele chegou, sentou e dormiu.	ele['e l i] chegou[S e g 'o w] |vírgula sentou[s e~ n t 'o w] e[i] dormiu[d o R m 'i w] |ponto
-Primeiro: abra a porta.	primeiro[p r i m 'e j r u] |dois pontos abra['a b r] a[a] porta[p 'O R t 6] |ponto
+Primeiro: abra a porta.	primeiro[p r i m 'e j r u] |dois pontos abra['a b r 6] a[a] porta[p 'O R t 6] |ponto
 Bom dia. Tudo bem?	bom[b 'o~ w~] dia[dZ 'i 6] |ponto tudo[t 'u d u] bem[b 'e~ j~] |interrogação
 # letras soltas e soletração
 a	á['a]
@@ -419,7 +419,7 @@ sair	sair[s a 'i R]
 Julia e Antonio	júlia[Z 'u l j 6] e[j] antônio[a~ n t 'o~ n j u]
 video	vídeo[v 'i dZ j u]
 # fim de sujeito longo antes do verbo
-A casa da minha avó fica perto do rio.	a[a] casa[k 'a z 6] da[d a] minha[m 'i~ J] avó[a v 'O] fica[f 'i k 6] perto[p 'E R t u] do[d u] rio[R 'i u] |ponto
+A casa da minha avó fica perto do rio.	a[a] casa[k 'a z 6] da[d a] minha[m 'i~ J 6] avó[a v 'O] fica[f 'i k 6] perto[p 'E R t u] do[d u] rio[R 'i u] |ponto
 O professor de matemática explicou a matéria de novo.	o[u] professor[p r o f e s 'o R] de[dZ i] matemática[m a t e m 'a tS i k 6] explicou[i s p l i k 'o w] a[a] matéria[m a t 'E r j 6] de[dZ i] novo[n 'o v u] |ponto
 Ele fica perto do rio.	ele['e l i] fica[f 'i k 6] perto[p 'E R t u] do[d u] rio[R 'i u] |ponto
 # -om final com semivogal nasal
@@ -429,12 +429,12 @@ som	som[s 'o~ w~]
 marrom	marrom[m a R 'o~ w~]
 u	u['u]
 # vogais juntadas entre palavras, encontros consonantais
-Você elabora a amizade.	você[v o s 'e] elabora[l a b 'o r] a[a] amizade[a m i z 'a dZ i] |ponto
+Você elabora a amizade.	você[v o s 'e] elabora[e l a b 'o r 6] a[a] amizade[a m i z 'a dZ i] |ponto
 uma escola	uma['u~ m 6] escola[i s k 'O l 6]
-casa alta	casa[k 'a z] alta['a w t 6]
+casa alta	casa[k 'a z 6] alta['a w t 6]
 da escola	da[d a] escola[i s k 'O l 6]
 trinta e quatro	trinta[t r 'i~ n t 6] e[i] quatro[k w 'a t r u]
-aqui imagino	aqui[a k 'i] imagino[m a Z 'i~ n u]
+aqui imagino	aqui[a k 'i] imagino[i m a Z 'i~ n u]
 branco	branco[b r 'a~ N k u]
 publicação	publicação[p u b l i k a s 'a~ w~]
 com	com[k o~ w~]
