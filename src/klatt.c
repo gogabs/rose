@@ -654,6 +654,27 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
 
 /* ------------------------------------------------------------ síntese */
 
+/* filtro de pico (RBJ) para a equalização de timbre */
+typedef struct { double b0, b1, b2, a1, a2, x1, x2, y1, y2; } bq;
+
+static void bq_peak(bq *f, double fc, double db, double q, double fs)
+{
+    if (fc > fs * 0.45) fc = fs * 0.45;
+    if (q < 0.2) q = 0.2;
+    double A = pow(10.0, db / 40.0), w = 2 * M_PI * fc / fs, al = sin(w) / (2 * q);
+    double a0 = 1 + al / A;
+    f->b0 = (1 + al * A) / a0; f->b1 = -2 * cos(w) / a0; f->b2 = (1 - al * A) / a0;
+    f->a1 = -2 * cos(w) / a0;  f->a2 = (1 - al / A) / a0;
+    f->x1 = f->x2 = f->y1 = f->y2 = 0;
+}
+
+static double bq_run(bq *f, double x)
+{
+    double y = f->b0 * x + f->b1 * f->x1 + f->b2 * f->x2 - f->a1 * f->y1 - f->a2 * f->y2;
+    f->x2 = f->x1; f->x1 = x; f->y2 = f->y1; f->y1 = y;
+    return y;
+}
+
 typedef struct {
     double fs;
     rsn np, nz, c[5], p[5];
@@ -723,6 +744,14 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
     double f3ref = cfg->f3ref > 0 ? cfg->f3ref : 2500;
     double breath = cfg->breath > 0 ? pow(10.0, (cfg->breath - 60.0) / 20.0) : 0;
     kfr prev = F[0];
+    bq eq[12];
+    int neq = cfg->neq > 12 ? 12 : cfg->neq;
+    for (int m = 0; m < neq; m++) bq_peak(&eq[m], cfg->eq_f[m], cfg->eq_g[m], cfg->eq_q[m], fs);
+    /* pulso medido: ciclo médio (src_n = 1) ou ciclos reais em sequência */
+    const float *src = d->src;
+    int sn = d->src_n, sl = d->src_len;
+    double smix = src && cfg->src_mix > 0 ? (cfg->src_mix > 1 ? 1 : cfg->src_mix) : 0;
+    int ci = 0, cdir = 1;
 
     for (int f = 0; f < nf && !aborted; f++) {
         const kfr *q = &F[f];
@@ -771,12 +800,29 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
                     k.rd = prev.rd + (q->rd - prev.rd) * x;
                     k.Te = lf_open(k.rd) * k.T0;
                 }
+                if (smix > 0 && cfg->src_seq && sn > 1) {  /* vai e volta: sem salto no fim */
+                    ci += cdir;
+                    if (ci >= sn) { ci = sn - 2; cdir = -1; }
+                    if (ci < 0) { ci = 1; cdir = 1; }
+                }
             }
             double g = 0;
             if (cfg->rd > 0) g = LF_GAIN * lf_sample(k.rd, k.pos / k.T0);
             else if (k.pos < k.Te) {
                 double tau = k.pos / k.Te;
                 g = 2 * tau - 3 * tau * tau;
+            }
+            if (smix > 0) {
+                /* o ciclo gravado começa no fechamento: alinha com o te do LF */
+                double ph = (k.pos - k.Te) / k.T0;
+                ph -= floor(ph);
+                double pp = ph * sl;
+                int i0 = (int)pp;
+                if (i0 >= sl) i0 = sl - 1;
+                double fk = pp - i0;
+                const float *cy = src + (size_t)ci * sl;
+                double tv = cy[i0] + (cy[(i0 + 1) % sl] - cy[i0]) * fk;
+                g = smix * tv + (1 - smix) * g;
             }
             k.pos += 1;
             k.time += 1.0 / fs;
@@ -802,6 +848,7 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
                        + A[4] * rsn_run(&k.p[4], fd) + ab * fd * 0.5;
 
             double out = G_CASC * cfg->gain * y + G_PAR * par;
+            for (int m = 0; m < neq; m++) out = bq_run(&eq[m], out);
             double hp = out - k.hp_x + 0.995 * k.hp_y;
             k.hp_x = out;
             k.hp_y = hp;

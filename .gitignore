@@ -6,3 +6,8 @@ gravacoes/
 amostras/
 *.wav
 *.flac
+
+# pulso glotal tirado da gravação (amostras da voz): fica local até decidir
+data/pt-BR/pulso-*.txt
+data/pt-BR/voices/*_pulso.txt
+data/pt-BR/voices/*_real.txt

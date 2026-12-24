@@ -398,7 +398,49 @@ typedef struct {
     klatt_cfg *k;
     prosody_cfg *p;
     char table[256];
+    char pulse[256];
 } voice_ctx;
+
+/* arquivo de pulso: "N L" e depois N ciclos de L amostras (derivada do fluxo
+   glotal, cada ciclo começando no fechamento, pico negativo = -1) */
+typedef struct { float *v; int n, cap; } fvec;
+
+static int pulse_line(void *ctx, char *line)
+{
+    fvec *f = ctx;
+    char *s = line;
+    for (;;) {
+        while (*s == ' ' || *s == '\t' || *s == '\r') s++;
+        if (!*s || *s == '#') break;
+        char tok[40];
+        int k = 0;
+        while (*s && *s != ' ' && *s != '\t' && *s != '\r') { if (k < 39) tok[k++] = *s; s++; }
+        tok[k] = 0;
+        if (f->n == f->cap) {
+            f->cap = f->cap ? f->cap * 2 : 4096;
+            float *nv = realloc(f->v, (size_t)f->cap * sizeof *nv);
+            if (!nv) return -1;
+            f->v = nv;
+        }
+        f->v[f->n++] = (float)num(tok);
+    }
+    return 0;
+}
+
+static int load_pulse(rose_data *d, const char *path)
+{
+    fvec f = {0};
+    if (for_lines(path, pulse_line, &f) < 0 || f.n < 2) { free(f.v); return -1; }
+    int N = (int)f.v[0], L = (int)f.v[1];
+    if (N < 1 || N > 4096 || L < 16 || L > 4096 || f.n < 2 + N * L) { free(f.v); return -1; }
+    float *src = malloc((size_t)N * L * sizeof *src);
+    if (!src) { free(f.v); return -1; }
+    memcpy(src, f.v + 2, (size_t)N * L * sizeof *src);
+    free(f.v);
+    free(d->src);
+    d->src = src; d->src_n = N; d->src_len = L;
+    return 0;
+}
 
 static int voice_line(void *ctx, char *line)
 {
@@ -407,6 +449,18 @@ static int voice_line(void *ctx, char *line)
     if (sscanf(line, "%31s %255s", key, val) != 2) return 0;
     double x = num(val);
     if (!strcmp(key, "klatt")) { strncpy(v->table, val, sizeof v->table - 1); }
+    else if (!strcmp(key, "pulso")) { strncpy(v->pulse, val, sizeof v->pulse - 1); }
+    else if (!strcmp(key, "pulso_mix")) v->k->src_mix = x;
+    else if (!strcmp(key, "pulso_seq")) v->k->src_seq = x > 0.5;
+    else if (!strcmp(key, "eq")) {
+        char a[40], b[40], c[40];
+        if (v->k->neq < 12 && sscanf(line, "%*s %39s %39s %39s", a, b, c) == 3) {
+            v->k->eq_f[v->k->neq] = num(a);
+            v->k->eq_g[v->k->neq] = num(b);
+            v->k->eq_q[v->k->neq] = num(c);
+            v->k->neq++;
+        }
+    }
     else if (!strcmp(key, "pitch"))   v->p->pitch = x;
     else if (!strcmp(key, "range"))   v->p->range = x;
     else if (!strcmp(key, "tempo"))   v->p->tempo = x;
@@ -447,6 +501,7 @@ int data_load_voice(rose_data *d, const char *dir, const char *name,
     snprintf(path, sizeof path, "%s/voices/%s.txt", dir, name);
     if (for_lines(path, voice_line, &v) < 0) return -1;
     if (strchr(v.table, '/') || strchr(v.table, '\\')) return -1;
+    if (strchr(v.pulse, '/') || strchr(v.pulse, '\\')) return -1;
 
     ktarget save[96];
     int had = d->has_klatt;
@@ -458,6 +513,13 @@ int data_load_voice(rose_data *d, const char *dir, const char *name,
         memcpy(d->kt, save, sizeof save);
         d->has_klatt = had;
         return -1;
+    }
+    if (v.pulse[0]) {
+        snprintf(path, sizeof path, "%s/%s", dir, v.pulse);
+        if (load_pulse(d, path) < 0) tk.src_mix = 0;
+    } else {
+        free(d->src); d->src = NULL; d->src_n = d->src_len = 0;
+        tk.src_mix = 0;
     }
     tk.fs = k->fs;
     tk.volume = k->volume;
@@ -494,6 +556,7 @@ void data_free(rose_data *d)
     free(d->hg);
     for (int i = 0; i < d->nvb; i++) { free(d->vb[i].k); free(d->vb[i].v); }
     free(d->vb);
+    free(d->src);
     free(d->cjm);
     free(d->cjj);
     free(d->cjstr);

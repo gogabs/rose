@@ -71,6 +71,8 @@ typedef struct {
     phdef  ph[96];
     ktarget kt[96];
     int    has_klatt;
+    float *src;              /* ciclos de pulso glotal medidos (src_n x src_len), ou NULL */
+    int    src_n, src_len;
     int    nph;
     kv    *lex;  int nlex;
     kv    *vq;   int nvq;   /* vogais.txt: E/O tônico aberto ou fechado */
@@ -175,6 +177,10 @@ typedef struct {
     double f4, b4, f5, b5;  /* F4/F5 da cascata (no F3 de referência) */
     double f3ref;           /* F3 típico da voz: F4/F5 se movem com F3 - f3ref */
     double p4, p5, p6;      /* frequências fixas do ramo paralelo */
+    int    neq;             /* equalização de timbre medida: filtros de pico */
+    double eq_f[12], eq_g[12], eq_q[12];
+    double src_mix;         /* pulso medido (rose_data.src) misturado ao LF, 0..1 */
+    int    src_seq;         /* 1 = percorre os ciclos gravados em sequência */
 } klatt_cfg;
 
 void klatt_cfg_default(klatt_cfg *k, prosody_cfg *p);

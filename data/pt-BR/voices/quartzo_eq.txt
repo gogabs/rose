@@ -1,0 +1,31 @@
+# quartzo_eq: timbre medido por tools/timbre.py (não editar à mão)
+klatt     klatt-quartzo.txt
+pitch     113
+range     1.53
+oq        0.58     # fração aberta do ciclo glotal
+tilt      0.0
+rd        0.70     # fonte LF: 0,3 tensa .. 2,7 soprosa (0 = fonte antiga)
+breath    0        # sopro misturado à voz (dB)
+flutter   0.006    # oscilação lenta do tom
+bwscale   1.0      # escala das larguras de banda
+gain      1.790
+f4        3771
+b4        250
+f5        4571
+b5        300
+p4        3400
+p5        4400
+p6        5300
+f3ref     2741
+tempo     1.16     # ritmo medido na gravação (multiplica a velocidade)
+micro     1.58     # tom depois de consoantes, medido (1 = padrão)
+eq        120  -3.1  1.2
+eq        250  -6.0  1.2
+eq        500  -6.0  1.2
+eq        900  -4.3  1.2
+eq        1500  2.0  1.2
+eq        2300  4.5  1.2
+eq        3300  6.0  1.2
+eq        4500  6.0  1.2
+eq        6000  -5.0  1.2
+eq        8000  2.6  1.2
