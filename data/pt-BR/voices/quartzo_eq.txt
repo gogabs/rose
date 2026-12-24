@@ -8,7 +8,7 @@ rd        0.70     # fonte LF: 0,3 tensa .. 2,7 soprosa (0 = fonte antiga)
 breath    0        # sopro misturado à voz (dB)
 flutter   0.006    # oscilação lenta do tom
 bwscale   1.0      # escala das larguras de banda
-gain      1.885
+gain      1.784
 f4        3771
 b4        250
 f5        4571
@@ -19,12 +19,13 @@ p6        5300
 f3ref     2741
 tempo     1.16     # ritmo medido na gravação (multiplica a velocidade)
 micro     1.58     # tom depois de consoantes, medido (1 = padrão)
-eq        120  -3.5  1.2
+eq        120  -3.8  1.2
 eq        250  -6.0  1.2
 eq        500  -6.0  1.2
-eq        900  -4.4  1.2
-eq        1500  1.7  1.2
-eq        2300  4.0  1.2
-eq        3300  6.0  1.2
-eq        4500  6.0  1.2
-eq        6000  -5.0  1.2
+eq        900  -5.0  1.2
+eq        1500  1.3  1.2
+eq        2300  4.6  1.2
+eq        3300  4.0  1.2
+eq        4500  4.0  1.2
+eq        6000  -4.0  1.2
+eq        8000  -0.4  1.2

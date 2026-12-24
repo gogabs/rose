@@ -26,7 +26,7 @@ FS = 22050
 L = 256                      # amostras por ciclo nos arquivos de pulso
 EQ_F = [120, 250, 500, 900, 1500, 2300, 3300, 4500, 6000, 8000]
 EQ_Q = 1.2
-EQ_MAX = [6, 6, 6, 6, 6, 6, 6, 6, 5, 4]
+EQ_MAX = [6, 6, 6, 6, 6, 5, 4, 4, 4, 3]   # reforço alto limitado: soa mais forte do que mede
 NFFT = 1024
 FREQS = np.fft.rfftfreq(NFFT, 1 / FS)
 
@@ -297,8 +297,13 @@ def render_ltas(voice, sents, tmp):
         fr = voiced_frames(x)
         a, c = ltas(x, fr)
         acc += a; cnt += c
-        if fr:
-            rms.append(np.sqrt(np.mean(np.concatenate([x[i:i + 441] ** 2 for i in fr]))))
+        # volume percebido: frase inteira com ponderação A (o ouvido pesa mais
+        # 1-5 kHz, onde a equalização costuma reforçar)
+        X = np.fft.rfft(x)
+        fa = np.fft.rfftfreq(len(x), 1 / FS)
+        f2 = fa ** 2
+        ra = (12194 ** 2 * f2 ** 2) / ((f2 + 20.6 ** 2) * np.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2) + 1e-30)
+        rms.append(np.sqrt(np.sum(np.abs(X * ra) ** 2)))
     return to_db(acc, cnt), float(np.median(rms)) if rms else 0
 
 
@@ -326,12 +331,13 @@ def main():
     write_pulse(os.path.join(mv.DATA, "pulso-%s.txt" % voice), [P], "pulso médio de " + voice)
     write_pulse(os.path.join(mv.DATA, "pulso-%s-real.txt" % voice), seq, "ciclos reais de " + voice)
 
+    # último campo: ajuste de ouvido do volume (dB) depois de igualar a medida
     variants = [
-        (voice + "_eq", []),
-        (voice + "_pulso", ["pulso     pulso-%s.txt" % voice, "pulso_mix 0.7"]),
-        (voice + "_real", ["pulso     pulso-%s-real.txt" % voice, "pulso_mix 1", "pulso_seq 1"]),
+        (voice + "_eq", [], 0.0),
+        (voice + "_pulso", ["pulso     pulso-%s.txt" % voice, "pulso_mix 0.7"], -2.5),
+        (voice + "_real", ["pulso     pulso-%s-real.txt" % voice, "pulso_mix 1", "pulso_seq 1"], 0.0),
     ]
-    for name, extra in variants:
+    for name, extra, trim in variants:
         eq, gain = [0.0] * len(EQ_F), base_gain
         for it in range(4):
             write_voice(base, name, extra, eq, gain)
@@ -347,6 +353,7 @@ def main():
             step = np.linalg.solve(A.T @ A + 2.0 * np.eye(len(EQ_F)), A.T @ d)
             eq = [float(np.clip(g + 0.9 * s, -EQ_MAX[j], EQ_MAX[j])) for j, (g, s) in enumerate(zip(eq, step))]
             print("%s rodada %d: erro médio %.1f dB" % (name, it, float(np.mean(err))))
+        gain *= 10 ** (trim / 20)
         write_voice(base, name, extra, eq, gain)
         print("  eq:", " ".join("%d:%+.1f" % (f, g) for f, g in zip(EQ_F, eq)))
 
