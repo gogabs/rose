@@ -264,6 +264,25 @@ static void prepare(rules *r)
         }
     }
 
+    /* átona antes da tônica (pretônica): vogal um pouco mais central, como na
+       fala corrida (m[e]nino, p[o]rtão, c[a]beça). O centro é o "6" da voz. */
+    {
+        int c6 = ph_find(d, "6");
+        if (c6 >= 0 && d->kt[c6].ok) {
+            const ktarget *C = &d->kt[c6];
+            for (int i = 0; i < n; i++) {
+                const char *ps = r->s->v[i].s;
+                if (r->cls[i] != PC_VOWEL || r->s->v[i].stress || ps[1] || !strchr("aeEoO", ps[0])) continue;
+                int pre = 0;
+                for (int j = i + 1; j < n && !r->s->v[j].wstart; j++)
+                    if (r->s->v[j].stress) { pre = 1; break; }
+                if (!pre) continue;
+                r->tg[i].F[0] += 0.15f * (C->F[0] - r->tg[i].F[0]);
+                r->tg[i].F[1] += 0.15f * (C->F[1] + 150 - r->tg[i].F[1]);
+            }
+        }
+    }
+
     /* formantes transparentes e loci velares olham a vogal vizinha */
     for (int i = 0; i < n; i++) {
         ktarget *k = &r->tg[i];
@@ -447,6 +466,26 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
             np++;
         }
 
+    /* frase = trecho entre pausas longas; cauda = depois da última tônica de
+       uma frase que termina em pausa longa (fim de frase de verdade) */
+    double *ph0 = malloc((size_t)n * sizeof *ph0), *ph1 = malloc((size_t)n * sizeof *ph1);
+    double *tail = malloc((size_t)n * sizeof *tail);
+    for (int i = 0; i < n;) {
+        int j = i;
+        while (j < n && !(r->cls[j] == PC_PAUSE && r->s->v[j].dur >= 100)) j++;
+        double a = r->t0[i], b = j < n ? r->t0[j] : total;
+        double tl = -1;
+        if (j < n && r->s->v[j].dur >= 150) {
+            for (int q = j - 1; q >= i; q--)
+                if ((r->cls[q] == PC_VOWEL || r->cls[q] == PC_NVOWEL) && r->s->v[q].stress) {
+                    tl = r->t0[q] + 0.5 * r->s->v[q].dur;
+                    break;
+                }
+        }
+        for (int q = i; q <= j && q < n; q++) { ph0[q] = a; ph1[q] = b; tail[q] = tl; }
+        i = j + 1;
+    }
+
     int si = 0, pi = 0;
     for (int f = 0; f < nf; f++) {
         double t = f * fr_ms;
@@ -516,6 +555,29 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
             }
             q->mf = (float)mf;
         }
+        /* declinação de intensidade ao longo da frase (até -3 dB) e cauda do
+           fim de frase: mais fraca e soprosa, como quem solta o ar */
+        if (av > 0 && ph1[si] - ph0[si] > 500) {
+            double x = (t - ph0[si]) / (ph1[si] - ph0[si]);
+            av -= (float)(3.0 * x);
+        }
+        double tx = 0;
+        if (tail[si] >= 0 && t > tail[si] && ph1[si] > tail[si]) {
+            tx = (t - tail[si]) / (ph1[si] - tail[si]);
+            if (tx > 1) tx = 1;
+            if (av > 0) {
+                av -= (float)(4.0 * tx);
+                float asp = av - 22 + (float)(10.0 * tx);
+                if (asp > ah) ah = asp;
+            }
+        }
+        /* ataque glotal: vogal que começa frase depois de pausa entra firme,
+           com um ou dois ciclos mais graves (como "ʔ") */
+        int gattack = 0;
+        if ((r->cls[si] == PC_VOWEL || r->cls[si] == PC_NVOWEL) && si > 0 && r->cls[si - 1] == PC_PAUSE &&
+            r->s->v[si - 1].dur >= 100 && u < 22)
+            gattack = 1;
+        if (gattack) q->mf *= (float)(0.86 + 0.14 * u / 22);
         /* fala rápida: chiados mais baixos, senão saltam do resto do texto */
         if (r->noise_cut > 0) {
             int c = r->cls[si];
@@ -542,8 +604,10 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
             if ((c == PC_VOWEL || c == PC_NVOWEL || c == PC_GLIDE) && si + 1 < n && r->cls[si + 1] == PC_PAUSE &&
                 r->s->v[si + 1].dur >= 150 && u > dur * 0.5)
                 rd += 1.0 * (u - dur * 0.5) / (dur * 0.5);
-            if (si > 0 && r->cls[si - 1] == PC_PAUSE && r->s->v[si - 1].dur >= 100 && u < 40)
+            if (gattack) rd -= 0.35 * (1 - u / 22);
+            else if (si > 0 && r->cls[si - 1] == PC_PAUSE && r->s->v[si - 1].dur >= 100 && u < 40)
                 rd += 0.3 * (1 - u / 40);
+            rd += 0.5 * tx;  /* cauda: mais soprosa */
             uint32_t h = (uint32_t)si * 2654435761u;
             rd += ((h >> 16) % 1000 / 1000.0 - 0.5) * 0.12;
             q->rd = (float)rd;
@@ -581,6 +645,7 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
 #undef SM
     free(tmp);
     free(keep);
+    free(ph0); free(ph1); free(tail);
     free(pt_t);
     free(pt_f);
     *nfr_out = nf;

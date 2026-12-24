@@ -45,6 +45,11 @@ static void pt(seg_t *g, float pos, double f0)
     if (g->npt < 3) { g->pos[g->npt] = pos; g->f0[g->npt] = (float)f0; g->npt++; }
 }
 
+static int isvow_cls(const phdef *p)
+{
+    return p && (p->cls == PC_VOWEL || p->cls == PC_NVOWEL || p->cls == PC_GLIDE);
+}
+
 static int is_vow(const rose_data *d, const char *s)
 {
     const phdef *p = P(d, s);
@@ -150,7 +155,21 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
                 const phdef *nx = P(d, pv->v[i + 1].s);
                 if (nx && nx->cls == PC_NASAL) x *= 0.85;
             }
+            /* tepe depois de consoante (branco, prato, livro): mais longo, senão some;
+               o trecho vocálico em volta do contato faz o papel da vogalzinha que
+               o brasileiro põe ali (b[ə]ranco) */
+            int ctap = p && p->cls == PC_TAP && i > 0 && !pv->v[i].wstart && !isvow_cls(P(d, pv->v[i - 1].s));
+            if (ctap) x *= 1.7;
+            /* l depois de consoante (publicação, bloco, claro): também some em fala rápida */
+            int cl = p && !strcmp(pv->v[i].s, "l") && i > 0 && !pv->v[i].wstart && !isvow_cls(P(d, pv->v[i - 1].s));
+            if (cl) x *= 1.25;
             if (isv && pv->v[i].stress) x *= 1.35;
+            else if (isv && !word_end) {
+                /* pretônica: um pouco mais curta (ritmo da fala corrida) */
+                int pre = 0;
+                for (int j = i + 1; j < n && !pv->v[j].wstart; j++) if (pv->v[j].stress) { pre = 1; break; }
+                if (pre) x *= 0.88;
+            }
             else if (isv && word_end && (!strcmp(pv->v[i].s, "i") || !strcmp(pv->v[i].s, "u"))) x *= 0.8;
             if (last_st >= 0 && i >= last_st && brk != BRK_NONE) x *= 1.25;
             /* fim de grupo que não é o último: alonga um pouco a tônica */
@@ -166,6 +185,7 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
                 if (isv && mn < 18) mn = 18;
                 if (mn < 10) mn = 10;
             }
+            if ((ctap || cl) && mn < 30 / pow(rate > 1 ? rate : 1, 0.25)) mn = 30 / pow(rate > 1 ? rate : 1, 0.25);
             if (x < mn) x = mn;
             dur[i] = x;
         }

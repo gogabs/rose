@@ -181,11 +181,11 @@ três	três[t r 'e j s]
 mas	mas[m a j s]
 # juntura entre palavras
 casa amarela	casa[k 'a z] amarela[a m a r 'E l 6]
-a amiga	a[a] amiga[a m 'i g 6]
+a amiga	a[a m 'i g 6] amiga[]
 de onde	de[dZ j] onde['o~ n dZ i]
-uma hora	uma['u~ m 6] hora['O r 6]
+uma hora	uma['u~ m] hora['O r 6]
 quase igual	quase[k w 'a z] igual[i g w 'a w]
-para ele	para[p a r 6] ele['e l i]
+para ele	para[p a r] ele['e l i]
 como uma	como[k 'o~ m] uma['u~ m 6]
 meu irmão	meu[m 'e w] irmão[i R m 'a~ w~]
 # números
@@ -232,9 +232,9 @@ US$ 5	cinco[s 'i~ N k u] dólares[d 'O l 6 r i s]
 2 l	dois[d 'o j z] litros[l 'i t r u s]
 30 °C	trinta[t r 'i~ n t 6] graus[g r 'a w s] célsios[s 'E w s j u s]
 # símbolos e endereços
-fulano@exemplo.com.br	fulano[f u l 'a~ n w] arroba[a R 'o b 6] exemplo[i z 'e~ m p l u] ponto[p 'o~ n t u] com[k o~ m] ponto[p 'o~ n t u] bê[b 'e] érre['E R i]
-www.site.com	dáblio[d 'a b l j u] dáblio[d 'a b l j u] dáblio[d 'a b l j u] ponto[p 'o~ n t u] site[s 'a j tS i] ponto[p 'o~ n t u] com[k o~]
-https://exemplo.com/pagina	agá[a g 'a] tê[t 'e] tê[t 'e] pê[p 'e] ésse['E s i] |dois pontos barra[b 'a R 6] barra[b 'a R 6] exemplo[i z 'e~ m p l u] ponto[p 'o~ n t u] com[k o~ m] barra[b 'a R 6] pagina[p a Z 'i~ n 6]
+fulano@exemplo.com.br	fulano[f u l 'a~ n w] arroba[a R 'o b] exemplo[i z 'e~ m p l u] ponto[p 'o~ n t u] com[k o~ w~] ponto[p 'o~ n t u] bê[b 'e] érre['E R i]
+www.site.com	dáblio[d 'a b l j u] dáblio[d 'a b l j u] dáblio[d 'a b l j u] ponto[p 'o~ n t u] site[s 'a j tS i] ponto[p 'o~ n t u] com[k o~ w~]
+https://exemplo.com/pagina	agá[a g 'a] tê[t 'e] tê[t 'e] pê[p 'e] ésse['E s i] |dois pontos barra[b 'a R 6] barra[b 'a R] exemplo[i z 'e~ m p l u] ponto[p 'o~ n t u] com[k o~ w~] barra[b 'a R 6] pagina[p a Z 'i~ n 6]
 a & b	a[a] e[i] comercial[k o m e R s i 'a w] bê[b 'e]
 C++	cê[s 'e] mais[m 'a j z] mais[m 'a j s]
 1 + 1 = 2	um['u~] mais[m 'a j z] um['u~] igual[i g w 'a w] dois[d 'o j s]
@@ -296,9 +296,9 @@ Kraków	kraków[k r a k 'O w]
 שלום	texto[t 'e s t w] em[e~ j~] hebraico[e b r 'a j k u]
 # frases
 Olá! Meu nome é Gabriel e eu moro no Brasil.	olá[o l 'a] |exclamação meu[m 'e w] nome[n 'o~ m j] é['E] gabriel[g a b r i 'E w] e[j] eu['e w] moro[m 'O r u] no[n u] brasil[b r a z 'i w] |ponto
-A casa da minha mãe tem um jardim muito bonito, com flores e árvores.	a[a] casa[k 'a z 6] da[d a] minha[m 'i~ J 6] mãe[m 'a~ j~] tem[t 'e~ j~] um['u~ N] jardim[Z a R dZ 'i~] muito[m 'u~ j~ t u] bonito[b o n 'i t u] |vírgula com[k o~] flores[f l 'o r i z] e[j] árvores['a R v o r i s] |ponto
+A casa da minha mãe tem um jardim muito bonito, com flores e árvores.	a[a] casa[k 'a z 6] da[d a] minha[m 'i~ J 6] mãe[m 'a~ j~] tem[t 'e~ j~] um['u~ N] jardim[Z a R dZ 'i~] muito[m 'u~ j~ t u] bonito[b o n 'i t u] |vírgula com[k o~ w~] flores[f l 'o r i z] e[j] árvores['a R v o r i s] |ponto
 Ontem o carro parou na rua, perto da escola.	ontem['o~ n t e~ j~] o[u] carro[k 'a R u] parou[p a r 'o w] na[n a] rua[R 'u 6] |vírgula perto[p 'E R t u] da[d a] escola[i s k 'O l 6] |ponto
-O arquivo foi salvo com sucesso.	o[w] arquivo[a R k 'i v u] foi[f 'o j] salvo[s 'a w v u] com[k o~] sucesso[s u s 'E s u] |ponto
+O arquivo foi salvo com sucesso.	o[w] arquivo[a R k 'i v u] foi[f 'o j] salvo[s 'a w v u] com[k o~ w~] sucesso[s u s 'E s u] |ponto
 Pressione Enter para continuar.	pressione[p r e s i 'o~ n j] enter[e~ n t 'e R] para[p a r 6] continuar[k o~ n tS i n u 'a R] |ponto
 Nenhuma mensagem nova.	nenhuma[n e~ J 'u~ m 6] mensagem[m e~ s 'a Z e~ j~] nova[n 'O v 6] |ponto
 Caixa de seleção marcada.	caixa[k 'a j S 6] de[dZ i] seleção[s e l e s 'a~ w~] marcada[m a R k 'a d 6] |ponto
@@ -420,7 +420,7 @@ Julia e Antonio	júlia[Z 'u l j 6] e[j] antônio[a~ n t 'o~ n j u]
 video	vídeo[v 'i dZ j u]
 # fim de sujeito longo antes do verbo
 A casa da minha avó fica perto do rio.	a[a] casa[k 'a z 6] da[d a] minha[m 'i~ J] avó[a v 'O] fica[f 'i k 6] perto[p 'E R t u] do[d u] rio[R 'i u] |ponto
-O professor de matemática explicou a matéria de novo.	o[u] professor[p r o f e s 'o R] de[dZ i] matemática[m a t e m 'a tS i k 6] explicou[i s p l i k 'o w] a[a] matéria[m a t 'E r j 6] de[dZ i] novo[n 'o v u] |ponto
+O professor de matemática explicou a matéria de novo.	o[u] professor[p r o f e s 'o R] de[dZ i] matemática[m a t e m 'a tS i k] explicou[i s p l i k 'o w] a[a] matéria[m a t 'E r j 6] de[dZ i] novo[n 'o v u] |ponto
 Ele fica perto do rio.	ele['e l i] fica[f 'i k 6] perto[p 'E R t u] do[d u] rio[R 'i u] |ponto
 # -om final com semivogal nasal
 bom	bom[b 'o~ w~]
@@ -428,3 +428,14 @@ bons	bons[b 'o~ w~ s]
 som	som[s 'o~ w~]
 marrom	marrom[m a R 'o~ w~]
 u	u['u]
+# vogais juntadas entre palavras, encontros consonantais
+Você elabora a amizade.	você[v o s 'e] elabora[l a b 'o r] a[a m i z 'a dZ i] amizade[] |ponto
+uma escola	uma['u~ m] escola[i s k 'O l 6]
+casa alta	casa[k 'a z] alta['a w t 6]
+da escola	da[d a] escola[i s k 'O l 6]
+trinta e quatro	trinta[t r 'i~ n t 6] e[i] quatro[k w 'a t r u]
+aqui imagino	aqui[a k 'i] imagino[m a Z 'i~ n u]
+branco	branco[b r 'a~ N k u]
+publicação	publicação[p u b l i k a s 'a~ w~]
+com	com[k o~ w~]
+tom	tom[t 'o~ w~]

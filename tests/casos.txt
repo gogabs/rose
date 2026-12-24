@@ -462,3 +462,15 @@ bons
 som
 marrom
 u
+
+# vogais juntadas entre palavras, encontros consonantais
+Você elabora a amizade.
+uma escola
+casa alta
+da escola
+trinta e quatro
+aqui imagino
+branco
+publicação
+com
+tom

@@ -21,7 +21,7 @@ u~   nvowel     1  95
 j    glide      1  45
 w    glide      1  45
 j~   glide      1  50
-w~   glide      1  50
+w~   glide      1  65
 p    stop       0  80
 b    stop       1  60
 t    stop       0  75
