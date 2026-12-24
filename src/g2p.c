@@ -232,6 +232,23 @@ void g2p_word(const rose_data *d, const char *word, phvec *out)
     unit *U = calloc((size_t)n + 1, sizeof *U);
     int nu = 0;
 
+    /* palavras que perderam o trema na reforma: o u soa (sequência, tranquilo) */
+    char asc[64];
+    int na = 0;
+    for (int i = 0; i < n && na < 63; i++) { int a_; uint32_t b = strip_acc(cps[i], &a_); asc[na++] = b < 128 ? (char)b : '?'; }
+    asc[na] = 0;
+    static const char *const KW[] = { "sequen", "frequen", "eloquen", "delinquen", "cinquen", "quinquen",
+        "tranquil", "aguent", "unguent", "linguist", "pinguim", "sagui", "equestr", "sequel", "arguir", "arguic", NULL };
+    int kw_at = -1;
+    for (int q = 0; KW[q] && kw_at < 0; q++) {
+        const char *hit = strstr(asc, KW[q]);
+        if (hit) {
+            const char *uq = strstr(hit, "qu"); const char *ug = strstr(hit, "gu");
+            const char *x = uq && (!ug || uq < ug) ? uq : ug;
+            if (x) kw_at = (int)(x - asc);
+        }
+    }
+
     /* ---- 2. unidades ---- */
     uint32_t last_base = 0, prev_base = 0, prev2_base = 0;
     for (int i = 0; i < n; i++) {
@@ -256,6 +273,11 @@ void g2p_word(const rose_data *d, const char *word, phvec *out)
             continue;
         }
         if (c == 's' && next == 'c' && i + 2 < n && cps[i + 2] == 'h') continue;  /* Schmidt */
+        /* sh inglês: show, flash, sushi (não em des-/trans- + h: desidratar não tem h) */
+        if (c == 's' && next == 'h' && strncmp(asc, "desh", 4) && strncmp(asc, "transh", 6)) {
+            U[nu].type = U_C; U[nu].c = DG_CH; nu++; i++;
+            continue;
+        }
         if (c == next && c < 128 && strchr("bdfgklmnptvz", (int)c)) continue;    /* Kelly, Müller */
         /* tchau, tcheco, Djalma, Djokovic: uma africada só */
         if (c == 't' && next == 'c' && i + 2 < n && cps[i + 2] == 'h') {
@@ -278,7 +300,7 @@ void g2p_word(const rose_data *d, const char *word, phvec *out)
             int a2;
             uint32_t v2 = strip_acc(cps[i + 2], &a2);
             if (is_vowel(v2) && nacc != A_ACUTE) {
-                int diaer = (nacc == A_DIAER);
+                int diaer = (nacc == A_DIAER) || i == kw_at;
                 int front = (v2 == 'e' || v2 == 'i');
                 U[nu].type = U_C;
                 if (c == 'q') U[nu].c = (front && !diaer) ? DG_QK : DG_QKW;
@@ -679,7 +701,7 @@ static void sandhi(const rose_data *d, phvec *p)
         int last = i + 1 < p->n && p->v[i + 1].wstart;
         /* você elabora, aqui imagino: vogal átona igual à tônica que acabou de
            soar se funde nela */
-        if (p->v[i].wstart && !a.stress && o.n > 0 && vowelish(d, a.s) && !strcmp(o.v[o.n - 1].s, a.s) &&
+        if (p->v[i].wstart && !a.stress && o.n > 0 && vowelish(d, a.s) && !strcmp(o.v[o.n - 1].s, a.s) && !o.v[o.n - 1].wstart &&
             !(i + 1 < p->n && p->v[i + 1].wstart)) {
             carry = 1;
             continue;
@@ -698,13 +720,13 @@ static void sandhi(const rose_data *d, phvec *p)
             /* palavra seguinte de uma vogal só (e, é, o): "trinta e quatro" fica claro */
             int nx1 = i + 2 >= p->n || p->v[i + 2].wstart;
             if (bv && (!strcmp(a.s, "6") || !strcmp(a.s, "a")) && strcmp(b, "j") && strcmp(b, "w") &&
-                ((a.wstart && (b0 == 'a' || b0 == '6')) || (!a.wstart && nv >= 2 && (!nx1 || b0 == 'a'))))
+                !a.wstart && nv >= 2 && (!nx1 || b0 == 'a'))
                 continue;
             if (bv && (!strcmp(a.s, "i") || !strcmp(a.s, "I"))) {
-                if (b0 == 'i') { if (!a.wstart) continue; }
+                if (b0 == 'i') { if (!a.wstart && !nx1) continue; }   /* esse e aquele: fica */
                 else strcpy(a.s, "j");
             } else if (bv && !strcmp(a.s, "u")) {
-                if (b0 == 'u') { if (!a.wstart) continue; }
+                if (b0 == 'u') { if (!a.wstart && !nx1) continue; }
                 else strcpy(a.s, "w");
             }
         }
