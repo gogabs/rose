@@ -566,8 +566,8 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
             tx = (t - tail[si]) / (ph1[si] - tail[si]);
             if (tx > 1) tx = 1;
             if (av > 0) {
-                av -= (float)(4.0 * tx);
-                float asp = av - 22 + (float)(10.0 * tx);
+                av -= (float)(1.5 * tx);
+                float asp = av - 32 + (float)(5.0 * tx);
                 if (asp > ah) ah = asp;
             }
         }
@@ -607,7 +607,7 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
             if (gattack) rd -= 0.35 * (1 - u / 22);
             else if (si > 0 && r->cls[si - 1] == PC_PAUSE && r->s->v[si - 1].dur >= 100 && u < 40)
                 rd += 0.3 * (1 - u / 40);
-            rd += 0.5 * tx;  /* cauda: mais soprosa */
+            rd += 0.15 * tx;  /* cauda: um pouco mais soprosa */
             uint32_t h = (uint32_t)si * 2654435761u;
             rd += ((h >> 16) % 1000 / 1000.0 - 0.5) * 0.12;
             q->rd = (float)rd;
