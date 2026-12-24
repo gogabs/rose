@@ -427,3 +427,26 @@ transação
 intransitivo
 transporte
 cansado
+
+# varredura: diminutivos, í/ú nasais, x, hiato, nomes sem acento
+mãezinha
+irmãozinho
+número
+único
+tímido
+próximos
+aproximar
+trouxeram
+galáxia
+fluxo
+homossexual
+marxista
+inexistente
+coexistir
+maximizar
+auxiliar
+sintaxe
+bairro
+sair
+Julia e Antonio
+video

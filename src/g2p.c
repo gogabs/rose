@@ -163,13 +163,30 @@ static int onset_cluster(const unit *a, const unit *b)
     return b->c == 'l' || b->c == 'r';
 }
 
-/* x entre vogais com som de ks em famílias de palavras que o léxico não
-   cobre: inflexão, flexível, circunflexo, complexidade, anexar, conexão,
-   fixar, sexual, tóxico, paradoxo, oxidar, oxigênio, axila, taxista, léxico */
-static int x_is_ks(const unit *U, int nu, int k)
+/* x em famílias de palavras que o léxico não cobre. Devolve 1 = ks, 2 = s,
+   3 = z, 0 = regra geral (ch).
+   ks: inflexão, flexível, circunflexo, complexidade, anexar, conexão, fixar,
+   sexual, homossexual, tóxico, paradoxo, oxidar, oxigênio, axila, taxista,
+   léxico, galáxia, fluxo, marxista, boxeador.
+   s: próximos, aproximar, trouxeram, maximizar, auxiliar, sintaxe.
+   z: inexistente, inexato, coexistir. */
+static int x_class(const unit *U, int nu, int k)
 {
     char p1 = k >= 1 ? U[k - 1].c : 0, p2 = k >= 2 ? U[k - 2].c : 0, p3 = k >= 3 ? U[k - 3].c : 0;
     char n1 = k + 1 < nu ? U[k + 1].c : 0, n2 = k + 2 < nu ? U[k + 2].c : 0;
+    char p4 = k >= 4 ? U[k - 4].c : 0;
+    if (p1 == 'e' && p2 == 'n' && p3 == 'i' && k == 3) return 3;        /* inex */
+    if (p1 == 'e' && p2 == 'o' && p3 == 'c' && k == 3) return 3;        /* coex */
+    if (p1 == 'o' && p2 == 'r' && p3 == 'p') return 2;                  /* próxim, aproxim */
+    if (p1 == 'u' && p2 == 'o' && p3 == 'r' && p4 == 't') return 2;     /* trouxe */
+    if (p1 == 'a' && p2 == 'm' && n1 == 'i' && n2 == 'm') return 2;     /* máxim, maximizar */
+    if (p1 == 'u' && p2 == 'a' && k == 2 && n1 == 'i' && n2 == 'l') return 2; /* auxil */
+    if (p1 == 'a' && p2 == 't' && p3 == 'n' && p4 == 'i') return 2;     /* sintaxe */
+    if (p1 == 'a' && p2 == 'l' && p3 == 'a' && p4 == 'g') return 1;     /* galáxia */
+    if (p1 == 'u' && p2 == 'l' && p3 == 'f') return 1;                  /* fluxo, influxo */
+    if (p1 == 'e' && p2 == 's' && n1 == 'u') return 1;                  /* homossexual, bissexual */
+    if (p1 == 'r' && p2 == 'a' && p3 == 'm') return 1;                  /* marxista */
+    if (p1 == 'o' && p2 == 'b' && k == 2) return 1;                     /* boxeador */
     if (p1 == 'e' && p2 == 'l' && (p3 == 'f' || p3 == 'p')) return 1;   /* flex, plex */
     if (p1 == 'e' && p2 == 'n' && k >= 3) return 1;                     /* anex, conex */
     if (p1 == 'e' && p2 == 'n' && k == 2) return 1;                     /* nexo */
@@ -293,7 +310,8 @@ void g2p_word(const rose_data *d, const char *word, phvec *out)
             if (k + 1 < nu && is_cons(&U[k + 1], DG_NH)) continue;
             if (k + 1 < nu && U[k + 1].type == U_C && U[k + 1].c < 128 &&
                 strchr("lmnrz", (int)U[k + 1].c) &&
-                (k + 2 >= nu || U[k + 2].type == U_C))
+                (k + 2 >= nu || U[k + 2].type == U_C) &&
+                !(U[k + 1].c == 'r' && k + 2 < nu && is_cons(&U[k + 2], 'r')))  /* bairro: rr não fecha a sílaba */
                 continue;
             b->role = R_GLIDE;
         }
@@ -343,6 +361,14 @@ void g2p_word(const rose_data *d, const char *word, phvec *out)
         else if (l1 == 's' && l2 == 'n' && l3 == 'e') penult = 1;
         st = (penult && ns >= 2) ? ns - 2 : ns - 1;
     }
+    /* diminutivo de palavra acentuada: mãezinha, irmãozinho, cafezinho -> zi */
+    if (n >= 7 && ns >= 3) {
+        int e = n;
+        if (cps[e - 1] == 's') e--;
+        if (e >= 6 && (cps[e - 1] == 'o' || cps[e - 1] == 'a') && cps[e - 2] == 'h' && cps[e - 3] == 'n' &&
+            cps[e - 4] == 'i' && cps[e - 5] == 'z')
+            st = ns - 2;
+    }
 
     /* ---- 5. fonemas ---- */
     int last_nasal = 0;
@@ -365,7 +391,8 @@ void g2p_word(const rose_data *d, const char *word, phvec *out)
             }
             if (!nas && nx && nx->type == U_C && nx->role == R_ONSET) {
                 if (nx->c == DG_NH) nas = 1;
-                else if (stressed && u->acc != A_ACUTE && (nx->c == 'm' || nx->c == 'n')) nas = 1;
+                /* cama, tema; número, único, tímido (í/ú agudos também) */
+                else if (stressed && (u->acc != A_ACUTE || v == 'i' || v == 'u') && (nx->c == 'm' || nx->c == 'n')) nas = 1;
             }
             int final_syl = (u->syl == ns - 1);
             int posttonic = (u->syl > st);
@@ -508,10 +535,12 @@ void g2p_word(const rose_data *d, const char *word, phvec *out)
             else if (coda) {
                 if (k == nu - 1) { pv_push(out, "k", 0); pv_push(out, "s", 0); }
                 else if (!soft_c(U, nu, k + 1)) pv_push(out, "s", 0);
-            } else if (pv->type == U_V && pv->role == R_GLIDE) pv_push(out, "S", 0);
+            } else if (x_class(U, nu, k) == 2) pv_push(out, "s", 0);
+            else if (x_class(U, nu, k) == 3) pv_push(out, "z", 0);
+            else if (pv->type == U_V && pv->role == R_GLIDE) pv_push(out, "S", 0);
             else if (pv->type == U_C && pv->c == 'n') pv_push(out, "S", 0);
             else if (k == 1 && U[0].type == U_V && U[0].c == 'e') pv_push(out, "z", 0);
-            else if (x_is_ks(U, nu, k)) { pv_push(out, "k", 0); pv_push(out, "s", 0); }
+            else if (x_class(U, nu, k) == 1) { pv_push(out, "k", 0); pv_push(out, "s", 0); }
             else pv_push(out, "S", 0);
             break;
         case 'z':

@@ -116,6 +116,12 @@ python tools\cmp_eo.py pt_br_50k.txt build\rose.exe data\pt-BR 50000 diff.tsv   
 python tools\make_vogais.py diff.tsv.all data\pt-BR\vogais.txt resid.tsv        # gera
 ```
 
+Para achar erros de pronúncia em massa, `tools/sweep.py` compara a transcrição de cada palavra de uma lista de frequência com a do eSpeak NG (que também erra: serve só para apontar onde olhar) e agrupa as diferenças por padrão (tônica, consoantes, nasal):
+
+```powershell
+python tools\sweep.py pt_br_50k.txt 50000      # resumo na tela, tudo em build\sweep.tsv
+```
+
 Se a voz usar nomes de fonemas diferentes, ajuste `data/voices/mbrola-br.map` e passe com `-m`.
 
 ## Estrutura
