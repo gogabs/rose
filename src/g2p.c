@@ -427,6 +427,8 @@ void g2p_word(const rose_data *d, const char *word, phvec *out)
             if (coda_nas >= 0 && (v == 'e' || v == 'o')) {
                 pv_push(out, v == 'e' ? "e~" : "o~", stressed);
                 if (v == 'e' && final_syl && j == k + 1) pv_push(out, "j~", 0);
+                /* bom, som, marrom: [õʊ̃], como o [ẽɪ̃] de bem */
+                if (v == 'o' && final_syl && j == k + 1) pv_push(out, "w~", 0);
                 last_nasal = 1;
                 continue;
             }

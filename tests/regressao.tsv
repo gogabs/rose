@@ -264,7 +264,7 @@ Você quer café?	você[v o s 'e] quer[k 'E R] café[k a f 'E] |interrogação
 Que dia lindo!	que[k i] dia[dZ 'i 6] lindo[l 'i~ n d u] |exclamação
 Ele chegou, sentou e dormiu.	ele['e l i] chegou[S e g 'o w] |vírgula sentou[s e~ n t 'o w] e[i] dormiu[d o R m 'i w] |ponto
 Primeiro: abra a porta.	primeiro[p r i m 'e j r u] |dois pontos abra['a b r] a[a] porta[p 'O R t 6] |ponto
-Bom dia. Tudo bem?	bom[b 'o~ n] dia[dZ 'i 6] |ponto tudo[t 'u d u] bem[b 'e~ j~] |interrogação
+Bom dia. Tudo bem?	bom[b 'o~ w~] dia[dZ 'i 6] |ponto tudo[t 'u d u] bem[b 'e~ j~] |interrogação
 # letras soltas e soletração
 a	á['a]
 b	bê[b 'e]
@@ -273,7 +273,7 @@ c	cê[s 'e]
 h	agá[a g 'a]
 k	cá[k 'a]
 w	dáblio[d 'a b l j u]
-y	ípsilon['i p I s i l o~]
+y	ípsilon['i p I s i l o~ w~]
 z	zê[z 'e]
 A	á['a]
 B	bê[b 'e]
@@ -422,3 +422,9 @@ video	vídeo[v 'i dZ j u]
 A casa da minha avó fica perto do rio.	a[a] casa[k 'a z 6] da[d a] minha[m 'i~ J] avó[a v 'O] fica[f 'i k 6] perto[p 'E R t u] do[d u] rio[R 'i u] |ponto
 O professor de matemática explicou a matéria de novo.	o[u] professor[p r o f e s 'o R] de[dZ i] matemática[m a t e m 'a tS i k 6] explicou[i s p l i k 'o w] a[a] matéria[m a t 'E r j 6] de[dZ i] novo[n 'o v u] |ponto
 Ele fica perto do rio.	ele['e l i] fica[f 'i k 6] perto[p 'E R t u] do[d u] rio[R 'i u] |ponto
+# -om final com semivogal nasal
+bom	bom[b 'o~ w~]
+bons	bons[b 'o~ w~ s]
+som	som[s 'o~ w~]
+marrom	marrom[m a R 'o~ w~]
+u	u['u]

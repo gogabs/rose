@@ -92,7 +92,7 @@ tom, faixa de entonação, ritmo e microentonação, e gera `klatt-<nome>.txt` e
 mede mal; os loci das consoantes são só informativos (o sopro de p/t/k encobre o começo
 da vogal).
 
-Depois, `tools/fit_voice.py gravacoes\voz1 quartzo --saida quartzo_ajustada` refina a voz por análise por síntese: sintetiza as 38 frases, alinha com a gravação (DTW) e move os formantes de cada fonema e o espectro das fricativas na direção do que foi gravado, algumas rodadas, com limites por passo e no total. `--saida` grava uma voz nova para comparar de ouvido; `--gerar` substitui a tabela da própria voz.
+Depois, `tools/fit_voice.py gravacoes\voz1 quartzo --saida quartzo_ajustada` refina a voz por análise por síntese: sintetiza as 38 frases, alinha com a gravação (DTW) e move os formantes de cada fonema e o espectro das fricativas na direção do que foi gravado, algumas rodadas, com limites por passo e no total. `--saida` grava uma voz nova para comparar de ouvido; `--gerar` substitui a tabela da própria voz. A Quartzo atual é a tabela medida e depois ajustada assim: para refazê-la, rode `measure_voice.py ... quartzo --gerar --tom 0.9` e em seguida `fit_voice.py gravacoes\voz1 quartzo --gerar`.
 
 ### Palavras de grafia igual
 

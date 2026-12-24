@@ -455,3 +455,10 @@ video
 A casa da minha avó fica perto do rio.
 O professor de matemática explicou a matéria de novo.
 Ele fica perto do rio.
+
+# -om final com semivogal nasal
+bom
+bons
+som
+marrom
+u

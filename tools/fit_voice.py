@@ -336,6 +336,9 @@ def main():
                     base = orig[s][q]
                     new = cur[s][q] * math.exp(m)
                     new = max(base * math.exp(-MAX_F), min(base * math.exp(MAX_F), new))
+                    # u/w: F1 e F2 só descem (subir aproxima do ô e tira o arredondamento)
+                    if s in ("u", "w") and q < 2:
+                        new = min(new, base)
                     if abs(new - cur[s][q]) >= 5:
                         changed.append(f"{s} F{q + 1} {cur[s][q]:.0f}->{new:.0f}")
                         cur[s][q] = new
@@ -360,6 +363,13 @@ def main():
                 if abs(new - cur[s][8]) >= 0.5:
                     changed.append(f"{s} AF {cur[s][8]:.0f}->{new:.0f}")
                     cur[s][8] = new
+            # não deixa as vogais fechadas encostarem nas médias (u virando ô)
+            for hi, mid in (("u", "o"), ("i", "e"), ("w", "o")):
+                if hi in cur and mid in cur:
+                    if cur[hi][0] > cur[mid][0] - 80:
+                        cur[hi][0] = cur[mid][0] - 80
+                    if hi != "i" and cur[hi][1] > cur[mid][1] - 120:
+                        cur[hi][1] = cur[mid][1] - 120
             print("  mudanças: " + (", ".join(changed) or "nenhuma"))
             write_table()
         best = min(range(len(hist)), key=lambda q: hist[q])
