@@ -847,8 +847,9 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
                        + A[2] * rsn_run(&k.p[2], fd) - A[3] * rsn_run(&k.p[3], fd)
                        + A[4] * rsn_run(&k.p[4], fd) + ab * fd * 0.5;
 
+            /* a equalização medida é das partes vozeadas: só na cascata, sem mexer no chiado das consoantes */
+            for (int m = 0; m < neq; m++) y = bq_run(&eq[m], y);
             double out = G_CASC * cfg->gain * y + G_PAR * par;
-            for (int m = 0; m < neq; m++) out = bq_run(&eq[m], out);
             double hp = out - k.hp_x + 0.995 * k.hp_y;
             k.hp_x = out;
             k.hp_y = hp;

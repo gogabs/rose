@@ -251,8 +251,13 @@ def analyse_pulses(folder, sents, tmp):
             break
         amps = np.array([allc[j][3] for j in r])
         ref = np.median(amps)
-        for j in r:
-            cy = allc[j][2] / ref
+        R = np.array([allc[j][2] / ref for j in r])
+        # tira o ruído sem perder a variação lenta: cada ciclo puxado para a
+        # média dos vizinhos (+-3) e alisado de leve no tempo
+        for q in range(len(R)):
+            nb = R[max(0, q - 3):q + 4].mean(axis=0)
+            cy = 0.35 * R[q] + 0.65 * nb
+            cy = np.convolve(np.r_[cy[-2:], cy, cy[:2]], [0.1, 0.2, 0.4, 0.2, 0.1], "valid")
             seq.append(cy - np.mean(cy))
     print("sequência real: %d ciclos de %d trechos" % (len(seq), min(len(runs), 99)))
     return P, np.array(seq)
