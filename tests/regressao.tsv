@@ -183,9 +183,9 @@ mas	mas[m a j s]
 casa amarela	casa[k 'a z] amarela[a m a r 'E l 6]
 a amiga	a[a] amiga[a m 'i g 6]
 de onde	de[dZ j] onde['o~ n dZ i]
-uma hora	uma['u~ m] hora['O r 6]
+uma hora	uma['u~ m 6] hora['O r 6]
 quase igual	quase[k w 'a z] igual[i g w 'a w]
-para ele	para[p a r] ele['e l i]
+para ele	para[p a r 6] ele['e l i]
 como uma	como[k 'o~ m] uma['u~ m 6]
 meu irmão	meu[m 'e w] irmão[i R m 'a~ w~]
 # números
@@ -232,9 +232,9 @@ US$ 5	cinco[s 'i~ N k u] dólares[d 'O l 6 r i s]
 2 l	dois[d 'o j z] litros[l 'i t r u s]
 30 °C	trinta[t r 'i~ n t 6] graus[g r 'a w s] célsios[s 'E w s j u s]
 # símbolos e endereços
-fulano@exemplo.com.br	fulano[f u l 'a~ n w] arroba[a R 'o b] exemplo[i z 'e~ m p l u] ponto[p 'o~ n t u] com[k o~ w~] ponto[p 'o~ n t u] bê[b 'e] érre['E R i]
+fulano@exemplo.com.br	fulano[f u l 'a~ n w] arroba[a R 'o b 6] exemplo[i z 'e~ m p l u] ponto[p 'o~ n t u] com[k o~ w~] ponto[p 'o~ n t u] bê[b 'e] érre['E R i]
 www.site.com	dáblio[d 'a b l j u] dáblio[d 'a b l j u] dáblio[d 'a b l j u] ponto[p 'o~ n t u] site[s 'a j tS i] ponto[p 'o~ n t u] com[k o~ w~]
-https://exemplo.com/pagina	agá[a g 'a] tê[t 'e] tê[t 'e] pê[p 'e] ésse['E s i] |dois pontos barra[b 'a R 6] barra[b 'a R] exemplo[i z 'e~ m p l u] ponto[p 'o~ n t u] com[k o~ w~] barra[b 'a R 6] pagina[p a Z 'i~ n 6]
+https://exemplo.com/pagina	agá[a g 'a] tê[t 'e] tê[t 'e] pê[p 'e] ésse['E s i] |dois pontos barra[b 'a R 6] barra[b 'a R 6] exemplo[i z 'e~ m p l u] ponto[p 'o~ n t u] com[k o~ w~] barra[b 'a R 6] pagina[p a Z 'i~ n 6]
 a & b	a[a] e[i] comercial[k o m e R s i 'a w] bê[b 'e]
 C++	cê[s 'e] mais[m 'a j z] mais[m 'a j s]
 1 + 1 = 2	um['u~] mais[m 'a j z] um['u~] igual[i g w 'a w] dois[d 'o j s]
@@ -420,7 +420,7 @@ Julia e Antonio	júlia[Z 'u l j 6] e[j] antônio[a~ n t 'o~ n j u]
 video	vídeo[v 'i dZ j u]
 # fim de sujeito longo antes do verbo
 A casa da minha avó fica perto do rio.	a[a] casa[k 'a z 6] da[d a] minha[m 'i~ J] avó[a v 'O] fica[f 'i k 6] perto[p 'E R t u] do[d u] rio[R 'i u] |ponto
-O professor de matemática explicou a matéria de novo.	o[u] professor[p r o f e s 'o R] de[dZ i] matemática[m a t e m 'a tS i k] explicou[i s p l i k 'o w] a[a] matéria[m a t 'E r j 6] de[dZ i] novo[n 'o v u] |ponto
+O professor de matemática explicou a matéria de novo.	o[u] professor[p r o f e s 'o R] de[dZ i] matemática[m a t e m 'a tS i k 6] explicou[i s p l i k 'o w] a[a] matéria[m a t 'E r j 6] de[dZ i] novo[n 'o v u] |ponto
 Ele fica perto do rio.	ele['e l i] fica[f 'i k 6] perto[p 'E R t u] do[d u] rio[R 'i u] |ponto
 # -om final com semivogal nasal
 bom	bom[b 'o~ w~]
@@ -430,7 +430,7 @@ marrom	marrom[m a R 'o~ w~]
 u	u['u]
 # vogais juntadas entre palavras, encontros consonantais
 Você elabora a amizade.	você[v o s 'e] elabora[l a b 'o r] a[a] amizade[a m i z 'a dZ i] |ponto
-uma escola	uma['u~ m] escola[i s k 'O l 6]
+uma escola	uma['u~ m 6] escola[i s k 'O l 6]
 casa alta	casa[k 'a z] alta['a w t 6]
 da escola	da[d a] escola[i s k 'O l 6]
 trinta e quatro	trinta[t r 'i~ n t 6] e[i] quatro[k w 'a t r u]
@@ -449,3 +449,5 @@ pinguim	pinguim[p i~ N g w 'i~ N]
 a aproximação	a[a] aproximação[a p r o s i m a s 'a~ w~]
 esse e aquele	esse['e s i] e[j] aquele[a k 'e l i]
 como o pai	como[k 'o~ m u] o[u] pai[p 'a j]
+para isso	para[p a r 6] isso['i s u]
+uma ótima ideia	uma['u~ m 6] ótima['O tS i m 6] ideia[i d 'E j 6]

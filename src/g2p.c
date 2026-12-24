@@ -720,7 +720,7 @@ static void sandhi(const rose_data *d, phvec *p)
             /* palavra seguinte de uma vogal só (e, é, o): "trinta e quatro" fica claro */
             int nx1 = i + 2 >= p->n || p->v[i + 2].wstart;
             if (bv && (!strcmp(a.s, "6") || !strcmp(a.s, "a")) && strcmp(b, "j") && strcmp(b, "w") &&
-                !a.wstart && nv >= 2 && (!nx1 || b0 == 'a'))
+                !a.wstart && nv >= 2 && (b0 == 'a' || b0 == '6'))  /* só a + a: casa alta; para isso fica */
                 continue;
             if (bv && (!strcmp(a.s, "i") || !strcmp(a.s, "I"))) {
                 if (b0 == 'i') { if (!a.wstart && !nx1) continue; }   /* esse e aquele: fica */
