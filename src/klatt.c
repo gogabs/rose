@@ -645,6 +645,15 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
             int c = r->cls[si];
             double dur = r->s->v[si].dur;
             if ((c == PC_VOWEL || c == PC_NVOWEL) && r->s->v[si].stress) rd -= 0.15;
+            /* átonas mais frouxas: a final (casa, verde) bem mais, a pretônica pouco */
+            else if (c == PC_VOWEL || c == PC_NVOWEL) {
+                int fin = 1;
+                for (int j = si + 1; j < n && !r->s->v[j].wstart && fin; j++)
+                    if (r->cls[j] == PC_VOWEL || r->cls[j] == PC_NVOWEL) fin = 0;
+                rd += fin ? 0.15 : 0.05;
+            }
+            /* a pressão do ar cai ao longo da frase: a voz vai relaxando */
+            if (ph1[si] - ph0[si] > 500) rd += 0.15 * (t - ph0[si]) / (ph1[si] - ph0[si]);
             if (c != PC_VOWEL && c != PC_NVOWEL && c != PC_GLIDE && c != PC_PAUSE && r->voiced[si]) rd += 0.15;
             if ((c == PC_VOWEL || c == PC_NVOWEL || c == PC_GLIDE) && si + 1 < n && r->cls[si + 1] == PC_PAUSE &&
                 r->s->v[si + 1].dur >= 150 && u > dur * 0.5)
@@ -680,7 +689,6 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
         for (int p = 0; p < (passes); p++) smooth3(tmp, nf, (kp)); \
         for (int f = 0; f < nf; f++) F[f].field = tmp[f]; } while (0)
     SM(av, 1, NULL);
-    SM(rd, 3, NULL);
     SM(mf, 2, NULL);
     SM(lip, 6, NULL);
     /* tom mais alto, voz um pouco mais forte (~+3,5 dB por oitava): os picos
@@ -691,9 +699,20 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
         if (cnt) {
             double ref = exp(sf / cnt);
             for (int f = 0; f < nf; f++)
-                if (F[f].av > 0) F[f].av *= (float)pow(F[f].f0 / ref, 0.6);
+                if (F[f].av > 0) {
+                    F[f].av *= (float)pow(F[f].f0 / ref, 0.6);
+                    /* tom alto vem com voz mais tensa (mais agudos), tom baixo
+                       com voz mais frouxa: ~0,3 de Rd por oitava */
+                    if (r->rd_base > 0) {
+                        double dr = -0.3 * log2(F[f].f0 / ref);
+                        if (dr > 0.25) dr = 0.25;
+                        if (dr < -0.25) dr = -0.25;
+                        F[f].rd += (float)dr;
+                    }
+                }
         }
     }
+    SM(rd, 3, NULL);
     for (int f = 0; f < nf; f++) F[f].f0 *= F[f].mf;
     SM(ah, 2, keep);
     SM(af, 1, keep);

@@ -139,7 +139,12 @@ typedef struct {
     double pitch;   /* F0 de base (Hz) */
     double range;   /* 1 = faixa normal de entonação; >1 = mais melódica */
     double tempo;   /* ritmo próprio da voz: multiplica a velocidade (1 = normal) */
+    double durk[10]; /* duração por classe (DUR_*), medida na gravação; 1 = padrão */
+    double cadence;  /* variação de cadência: 0 = ritmo uniforme, 1 = normal */
 } prosody_cfg;
+/* classes de duração ("dur NOME fator" no perfil de voz) */
+enum { DUR_VTON, DUR_VPRE, DUR_VFIN, DUR_STOP, DUR_FRIC, DUR_NASAL, DUR_LIQ, DUR_RHO, DUR_GLIDE, DUR_FINAL, DUR_N };
+extern const char *const dur_names[DUR_N];
 
 /* Segmento pronto para síntese: fonema, duração e pontos de F0. */
 typedef struct {

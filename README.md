@@ -107,7 +107,11 @@ A fonte glotal, os ganhos e as transições ficam em [src/klatt.c](src/klatt.c).
 
 Chaves extras do perfil: `rd` (qualidade da fonte LF; 0 = fonte antiga), `f3ref`
 (F4/F5 acompanham o F3 a partir daqui), `tempo` (ritmo próprio da voz, multiplica a
-velocidade) e `micro` (força da subida/descida de tom depois de consoantes).
+velocidade), `micro` (força da subida/descida de tom depois de consoantes), `cadencia`
+(variação do ritmo: clíticos mais rápidos, meio de frase longa acelerando, fim de frase
+desacelerando aos poucos, pausa maior depois de frase longa; 0 = ritmo uniforme, 1 = padrão)
+e `dur CLASSE fator` (duração por classe de fonema: vtonica, vpretonica, vatona, oclusiva,
+fricativa, nasal, liquida, rotica, semivogal e final).
 
 ### Voz a partir de uma gravação
 
@@ -119,6 +123,11 @@ mede mal; os loci das consoantes são só informativos (o sopro de p/t/k encobre
 da vogal).
 
 Depois, `tools/fit_voice.py gravacoes\voz1 quartzo --saida quartzo_ajustada` refina a voz por análise por síntese: sintetiza as 38 frases, alinha com a gravação (DTW) e move os formantes de cada fonema e o espectro das fricativas na direção do que foi gravado, algumas rodadas, com limites por passo e no total. `--saida` grava uma voz nova para comparar de ouvido; `--gerar` substitui a tabela da própria voz. A Quartzo atual é a tabela medida e depois ajustada assim: para refazê-la, rode `measure_voice.py ... quartzo --gerar --tom 0.9` e em seguida `fit_voice.py gravacoes\voz1 quartzo --gerar`.
+
+`tools/fit_dur.py gravacoes\voz1 quartzo --gerar` mede as durações do mesmo jeito: alinha
+síntese e gravação, compara quanto dura cada fonema e grava os fatores `dur` do perfil
+(relativos: o ritmo geral continua no `tempo`). Mostra também como a velocidade da
+gravação varia ao longo da frase.
 
 ### Palavras de grafia igual
 

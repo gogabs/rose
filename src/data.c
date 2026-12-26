@@ -395,8 +395,14 @@ void klatt_cfg_default(klatt_cfg *k, prosody_cfg *p)
     p->pitch = 110;
     p->range = 1.0;
     p->tempo = 1.0;
+    for (int i = 0; i < DUR_N; i++) p->durk[i] = 1.0;
+    p->cadence = 1.0;
     k->micro = 1.0;
 }
+
+const char *const dur_names[DUR_N] = {
+    "vtonica", "vpretonica", "vatona", "oclusiva", "fricativa", "nasal", "liquida", "rotica", "semivogal", "final"
+};
 
 typedef struct {
     klatt_cfg *k;
@@ -468,6 +474,16 @@ static int voice_line(void *ctx, char *line)
     else if (!strcmp(key, "pitch"))   v->p->pitch = x;
     else if (!strcmp(key, "range"))   v->p->range = x;
     else if (!strcmp(key, "tempo"))   v->p->tempo = x;
+    else if (!strcmp(key, "cadencia")) v->p->cadence = x;
+    else if (!strcmp(key, "dur")) {
+        char nm[32], fv[40];
+        if (sscanf(line, "%*s %31s %39s", nm, fv) == 2)
+            for (int i = 0; i < DUR_N; i++)
+                if (!strcmp(nm, dur_names[i])) {
+                    double y = num(fv);
+                    if (y >= 0.5 && y <= 2.0) v->p->durk[i] = y;
+                }
+    }
     else if (!strcmp(key, "micro"))   v->k->micro = x;
     else if (!strcmp(key, "oq"))      v->k->oq = x;
     else if (!strcmp(key, "rd"))      v->k->rd = x;

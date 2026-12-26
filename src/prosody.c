@@ -9,6 +9,10 @@
 #include <string.h>
 #include "internal.h"
 
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
 void sv_push(segvec *s, const seg_t *x)
 {
     if (s->n == s->cap) {
@@ -105,6 +109,11 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
     /* faixa de entonação: afasta ou aproxima cada fator de 1 */
     double rg = cfg->range > 0 ? cfg->range : 1.0;
 #define RG(m) (1.0 + ((m) - 1.0) * rg)
+    /* cadência: quanto variar o ritmo; menos em fala rápida, onde a
+       regularidade ajuda a entender */
+    double cv = cfg->cadence * (cfg->rate > 1 ? 1 / sqrt(cfg->rate) : 1.0);
+    int nsyl = 0;
+    for (int i = 0; i < n; i++) nsyl += is_vow(d, pv->v[i].s);
 
     if (n > 0) {
         double *dur = malloc((size_t)n * sizeof *dur);
@@ -125,6 +134,22 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
         /* pergunta com palavra interrogativa (onde fica?, o que houve?) cai no
            fim, como afirmação; a subida é das perguntas de sim ou não */
         int whq = wh && brk == BRK_QUESTION;
+        /* por palavra: sílabas e se tem tônica (palavra sem tônica = clítico:
+           de, o, que, com, se) */
+        int *wsyl = calloc((size_t)n, sizeof *wsyl), *wstr = calloc((size_t)n, sizeof *wstr);
+        for (int i = 0; i < n;) {
+            int j = i + 1, sy = 0, sr = 0;
+            while (j < n && !pv->v[j].wstart) j++;
+            for (int q = i; q < j; q++) {
+                if (is_vow(d, pv->v[q].s)) sy++;
+                if (pv->v[q].stress) sr = 1;
+            }
+            for (int q = i; q < j; q++) { wsyl[q] = sy; wstr[q] = sr; }
+            i = j;
+        }
+        int prev_st = -1;  /* vogal antes da tônica final */
+        for (int i = last_st - 1; i >= 0; i--) if (is_vow(d, pv->v[i].s)) { prev_st = i; break; }
+        int vseen = 0;
 
         for (int i = 0; i < n; i++) {
             const phdef *p = P(d, pv->v[i].s);
@@ -164,20 +189,70 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
             /* l depois de consoante (publicação, bloco, claro): também some em fala rápida */
             int cl = p && !strcmp(pv->v[i].s, "l") && i > 0 && !pv->v[i].wstart && !isvow_cls(P(d, pv->v[i - 1].s));
             if (cl) x *= 1.25;
+            int pre = 0;
+            if (isv && !pv->v[i].stress)
+                for (int j = i + 1; j < n && !pv->v[j].wstart; j++) if (pv->v[j].stress) { pre = 1; break; }
             if (isv && pv->v[i].stress) x *= 1.35;
             else if (isv && !word_end) {
                 /* pretônica: um pouco mais curta (ritmo da fala corrida) */
-                int pre = 0;
-                for (int j = i + 1; j < n && !pv->v[j].wstart; j++) if (pv->v[j].stress) { pre = 1; break; }
                 if (pre) x *= 0.88;
             }
             else if (isv && word_end && (!strcmp(pv->v[i].s, "i") || !strcmp(pv->v[i].s, "u"))) x *= 0.8;
+            /* duração por classe medida na gravação da voz (tools/fit_dur.py) */
+            if (p) {
+                int cat = -1;
+                if (isv) cat = pv->v[i].stress ? DUR_VTON : pre ? DUR_VPRE : DUR_VFIN;
+                else switch (p->cls) {
+                    case PC_STOP: cat = DUR_STOP; break;
+                    case PC_FRICATIVE: case PC_AFFRICATE: cat = DUR_FRIC; break;
+                    case PC_NASAL: cat = DUR_NASAL; break;
+                    case PC_LIQUID: case PC_TAP: cat = DUR_LIQ; break;
+                    case PC_RHOTIC: cat = DUR_RHO; break;
+                    case PC_GLIDE: cat = DUR_GLIDE; break;
+                }
+                if (cat >= 0) x *= cfg->durk[cat];
+            }
+            /* cadência: o ritmo não é uniforme. Clíticos passam rápido, palavra
+               longa comprime as átonas, o meio de frase longa acelera e cada
+               sílaba varia um pouco (sempre igual para o mesmo texto) */
+            if (cv > 0 && p) {
+                if (!wstr[i]) x *= 1 - (isv ? 0.12 : 0.06) * cv;
+                if (isv && !pv->v[i].stress && wsyl[i] >= 3) x *= 1 - 0.03 * cv * (wsyl[i] - 2 > 3 ? 3 : wsyl[i] - 2);
+                if (nsyl >= 8 && (last_st < 0 || i < last_st)) {
+                    /* perfil medido na gravação (tools/fit_dur.py): começo um pouco
+                       mais lento, acelera até a última palavra e aí desacelera */
+                    static const double PX[] = { 0, 0.3, 0.55, 0.8, 1.0 }, PY[] = { 0.03, 0.08, 0, -0.06, -0.08 };
+                    double fr = (vseen + 0.5) / nsyl, a = PY[4];
+                    for (int k = 0; k < 4; k++)
+                        if (fr <= PX[k + 1]) { a = PY[k] + (PY[k + 1] - PY[k]) * (fr - PX[k]) / (PX[k + 1] - PX[k]); break; }
+                    x *= 1 + cv * a;
+                }
+                if (nsyl > 12) x *= 1 - 0.04 * cv * (nsyl - 12 > 12 ? 1.0 : (nsyl - 12) / 12.0);
+                uint32_t h = (uint32_t)(i + 1) * 2654435761u ^ (uint32_t)nsyl * 40503u ^ (uint32_t)(unsigned char)pv->v[i].s[0] * 97u;
+                h ^= h >> 13; h *= 0x5bd1e995u; h ^= h >> 15;
+                double rnd = (h % 2001) / 1000.0 - 1.0;  /* -1..1 */
+                x *= 1 + (isv ? 0.05 : 0.03) * cv * rnd;
+                /* a sílaba antes da tônica final já começa a desacelerar */
+                if (i == prev_st && brk > BRK_QUOTE) x *= 1 + 0.06 * cv;
+            }
+            if (isv) vseen++;
             /* você elabora, aqui imagino: átona inicial igual à vogal que acabou de soar */
             if (isv && pv->v[i].wstart && !pv->v[i].stress && i > 0 && !strcmp(pv->v[i - 1].s, pv->v[i].s) &&
                 !(i + 1 < n && pv->v[i + 1].wstart)) x *= 0.45;
             /* para isso, uma escola: átona final antes de vogal vira passagem curta */
             if (isv && word_end && !pv->v[i].stress && i + 1 < n && isvow_cls(P(d, pv->v[i + 1].s))) x *= 0.55;
-            if (last_st >= 0 && i >= last_st && brk > BRK_QUOTE) x *= 1.25;
+            if (last_st >= 0 && i >= last_st && brk > BRK_QUOTE) {
+                /* alongamento de fim de frase: crescente até a última sílaba
+                   (rallentando), mais forte no ponto final que na vírgula */
+                double fl = 1.25;
+                if (cv > 0) {
+                    double str = brk >= BRK_PERIOD ? 1.0 : 0.6;
+                    double u = n - 1 > last_st ? (double)(i - last_st) / (n - 1 - last_st) : 1.0;
+                    double fn = isv ? 1 + str * (0.25 + 0.35 * u) : 1 + str * (0.12 + 0.20 * u);
+                    fl += (cv > 1 ? 1 : cv) * (fn - fl);
+                }
+                x *= fl * cfg->durk[DUR_FINAL];
+            }
             /* fim de grupo que não é o último: alonga um pouco a tônica */
             if (isv && grp[i] < ng - 1 && i == gst[grp[i]]) x *= 1.12;
             /* fala rápida: chiados (s, ch, R raspado, tch) encolhem mais que o
@@ -276,11 +351,14 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
             sv_push(out, &g);
             t += dur[i];
         }
-        free(g0); free(gT); free(gst); free(grp);
+        free(g0); free(gT); free(gst); free(grp); free(wsyl); free(wstr);
         free(dur);
     }
 
-    int pm = (int)(pause_ms(brk) / rate);
+    double pmf = pause_ms(brk) / rate;
+    /* frase longa pede pausa (respiração) mais longa; curta, mais curta */
+    if (cv > 0) pmf *= 1 + 0.3 * cv * ((nsyl > 20 ? 1.0 : nsyl / 20.0) - 0.5);
+    int pm = (int)pmf;
     if (pm < 20) pm = 20;
     seg_t g;
     memset(&g, 0, sizeof g);
