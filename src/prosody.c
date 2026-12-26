@@ -110,8 +110,9 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
     double rg = cfg->range > 0 ? cfg->range : 1.0;
 #define RG(m) (1.0 + ((m) - 1.0) * rg)
     /* cadência: quanto variar o ritmo; menos em fala rápida, onde a
-       regularidade ajuda a entender */
-    double cv = cfg->cadence * (cfg->rate > 1 ? 1 / sqrt(cfg->rate) : 1.0);
+       regularidade ajuda a entender. A escala 1.6 foi a preferida no teste
+       A/B/C/D (cadencia 1 no perfil = esse nível) */
+    double cv = 1.6 * cfg->cadence * (cfg->rate > 1 ? 1 / sqrt(cfg->rate) : 1.0);
     int nsyl = 0;
     for (int i = 0; i < n; i++) nsyl += is_vow(d, pv->v[i].s);
 
