@@ -51,6 +51,32 @@ O áudio sai frase a frase enquanto é gerado e para na hora ao interromper.
 Para testar o driver sem o NVDA (módulos falsos, DLL de verdade):
 `python nvda\test_driver.py build\addon\synthDrivers`.
 
+## SAPI 5 (Windows)
+
+```powershell
+.\sapi\build_sapi.ps1       # -> build\rose-sapi-<versão>.zip
+```
+
+Extraia o zip numa pasta fixa e rode `instalar.cmd` (pede administrador). Aparecem as vozes
+**Rose Âmbar**, **Rose Jade**, **Rose Ônix** e **Rose Quartzo** em qualquer programa SAPI 5
+(Narrador não, que só usa as vozes OneCore). Registra a DLL de 64 e a de 32 bits; não mova a
+pasta depois. `desinstalar.cmd` remove. Velocidade, tom, volume, marcadores (bookmarks) e
+soletração seguem o SAPI; interromper corta na hora.
+
+## Speech Dispatcher (Linux)
+
+```sh
+make && sudo make install   # rose, dados em /usr/local/share/rose, módulo sd_rose
+make test-speechd           # testa o protocolo sem o Speech Dispatcher
+```
+
+O `make install` põe `sd_rose` na pasta de módulos do Speech Dispatcher (pelo `pkg-config`) e
+`rose.conf` em `/etc/speech-dispatcher/modules`. Se o seu `speechd.conf` lista os módulos à
+mão, acrescente `AddModule "rose" "sd_rose" "rose.conf"`. Depois: `spd-say -o rose "Olá"`, ou
+escolha o Rose no Orca. O áudio é tocado pelo próprio Speech Dispatcher; marcas de índice,
+soletração, pontuação e os tipos de voz do SSIP (male1 = Âmbar, male2 = Ônix, male3 = Quartzo,
+female1 = Jade) funcionam.
+
 ## Testes
 
 ```powershell
