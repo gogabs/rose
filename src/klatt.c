@@ -80,6 +80,7 @@ typedef struct {
     float fnz;
     float rd;      /* qualidade de voz do modelo LF (tensa 0,3 .. soprosa 2,7) */
     float mf;      /* microentonação: fator sobre o F0 */
+    float lip;     /* arredondamento dos lábios (0..1): abaixa o chiado */
     unsigned char burst;
 } kfr;
 
@@ -198,6 +199,7 @@ typedef struct {
     double noise_cut;  /* dB a menos nos chiados (fala rápida) */
     double rd_base;    /* Rd do perfil de voz; 0 = fonte antiga */
     double micro;      /* escala da microentonação */
+    float *lip;        /* arredondamento por segmento */
 } rules;
 
 /* valor de F1/F2/F3 na fronteira consoante->vogal */
@@ -305,6 +307,39 @@ static void prepare(rules *r)
             k->L3 = f2 > 1700 ? L2 + 300 : 2300;
             k->F[1] = L2;
             k->F[2] = k->L3;
+        }
+    }
+
+    /* coarticulação entre vogais através da consoante (Öhman): o locus de F2
+       se desloca um pouco para as vogais vizinhas; e lábios arredondados de
+       u/o (antecipados antes, mantidos depois) abaixam F2/F3 da consoante e o
+       chiado (s de "su" mais grave que o de "si") */
+    for (int i = 0; i < n; i++) {
+        const char *ps = r->s->v[i].s;
+        int c = r->cls[i];
+        if (is_vowelish(c)) { r->lip[i] = strchr("uoOw", ps[0]) ? 1.f : 0.f; continue; }
+        if (c == PC_PAUSE) continue;
+        /* vogal seguinte (pula um r/l de encontro: "pra", "plu") e anterior */
+        int nv = -1, pv = -1;
+        if (i + 1 < n && is_vowelish(r->cls[i + 1])) nv = i + 1;
+        else if (i + 2 < n && (r->cls[i + 1] == PC_TAP || r->cls[i + 1] == PC_LIQUID) && is_vowelish(r->cls[i + 2])) nv = i + 2;
+        if (i > 0 && is_vowelish(r->cls[i - 1])) pv = i - 1;
+        float rnd_n = nv >= 0 && strchr("uoOw", r->s->v[nv].s[0]) ? 1.f : 0.f;
+        float rnd_p = pv >= 0 && strchr("uoOw", r->s->v[pv].s[0]) ? 0.5f : 0.f;
+        float lp = rnd_n > rnd_p ? rnd_n : rnd_p;
+        r->lip[i] = lp;
+        ktarget *k = &r->tg[i];
+        if (k->transp || !strcmp(ps, "J")) continue;
+        if (k->L2 > 0 && !k->velar && (nv >= 0 || pv >= 0)) {
+            float vf = nv >= 0 && pv >= 0 ? 0.5f * (r->tg[nv].F[1] + r->tg[pv].F[1])
+                     : r->tg[nv >= 0 ? nv : pv].F[1];
+            k->L2 += 0.12f * (vf - k->L2);
+        }
+        if (lp > 0) {
+            if (k->L2 > 0) k->L2 *= 1 - 0.10f * lp;
+            if (k->L3 > 0) k->L3 *= 1 - 0.05f * lp;
+            k->F[1] *= 1 - 0.08f * lp;
+            k->F[2] *= 1 - 0.05f * lp;
         }
     }
 
@@ -550,10 +585,20 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
                     else if (obs && r->voiced[si - 1]) mf *= 1 - 0.05 * r->micro * w;
                     else if (pc == PC_NASAL) mf *= 1 - 0.03 * r->micro * w;
                 }
+                /* fim da vogal: o tom já reage à consoante que vem (sobe antes
+                   de surda, desce antes de sonora) */
+                if (si + 1 < n) {
+                    int nc = r->cls[si + 1];
+                    double du = r->s->v[si].dur, w = u > du - 30 ? (u - (du - 30)) / 30 : 0;
+                    int obs = nc == PC_STOP || nc == PC_FRICATIVE || nc == PC_AFFRICATE;
+                    if (obs && !r->voiced[si + 1]) mf *= 1 + 0.02 * r->micro * w;
+                    else if (obs && r->voiced[si + 1]) mf *= 1 - 0.02 * r->micro * w;
+                }
             } else if (c != PC_GLIDE && c != PC_PAUSE && r->voiced[si]) {
                 mf *= 1 - 0.05 * r->micro;
             }
             q->mf = (float)mf;
+            q->lip = r->lip[si];
         }
         /* declinação de intensidade ao longo da frase (até -3 dB) e cauda do
            fim de frase: mais fraca e soprosa, como quem solta o ar */
@@ -637,6 +682,18 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
     SM(av, 1, NULL);
     SM(rd, 3, NULL);
     SM(mf, 2, NULL);
+    SM(lip, 6, NULL);
+    /* tom mais alto, voz um pouco mais forte (~+3,5 dB por oitava): os picos
+       de entonação ganham ênfase como na fala natural */
+    {
+        double sf = 0; int cnt = 0;
+        for (int f = 0; f < nf; f++) if (F[f].av > 0) { sf += log(F[f].f0); cnt++; }
+        if (cnt) {
+            double ref = exp(sf / cnt);
+            for (int f = 0; f < nf; f++)
+                if (F[f].av > 0) F[f].av *= (float)pow(F[f].f0 / ref, 0.6);
+        }
+    }
     for (int f = 0; f < nf; f++) F[f].f0 *= F[f].mf;
     SM(ah, 2, keep);
     SM(af, 1, keep);
@@ -680,7 +737,7 @@ typedef struct {
     rsn np, nz, c[5], p[5];
     double pos, T0, Te, rd;
     double tilt_z, asp_z, fric_z, fric_y, hp_x, hp_y;
-    double time;
+    double time, shim;
     uint32_t seed;
 } ksynth;
 
@@ -716,6 +773,7 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
     r.t0 = calloc((size_t)r.n, sizeof *r.t0);
     r.tin = calloc((size_t)r.n, sizeof *r.tin);
     r.tout = calloc((size_t)r.n, sizeof *r.tout);
+    r.lip = calloc((size_t)r.n, sizeof *r.lip);
     prepare(&r);
     int nf;
     kfr *F = build_frames(&r, fs, N, &nf);
@@ -728,6 +786,7 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
     k.Te = cfg->oq * k.T0;
     k.rd = cfg->rd;
     k.pos = k.T0;
+    k.shim = 1;
 
     short buf[2048];
     int nb = 0, aborted = 0;
@@ -773,9 +832,12 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
         }
         rsn_set_peak(&k.p[0], q->F[1] * fsc, 200, fs);
         rsn_set_peak(&k.p[1], q->F[2] * fsc, 300, fs);
-        rsn_set_peak(&k.p[2], cfg->p4, 400, fs);
-        rsn_set_peak(&k.p[3], cfg->p5, 500, fs);
-        rsn_set_peak(&k.p[4], cfg->p6, 800, fs);
+        {
+            double lf = 1 - 0.07 * q->lip;  /* lábios arredondados: chiado mais grave */
+            rsn_set_peak(&k.p[2], cfg->p4 * lf, 400, fs);
+            rsn_set_peak(&k.p[3], cfg->p5 * lf, 500, fs);
+            rsn_set_peak(&k.p[4], cfg->p6 * lf, 800, fs);
+        }
 
         for (int j = 0; j < N; j++) {
             double x = (double)j / N;
@@ -792,7 +854,10 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
                 double f0 = prev.f0 + (q->f0 - prev.f0) * x;
                 double tt = k.time;
                 double fl = (sin(2 * M_PI * 12.7 * tt) + sin(2 * M_PI * 7.1 * tt) + sin(2 * M_PI * 4.7 * tt)) / 3.0;
-                f0 *= 1.0 + cfg->flutter * fl + 0.004 * (rnd(&k) - 0.5);
+                /* jitter (~0,3%) e shimmer (~0,25 dB) por ciclo: voz humana nunca
+                   repete o ciclo igual */
+                f0 *= 1.0 + cfg->flutter * fl + 0.003 * gauss(&k);
+                k.shim = 1.0 + 0.03 * gauss(&k);
                 if (f0 < 40) f0 = 40;
                 k.T0 = fs / f0;
                 k.Te = cfg->oq * k.T0;
@@ -824,6 +889,7 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
                 double tv = cy[i0] + (cy[(i0 + 1) % sl] - cy[i0]) * fk;
                 g = smix * tv + (1 - smix) * g;
             }
+            g *= k.shim;
             k.pos += 1;
             k.time += 1.0 / fs;
             k.tilt_z = (1 - cfg->tilt) * g + cfg->tilt * k.tilt_z;
@@ -889,6 +955,6 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
     if (!aborted && nb) aborted = fn(user, buf, (size_t)nb) != 0;
 
     free(F);
-    free(r.tg); free(r.cls); free(r.voiced); free(r.t0); free(r.tin); free(r.tout);
+    free(r.tg); free(r.cls); free(r.voiced); free(r.t0); free(r.tin); free(r.tout); free(r.lip);
     return aborted ? 1 : 0;
 }
