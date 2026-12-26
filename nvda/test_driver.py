@@ -50,7 +50,11 @@ class WavePlayer:
             if cb:
                 cb()
 
+    drop_empty = False  # imita o nvwave parado: bloco vazio é ignorado, sem onDone
+
     def feed(self, data, size=None, onDone=None):
+        if self.drop_empty and not data and not self.q:
+            return
         with self.cv:
             while len(self.q) > 8 and not self.stopped:
                 self.cv.wait(0.05)
@@ -256,6 +260,13 @@ s._set_pitch(100); s._set_inflection(100); s._set_volume(100)
 events.clear(); s.speak(["Tom máximo.", IndexCommand(1)]); check(wait_for("done"), "tom/entonação/volume máximos")
 events.clear(); s.speak(["", "   ", IndexCommand(3)]); check(wait_for("done"), "texto vazio só com marcador")
 check([e[2] for e in events if e[1] == "index"] == [3], "marcador de texto vazio")
+
+# 4b. frase só com marcador e o player parado (som de erro ortográfico do NVDA)
+WavePlayer.drop_empty = True
+events.clear(); s.speak([IndexCommand(19)]); check(wait_for("done"), "só marcador, player parado")
+check([e[2] for e in events if e[1] == "index"] == [19], "marcador avisado mesmo sem áudio")
+events.clear(); s.speak([CharacterModeCommand(True), "b", IndexCommand(20)]); check(wait_for("done"), "letra depois do som")
+WavePlayer.drop_empty = False
 
 # 5. muitos cancelamentos seguidos (digitação rápida)
 for i in range(50):

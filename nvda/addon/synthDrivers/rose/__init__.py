@@ -235,6 +235,19 @@ class SynthDriver(BaseSynthDriver):
 			return 0 if self._alive(gen) else 1
 
 		cb = AUDIO_FN(on_audio)
+		# índices ainda não avisados: com o player parado (só um som do NVDA na
+		# frase, como no erro ortográfico) o bloco vazio não chama onDone, e o NVDA
+		# fica esperando o índice para sempre
+		pending = []
+		plock = threading.Lock()
+
+		def reached(idx):
+			with plock:
+				if idx not in pending:
+					return
+				pending.remove(idx)
+			synthIndexReached.notify(synth=self, index=idx)
+
 		for it in items:
 			if not self._alive(gen):
 				return
@@ -244,7 +257,9 @@ class SynthDriver(BaseSynthDriver):
 				self._dll.rose_synth(self._h, it[1].encode("utf-8"), cb, None)
 			elif kind == "index":
 				idx = it[1]
-				player.feed(b"", 0, onDone=lambda idx=idx: synthIndexReached.notify(synth=self, index=idx))
+				with plock:
+					pending.append(idx)
+				player.feed(b"", 0, onDone=lambda idx=idx: reached(idx))
 			elif kind == "break":
 				n = int(self._dll.rose_sample_rate(self._h) * it[1] / 1000)
 				if n > 0:
@@ -252,6 +267,8 @@ class SynthDriver(BaseSynthDriver):
 			elif kind == "done":
 				player.idle()
 				if self._alive(gen):
+					for idx in list(pending):
+						reached(idx)
 					synthDoneSpeaking.notify(synth=self)
 
 	# --- configurações ------------------------------------------------------
