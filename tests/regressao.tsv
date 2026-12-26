@@ -240,7 +240,7 @@ C++	cê[s 'e] mais[m 'a j z] mais[m 'a j s]
 1 + 1 = 2	um['u~] mais[m 'a j z] um['u~] igual[i g w 'a w] dois[d 'o j s]
 10 > 5	dez[d 'E j z] maior[m a j 'O R] que[k i] cinco[s 'i~ N k u]
 (entre parênteses)	entre['e~ n t r i] parênteses[p a r 'e~ n t e z i s] |vírgula
-"entre aspas"	entre['e~ n t r j] aspas['a s p 6 s]
+"entre aspas"	entre['e~ n t r j] aspas['a s p 6 s] |aspas
 item 1; item 2	item['i t e~ j~] um['u~ N] |ponto e vírgula item['i t e~ j~] dois[d 'o j s]
 # abreviações e siglas
 Sr. Pedro	senhor[s e~ J 'o R] pedro[p 'e d r u]
@@ -390,7 +390,7 @@ sim, claro	sim[s 'i~ N] |vírgula claro[k l 'a r u]
 jardins	jardins[Z a R dZ 'i~ N s]
 # trans- + vogal
 trânsito	trânsito[t r 'a~ z i t u]
-transeunte	transeunte[t r a~ z i 'u~ n tS i]
+transeunte	transeunte[t r a~ z e 'u~ n tS i]
 transa	transa[t r 'a~ z 6]
 transação	transação[t r a~ z a s 'a~ w~]
 intransitivo	intransitivo[i~ n t r a~ z i tS 'i v u]
@@ -451,3 +451,11 @@ esse e aquele	esse['e s i] e[j] aquele[a k 'e l i]
 como o pai	como[k 'o~ m u] o[u] pai[p 'a j]
 para isso	para[p a r 6] isso['i s u]
 uma ótima ideia	uma['u~ m 6] ótima['O tS i m 6] ideia[i d 'E j 6]
+# conteúdo, trouxa, pronome com hífen, aspas, pergunta
+conteúdo	conteúdo[k o~ n t e 'u d u]
+trouxa	trouxa[t r 'o w S 6]
+trouxe	trouxe[t r 'o w s i]
+colocá-los	colocá[k o l o k 'a] los[l u s]
+fazê-lo	fazê[f a z 'e] lo[l u]
+Ela disse "sim" e saiu.	ela['E l 6] disse[dZ 'i s i] |aspas sim[s 'i~ N] |aspas e[i] saiu[s a 'i w] |ponto
+Você vem amanhã para a festa?	você[v o s 'e] vem[v 'e~ j~] amanhã[a m a~ J 'a~ m] para[p a r 6] a[a] festa[f 'E s t 6] |interrogação

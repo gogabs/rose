@@ -145,3 +145,10 @@ internet	i~ t e R n 'E t i
 software	s 'O f t w E R
 mouse	m 'a w z i
 nvda	e~ n i v e d e 'a
+
+# pronomes átonos depois de hífen (colocá-los, fazê-lo)
+lo	l u
+la	l 6
+los	l u s
+las	l 6 s
+vos	v u s

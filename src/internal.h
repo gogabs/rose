@@ -50,7 +50,7 @@ typedef struct {
 } symdef;
 
 enum brk {
-    BRK_NONE, BRK_COMMA, BRK_SEMI, BRK_COLON,
+    BRK_NONE, BRK_QUOTE, BRK_COMMA, BRK_SEMI, BRK_COLON,
     BRK_PERIOD, BRK_QUESTION, BRK_EXCLAM, BRK_PARA
 };
 

@@ -262,7 +262,7 @@ int rose_synth(rose *f, const char *text, rose_audio_fn audio, void *user)
 
 static const char *brk_name(int b)
 {
-    static const char *n[] = { "", "vírgula", "ponto e vírgula", "dois pontos",
+    static const char *n[] = { "", "aspas", "vírgula", "ponto e vírgula", "dois pontos",
                                "ponto", "interrogação", "exclamação", "parágrafo" };
     return (b >= 0 && b <= BRK_PARA) ? n[b] : "";
 }

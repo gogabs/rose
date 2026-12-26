@@ -18,14 +18,14 @@
 ¡	abre exclamação	most
 ...	reticências	all	period
 …	reticências	all	period
-"	aspas	most
-“	abre aspas	most
-”	fecha aspas	most
+"	aspas	most	quote
+“	abre aspas	most	quote
+”	fecha aspas	most	quote
 '	apóstrofo	all
-‘	abre aspas simples	most
-’	apóstrofo	most
-«	abre aspas angulares	most
-»	fecha aspas angulares	most
+‘	abre aspas simples	most	quote
+’	apóstrofo	most	quote
+«	abre aspas angulares	most	quote
+»	fecha aspas angulares	most	quote
 (	abre parêntese	most	comma
 )	fecha parêntese	most	comma
 [	abre colchete	most

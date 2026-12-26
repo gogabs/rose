@@ -150,7 +150,9 @@ class SynthDriver(BaseSynthDriver):
 
 		def flush():
 			if text:
-				s = "".join(text).strip()
+				# pedaços separados não podem grudar: com erro ortográfico o NVDA manda
+				# "erro ortográfico" e a letra como textos separados (virava "ortográficoc")
+				s = " ".join(text).strip()
 				if s:
 					jobs.append(("text", s, dict(mods)))
 				text.clear()

@@ -487,3 +487,12 @@ esse e aquele
 como o pai
 para isso
 uma ótima ideia
+
+# conteúdo, trouxa, pronome com hífen, aspas, pergunta
+conteúdo
+trouxa
+trouxe
+colocá-los
+fazê-lo
+Ela disse "sim" e saiu.
+Você vem amanhã para a festa?

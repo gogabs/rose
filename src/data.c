@@ -201,6 +201,7 @@ static int parse_level(const char *s)
 
 static int parse_brk(const char *s)
 {
+    if (!strcmp(s, "quote"))       return BRK_QUOTE;   /* aspas: respiro curto */
     if (!strcmp(s, "comma"))       return BRK_COMMA;
     if (!strcmp(s, "semicolon"))   return BRK_SEMI;
     if (!strcmp(s, "colon"))       return BRK_COLON;

@@ -29,6 +29,7 @@ static const phdef *P(const rose_data *d, const char *s)
 static int pause_ms(int brk)
 {
     switch (brk) {
+    case BRK_QUOTE:    return 90;
     case BRK_COMMA:    return 170;
     case BRK_SEMI:     return 260;
     case BRK_COLON:    return 260;
@@ -176,7 +177,7 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
                 !(i + 1 < n && pv->v[i + 1].wstart)) x *= 0.45;
             /* para isso, uma escola: átona final antes de vogal vira passagem curta */
             if (isv && word_end && !pv->v[i].stress && i + 1 < n && isvow_cls(P(d, pv->v[i + 1].s))) x *= 0.55;
-            if (last_st >= 0 && i >= last_st && brk != BRK_NONE) x *= 1.25;
+            if (last_st >= 0 && i >= last_st && brk > BRK_QUOTE) x *= 1.25;
             /* fim de grupo que não é o último: alonga um pouco a tônica */
             if (isv && grp[i] < ng - 1 && i == gst[grp[i]]) x *= 1.12;
             /* fala rápida: chiados (s, ch, R raspado, tch) encolhem mais que o
@@ -207,6 +208,10 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
         }
 
         double exc = (brk == BRK_EXCLAM) ? 1.1 : 1.0;
+        /* pergunta de sim/não: a frase inteira fica mais alta e quase sem
+           declinação, até a subida final (Você vem amanhã?) */
+        int ynq = brk == BRK_QUESTION && !whq;
+        if (ynq) exc = 1.07;
         double t = 0;
         int first_wh_st = 1;
         for (int i = 0; i < n; i++) {
@@ -224,7 +229,7 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
                 double frac = gT[G] > 0 ? (t - g0[G] + dur[i] / 2) / gT[G] : 0.5;
                 /* cada grupo começa um pouco abaixo do anterior */
                 double top = 1.08 - 0.035 * G;
-                double span = ng > 1 ? 0.14 : 0.18;
+                double span = (ng > 1 ? 0.14 : 0.18) * (ynq ? 0.35 : 1.0);
                 double decl = B * RG(exc * (top - span * frac));
                 double f = decl;
                 if (pv->v[i].stress) f *= RG(1.12);
@@ -239,6 +244,7 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
                     case BRK_QUESTION: pt(&g, 10, B * RG(1.0));  pt(&g, 90, B * RG(1.38)); break;
                     case BRK_EXCLAM:   pt(&g, 10, B * RG(1.35)); pt(&g, 90, B * RG(0.9));  break;
                     case BRK_COMMA:    pt(&g, 10, decl);         pt(&g, 90, B * RG(1.08)); break;
+                    case BRK_QUOTE:    pt(&g, 10, f);            pt(&g, 90, f * RG(1.03)); break;
                     /* afirmação: começa no nível da declinação e cai, sem pico antes */
                     default:
                         pt(&g, 10, whq ? decl * RG(1.04) : decl);
@@ -251,6 +257,7 @@ void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
                     case BRK_QUESTION: gg = 1.15; break;
                     case BRK_EXCLAM:   gg = 0.8;  break;
                     case BRK_COMMA:    gg = 1.06; break;
+                    case BRK_QUOTE:    gg = 1.0;  break;
                     default:           gg = whq ? 0.80 : 0.76; break;
                     }
                     pt(&g, 50, B * RG(gg));

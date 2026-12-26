@@ -178,7 +178,7 @@ static int x_class(const unit *U, int nu, int k)
     if (p1 == 'e' && p2 == 'n' && p3 == 'i' && k == 3) return 3;        /* inex */
     if (p1 == 'e' && p2 == 'o' && p3 == 'c' && k == 3) return 3;        /* coex */
     if (p1 == 'o' && p2 == 'r' && p3 == 'p') return 2;                  /* próxim, aproxim */
-    if (p1 == 'u' && p2 == 'o' && p3 == 'r' && p4 == 't') return 2;     /* trouxe */
+    if (p1 == 'u' && p2 == 'o' && p3 == 'r' && p4 == 't' && n1 == 'e') return 2;  /* trouxe (trouxa é ch) */
     if (p1 == 'a' && p2 == 'm' && n1 == 'i' && n2 == 'm') return 2;     /* máxim, maximizar */
     if (p1 == 'u' && p2 == 'a' && k == 2 && n1 == 'i' && n2 == 'l') return 2; /* auxil */
     if (p1 == 'a' && p2 == 't' && p3 == 'n' && p4 == 'i') return 2;     /* sintaxe */
@@ -728,6 +728,8 @@ static void hiatus(const rose_data *d, phvec *p)
     for (int i = 0; i + 1 < p->n; i++) {
         ph_t *a = &p->v[i], *b = &p->v[i + 1];
         if (a->stress || b->wstart || !vowelish(d, b->s)) continue;
+        /* conteúdo, reúne: antes de ú/í tônico o e fica e */
+        if (b->stress && (b->s[0] == 'u' || b->s[0] == 'i')) continue;
         if (!strcmp(a->s, "e")) strcpy(a->s, "i");
         else if (!strcmp(a->s, "o")) strcpy(a->s, "u");
     }
