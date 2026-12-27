@@ -496,3 +496,28 @@ colocá-los
 fazê-lo
 Ela disse "sim" e saiu.
 Você vem amanhã para a festa?
+# normalização conservadora: só com contexto
+no dia 22/12/2026
+em 1/1/2000
+às 8:05
+das 10:00 às 12:00
+12:44h
+segunda, 12/10/2026
+dia 12/10
+de 1/2 xícara
+de 10/10/2026 a 12/10/2026
+10:00-12:00
+século XXI
+séculos XIX e XX
+cap. IV
+D. Pedro II
+Luís XIV
+rainha Elizabeth II
+João Paulo II
+II Guerra Mundial
+DC
+Maria D. Silva
+MIX
+Schröder
+Zürich
+fornos

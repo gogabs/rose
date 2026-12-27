@@ -68,6 +68,97 @@ static void emit_break(itemvec *o, int brk)
 
 static int isalnum_cp(uint32_t c) { return uc_isalpha(c) || uc_isdigit(c); }
 
+/* ---- contexto ----
+ * Formatos ambíguos (12:44, 12/10/2026, XXI) só são interpretados quando o
+ * texto confirma: "às 12:44", "dia 12/10", "século XXI". Sem pista, leitura
+ * literal. Uma expansão também vale para a seguinte ligada por "e", "a",
+ * "às"...: "das 10:00 às 12:00", "séculos XIX e XX". */
+enum { CTX_NONE, CTX_TIME, CTX_DATE, CTX_ROM_CARD, CTX_ROM_ORD, CTX_ROM_ORDF };
+typedef struct { int end, kind; } nctx;
+
+/* k-ésima palavra antes da posição atual (0 = a última), sem atravessar pausa */
+static const char *prevw(const itemvec *o, int k)
+{
+    for (int i = o->n - 1; i >= 0; i--) {
+        if (o->v[i].type == IT_BREAK) return NULL;
+        if (k-- == 0) return o->v[i].text;
+    }
+    return NULL;
+}
+
+/* palavra antes de uma vírgula: "segunda, 12/10" */
+static const char *prevw_comma(const itemvec *o)
+{
+    int i = o->n - 1;
+    if (i < 1 || o->v[i].type != IT_BREAK || o->v[i].brk > BRK_COMMA) return NULL;
+    return o->v[i - 1].type == IT_WORD ? o->v[i - 1].text : NULL;
+}
+
+static int in_list(const char *w, const char *const *l)
+{
+    if (!w) return 0;
+    for (; *l; l++) if (!strcmp(w, *l)) return 1;
+    return 0;
+}
+
+static const char *const CHAIN_W[] = { "e", "a", "à", "às", "ao", "aos", "até", "ou", NULL };
+
+/* continuação de uma expansão anterior do mesmo tipo? */
+static int chained(const itemvec *o, const nctx *x, int kind)
+{
+    if (x->kind != kind || x->end <= 0 || x->end > o->n) return 0;
+    for (int i = x->end; i < o->n; i++) if (o->v[i].type == IT_BREAK) return 0;
+    if (o->n == x->end) return 1;                     /* 10:00-12:00 */
+    return o->n - x->end == 1 && in_list(o->v[o->n - 1].text, CHAIN_W);
+}
+
+/* palavra (só letras, minúsculas) que começa em c[k], pulando um espaço */
+static int word_after(const uint32_t *c, int n, int k, char *w, int wl, int *end)
+{
+    if (k < n && c[k] == ' ') k++;
+    int s = k, m = 0;
+    while (k < n && uc_isalpha(c[k])) k++;
+    if (k == s) return 0;
+    for (int q = s; q < k && m < wl - 1; q++) {
+        uint32_t lc = uc_lower(c[q]);
+        if (lc >= 128) return 0;
+        w[m++] = (char)lc;
+    }
+    w[m] = 0;
+    *end = k;
+    return 1;
+}
+
+static const char *const TIME_BEFORE[] = {
+    "às", "as", "das", "até", "desde", "pelas", "entre", "hora", "horas",
+    "horário", "horários", NULL
+};
+static const char *const TIME_AFTER[] = { "h", "hs", "hr", "hrs", "hora", "horas", NULL };
+static const char *const WEEKDAYS[] = {
+    "segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo",
+    "feira", "hoje", "ontem", "amanhã", NULL
+};
+/* data com dia, mês e ano */
+static const char *const DATE3_BEFORE[] = {
+    "dia", "dias", "em", "de", "desde", "até", "entre", "no", "data", "datas",
+    "datado", "datada", "vencimento", "nascimento", "nascido", "nascida", NULL
+};
+/* dia e mês sem ano ("1/2" é ambíguo demais): só com pista forte */
+static const char *const DATE2_BEFORE[] = { "dia", "dias", NULL };
+
+static int time_ctx(const itemvec *o, const nctx *x)
+{
+    return in_list(prevw(o, 0), TIME_BEFORE) || chained(o, x, CTX_TIME);
+}
+
+static int date_ctx(const itemvec *o, const nctx *x, int with_year)
+{
+    const char *p = prevw(o, 0);
+    if (in_list(p, with_year ? DATE3_BEFORE : DATE2_BEFORE) || in_list(p, WEEKDAYS)) return 1;
+    if (in_list(prevw_comma(o), WEEKDAYS)) return 1;
+    return chained(o, x, CTX_DATE);
+}
+
 /* ---- letras ---- */
 
 static const char *letter_name(uint32_t c)
@@ -183,6 +274,119 @@ static int pronounceable(const uint32_t *c, int n)
            duas seguidas (INSS, OMS) não */
         if (k > 0 && isv(c[k - 1]) && b < 128 && strchr("lrsmnzx", (int)b)) continue;
         return 0;
+    }
+    return 1;
+}
+
+/* ---- algarismos romanos ---- */
+
+/* valor de I..MMMCMXCIX em maiúsculas e na forma canônica; 0 se não for */
+static int roman_value(const uint32_t *c, int len)
+{
+    static const char *R[4][10] = {
+        { "", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX" },
+        { "", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC" },
+        { "", "C", "CC", "CCC", "CD", "D", "DC", "DCC", "DCCC", "CM" },
+        { "", "M", "MM", "MMM", "", "", "", "", "", "" },
+    };
+    if (len < 1 || len > 15) return 0;
+    char s[16];
+    for (int k = 0; k < len; k++) {
+        if (c[k] >= 128 || !strchr("IVXLCDM", (int)c[k])) return 0;
+        s[k] = (char)c[k];
+    }
+    s[len] = 0;
+    /* tenta as dezenas de milhar para baixo, casando o prefixo mais longo */
+    int pos = 0, v = 0;
+    for (int g = 3, mul = 1000; g >= 0; g--, mul /= 10) {
+        int best = 0, bl = 0;
+        for (int dgt = 1; dgt <= 9; dgt++) {
+            size_t l = strlen(R[g][dgt]);
+            if (l && (int)l > bl && !strncmp(s + pos, R[g][dgt], l)) { best = dgt; bl = (int)l; }
+        }
+        pos += bl;
+        v += best * mul;
+    }
+    return pos == len ? v : 0;
+}
+
+static const char *const ROM_CARD_BEFORE[] = {
+    "século", "séculos", "capítulo", "capítulos", "volume", "volumes", "parte",
+    "partes", "tomo", "tomos", "ato", "atos", "livro", "fascículo", "título",
+    "anexo", "anexos", "fase", "seção", "cena", NULL
+};
+static const char *const ROM_TITLES[] = {
+    "rei", "rainha", "papa", "imperador", "imperatriz", "dom", "dona", "príncipe",
+    "princesa", "czar", "czarina", "duque", "duquesa", "conde", "condessa", NULL
+};
+static const char *const ROM_TITLES_F[] = {
+    "rainha", "imperatriz", "dona", "princesa", "czarina", "duquesa", "condessa", NULL
+};
+static const char *const ROM_NAMES[] = {
+    "pedro", "joão", "paulo", "luís", "luiz", "henrique", "carlos", "jorge",
+    "eduardo", "filipe", "felipe", "afonso", "manuel", "fernando", "bento", "pio",
+    "leão", "gregório", "napoleão", "ricardo", "guilherme", "frederico",
+    "francisco", "inocêncio", "clemente", "bonifácio", "urbano", "sebastião",
+    "dinis", "alexandre", "nicolau", "ivan", "gustavo", "constantino", "justiniano",
+    "otávio", "luís", "sancho", "jaime", "estêvão", "vítor", "humberto", "juan",
+    "elizabeth", "isabel", "maria", "catarina", "vitória", "ana", "leonor", NULL
+};
+static const char *const ROM_NAMES_F[] = {
+    "elizabeth", "isabel", "maria", "catarina", "vitória", "ana", "leonor", NULL
+};
+
+/* que leitura o contexto pede para o romano em c[..j)? */
+static int roman_ctx(const uint32_t *c, int n, int j, const itemvec *o, const nctx *x)
+{
+    const char *p0 = prevw(o, 0), *p1 = prevw(o, 1);
+    if (in_list(p0, ROM_CARD_BEFORE)) return CTX_ROM_CARD;
+    /* D. Pedro II, Luís XIV, rei Fulano III, João Paulo II */
+    if (in_list(p0, ROM_NAMES) || (p0 && in_list(p1, ROM_TITLES))) {
+        int fem = in_list(p0, ROM_NAMES_F) || in_list(p1, ROM_TITLES_F);
+        return fem ? CTX_ROM_ORDF : CTX_ROM_ORD;
+    }
+    /* I Guerra Mundial */
+    char w[16];
+    int we;
+    if (word_after(c, n, j, w, sizeof w, &we) && !strcmp(w, "guerra")) return CTX_ROM_ORDF;
+    for (int k = CTX_ROM_CARD; k <= CTX_ROM_ORDF; k++) if (chained(o, x, k)) return k;
+    return CTX_NONE;
+}
+
+/* ---- nomes estrangeiros com trema ---- */
+
+/* Müller, Schröder, Händel: ä/ö/ü (fora de gü/qü do português antigo) marcam
+   palavra germânica, com acento na primeira sílaba. Escreve a forma
+   aportuguesada ("míler" fica com "ll", que a g2p já trata) em *out. */
+static int umlaut_word(const uint32_t *low, int ll, strbuf *out)
+{
+    int has = 0, acc = 0;
+    for (int k = 0; k < ll; k++) {
+        uint32_t ch = low[k];
+        if (ch == 0xE4 || ch == 0xF6) has = 1;
+        else if (ch == 0xFC && !(k > 0 && (low[k - 1] == 'g' || low[k - 1] == 'q'))) has = 1;
+        else if (ch == 0xE1 || ch == 0xE9 || ch == 0xED || ch == 0xF3 || ch == 0xFA ||
+                 ch == 0xE2 || ch == 0xEA || ch == 0xF4) acc = 1;
+    }
+    if (!has) return 0;
+    int done = acc;   /* já tem acento gráfico: respeita */
+    for (int k = 0; k < ll; k++) {
+        uint32_t ch = low[k];
+        int vow = ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+                  ch == 0xE4 || ch == 0xF6 || ch == 0xFC;
+        if (vow && !done) {
+            switch (ch) {
+            case 'a': ch = 0xE1; break;
+            case 'e': case 0xE4: ch = 0xE9; break;
+            case 'i': case 0xFC: ch = 0xED; break;
+            case 'o': ch = 0xF3; break;
+            case 'u': ch = 0xFA; break;
+            case 0xF6: ch = 0xEA; break;
+            }
+            done = 1;
+        } else if (ch == 0xE4 || ch == 0xF6) ch = 'e';
+        else if (ch == 0xFC && !(k > 0 && (low[k - 1] == 'g' || low[k - 1] == 'q'))) ch = 'i';
+        sb_putcp(out, ch);
     }
     return 1;
 }
@@ -331,7 +535,7 @@ static void say_currency(strbuf *b, int cur, uint64_t ip, int has_cents, uint64_
 /*
  * Lê um número a partir de c[i]. Devolve o índice seguinte.
  */
-static int parse_number(const uint32_t *c, int n, int i, int *pending_cur, itemvec *o)
+static int parse_number(const uint32_t *c, int n, int i, int *pending_cur, itemvec *o, nctx *x)
 {
     strbuf b;
     sb_init(&b);
@@ -359,17 +563,21 @@ static int parse_number(const uint32_t *c, int n, int i, int *pending_cur, itemv
 
     if (has_slash) {
         int np = split_parts(c, i, j, '/', ps, pl, 8);
-        if (np == 3 && pl[0] <= 2 && pl[1] <= 2 && (pl[2] == 2 || pl[2] == 4) &&
-            all_digits(c, ps[0], pl[0]) && all_digits(c, ps[1], pl[1]) && all_digits(c, ps[2], pl[2])) {
+        if ((np == 3 || np == 2) && pl[0] <= 2 && pl[1] <= 2 && (np == 2 || pl[2] == 2 || pl[2] == 4) &&
+            all_digits(c, ps[0], pl[0]) && all_digits(c, ps[1], pl[1]) &&
+            (np == 2 || all_digits(c, ps[2], pl[2])) && date_ctx(o, x, np == 3)) {
             uint64_t dd = to_u64(c + ps[0], pl[0]), mm = to_u64(c + ps[1], pl[1]);
             if (dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12) {
                 if (dd == 1) sb_word(&b, "primeiro"); else num_cardinal(dd, 0, &b);
                 sb_word(&b, "de");
                 sb_word(&b, MONTHS[mm]);
-                sb_word(&b, "de");
-                num_cardinal(to_u64(c + ps[2], pl[2]), 0, &b);
+                if (np == 3) {
+                    sb_word(&b, "de");
+                    num_cardinal(to_u64(c + ps[2], pl[2]), 0, &b);
+                }
                 emit_sb(o, &b);
                 sb_free(&b);
+                x->end = o->n; x->kind = CTX_DATE;
                 return j;
             }
         }
@@ -387,11 +595,15 @@ static int parse_number(const uint32_t *c, int n, int i, int *pending_cur, itemv
         if ((np == 2 || np == 3) && pl[0] <= 2 && pl[1] == 2 && (np == 2 || pl[2] == 2)) {
             uint64_t h = to_u64(c + ps[0], pl[0]), m = to_u64(c + ps[1], pl[1]);
             uint64_t s = np == 3 ? to_u64(c + ps[2], pl[2]) : 0;
-            if (h < 24 && m < 60 && s < 60) {
+            char w[8];
+            int we = j, after = word_after(c, n, j, w, sizeof w, &we) && in_list(w, TIME_AFTER) &&
+                                !(we < n && isalnum_cp(c[we]));
+            if (h < 24 && m < 60 && s < 60 && (after || time_ctx(o, x))) {
                 say_time(&b, h, m, 1, s, np == 3);
                 emit_sb(o, &b);
                 sb_free(&b);
-                return j;
+                x->end = o->n; x->kind = CTX_TIME;
+                return after ? we : j;
             }
         }
         for (int k = 0; k < np && k < 8; k++) {
@@ -478,6 +690,7 @@ static int parse_number(const uint32_t *c, int n, int i, int *pending_cur, itemv
                 say_time(&b, h, m, ml > 0, 0, 0);
                 emit_sb(o, &b);
                 sb_free(&b);
+                x->end = o->n; x->kind = CTX_TIME;
                 return k + ml;
             }
         }
@@ -517,7 +730,7 @@ static int parse_number(const uint32_t *c, int n, int i, int *pending_cur, itemv
 /* ---- palavras ---- */
 
 static int parse_word(const rose_data *d, const uint32_t *c, int n, int i,
-                      int *pending_cur, itemvec *o)
+                      int *pending_cur, itemvec *o, nctx *x)
 {
     int j = i;
     while (j < n && uc_isalpha(c[j])) j++;
@@ -564,6 +777,21 @@ static int parse_word(const rose_data *d, const uint32_t *c, int n, int i,
         }
     }
 
+    /* D. Pedro, D. Maria: "dom"/"dona" só antes de nome de nobre conhecido
+       (em "Maria D. Silva" o D. é inicial) */
+    if (len == 1 && c[i] == 'D' && j + 2 < n && c[j] == '.' && c[j + 1] == ' ' && uc_isupper(c[j + 2])) {
+        strbuf nx;
+        sb_init(&nx);
+        for (int k = j + 2; k < n && uc_isalpha(c[k]); k++) sb_putcp(&nx, uc_lower(c[k]));
+        int royal = in_list(nx.s, ROM_NAMES), fem = in_list(nx.s, ROM_NAMES_F);
+        sb_free(&nx);
+        if (royal) {
+            push_item(o, IT_WORD, fem ? "dona" : "dom", 0);
+            sb_free(&w);
+            return j + 1;
+        }
+    }
+
     /* abreviação com ponto ou indicador ordinal: "sr.", "nº" */
     if (j < n && (c[j] == '.' || c[j] == 0xBA || c[j] == 0xAA)) {
         strbuf key;
@@ -580,6 +808,25 @@ static int parse_word(const rose_data *d, const uint32_t *c, int n, int i,
             while (k < n && c[k] == ' ') k++;
             if (c[j] == '.' && (k >= n || c[k] == '\n')) emit_break(o, BRK_PERIOD);
             return j + 1;
+        }
+    }
+
+    /* algarismo romano, só com contexto: século XXI, D. Pedro II, II Guerra */
+    /* "Maria D. Silva": letra com ponto antes de outro nome é inicial */
+    int initial = len == 1 && j + 2 < n && c[j] == '.' && c[j + 1] == ' ' && uc_isupper(c[j + 2]);
+    if (len <= 9 && !initial) {
+        int rv = roman_value(c + i, len);
+        int kind = rv > 0 ? roman_ctx(c, n, j, o, x) : CTX_NONE;
+        if (kind != CTX_NONE) {
+            strbuf r;
+            sb_init(&r);
+            if (kind == CTX_ROM_CARD || rv > 10) num_cardinal((uint64_t)rv, 0, &r);
+            else num_ordinal((unsigned)rv, kind == CTX_ROM_ORDF, &r);
+            emit_sb(o, &r);
+            sb_free(&r);
+            sb_free(&w);
+            x->end = o->n; x->kind = kind;
+            return j;
         }
     }
 
@@ -637,6 +884,16 @@ static int parse_word(const rose_data *d, const uint32_t *c, int n, int i,
         return j;
     }
 
+    strbuf g;
+    sb_init(&g);
+    if (umlaut_word(low, ll, &g)) {
+        push_item(o, IT_WORD, g.s, 0);
+        sb_free(&g);
+        sb_free(&w);
+        return j;
+    }
+    sb_free(&g);
+
     push_item(o, IT_WORD, w.s, 0);
     sb_free(&w);
     return j;
@@ -670,6 +927,7 @@ void normalize(const rose_data *d, const char *utf8, int level, itemvec *o)
     }
     n = translit(d, &c, n);
     int pending = CUR_NONE;
+    nctx ctx = { 0, CTX_NONE };
     int i = 0;
 
     while (i < n) {
@@ -685,8 +943,8 @@ void normalize(const rose_data *d, const char *utf8, int level, itemvec *o)
             continue;
         }
 
-        if (uc_isdigit(ch)) { i = parse_number(c, n, i, &pending, o); continue; }
-        if (uc_isalpha(ch)) { i = parse_word(d, c, n, i, &pending, o); continue; }
+        if (uc_isdigit(ch)) { i = parse_number(c, n, i, &pending, o, &ctx); continue; }
+        if (uc_isalpha(ch)) { i = parse_word(d, c, n, i, &pending, o, &ctx); continue; }
 
         int prev_alpha = i > 0 && uc_isalpha(c[i - 1]);
         int next_alpha = i + 1 < n && uc_isalpha(c[i + 1]);

@@ -112,3 +112,6 @@ lazaro	lázaro
 virginia	virgínia
 video	vídeo
 videos	vídeos
+cap.	capítulo
+vol.	volume
+séc.	século

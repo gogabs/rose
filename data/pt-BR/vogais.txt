@@ -2519,3 +2519,6 @@ zeta	aberta
 zora	aberta
 zoro	aberta
 zoya	aberta
+fornos	aberta
+socorros	aberta
+rogos	aberta
