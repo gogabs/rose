@@ -133,10 +133,10 @@ public class RoseTtsService extends TextToSpeechService {
             cb.error(TextToSpeech.ERROR_INVALID_REQUEST);
             return;
         }
-        String profile = profileOf(req.getVoiceName());
-        // pedido sem voz explícita (ou com a voz padrão do sistema): a escolhida no app
-        if (profile == null || req.getVoiceName().equals(onGetDefaultVoiceNameFor(LANG, COUNTRY, "")))
-            profile = prefs.getString(PREF_VOICE, RoseEngine.DEFAULT_VOICE);
+        // A voz escolhida no app vale sempre. O nome de voz que vem no pedido não
+        // serve: o Android guarda a voz padrão que recebeu na primeira vez e
+        // continua mandando esse nome mesmo depois de a escolha mudar no app.
+        String profile = prefs.getString(PREF_VOICE, RoseEngine.DEFAULT_VOICE);
         if (!engine.setVoice(profile)) engine.setVoice(RoseEngine.DEFAULT_VOICE);
 
         int rate = req.getSpeechRate() * prefs.getInt(PREF_RATE, 100) / 100;
