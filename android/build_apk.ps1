@@ -1,0 +1,91 @@
+﻿# Gera build\rose-<versão>.apk sem Gradle: NDK (clang) para o motor, aapt2,
+# javac, d8, zipalign e apksigner do Android SDK.
+#
+#   $env:ANDROID_HOME = 'C:\caminho\do\sdk'   (ou android\sdk dentro do repo)
+#   .\android\build_apk.ps1
+#
+# Precisa no SDK: platforms;android-35, build-tools;35.0.0 e um ndk.
+# Assina com a chave de depuração em ~\.android\debug.keystore (criada se faltar).
+param([string[]]$Abis = @('arm64-v8a', 'armeabi-v7a', 'x86_64'))
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+Set-Location $root
+
+$sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } elseif ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { Join-Path $PSScriptRoot 'sdk' }
+if (-not (Test-Path $sdk)) { throw "Android SDK não encontrado ($sdk). Defina ANDROID_HOME." }
+$platform = Get-ChildItem "$sdk\platforms" -Directory | Sort-Object { [int]($_.Name -replace '\D', '') } | Select-Object -Last 1
+$bt = Get-ChildItem "$sdk\build-tools" -Directory | Sort-Object { [version]($_.Name -replace '-.*', '') } | Select-Object -Last 1
+$ndk = Get-ChildItem "$sdk\ndk" -Directory | Sort-Object { [version]$_.Name } | Select-Object -Last 1
+if (-not $platform -or -not $bt -or -not $ndk) { throw 'faltam platforms, build-tools ou ndk no SDK' }
+$androidJar = Join-Path $platform.FullName 'android.jar'
+$tc = Join-Path $ndk.FullName 'toolchains\llvm\prebuilt\windows-x86_64\bin'
+
+$manifest = [xml](Get-Content android\AndroidManifest.xml -Raw -Encoding utf8)
+$version = $manifest.manifest.versionName
+$out = Join-Path $root 'build\android'
+if (Test-Path $out) { Remove-Item -Recurse -Force $out }
+New-Item -ItemType Directory -Force "$out\classes", "$out\gen", "$out\assets\data", "$out\lib" | Out-Null
+
+function Invoke-Tool($exe) {
+    # avisos no stderr não são erro (no PowerShell 5.1 viram exceção com Stop)
+    $ErrorActionPreference = 'Continue'
+    & $exe @args 2>&1 | ForEach-Object { "$_" }
+    if ($LASTEXITCODE) { throw "$exe falhou ($LASTEXITCODE)" }
+}
+
+# ---- motor nativo ----
+$triples = @{ 'arm64-v8a' = 'aarch64-linux-android'; 'armeabi-v7a' = 'armv7a-linux-androideabi';
+              'x86_64' = 'x86_64-linux-android'; 'x86' = 'i686-linux-android' }
+$src = @(Get-ChildItem src\*.c | ForEach-Object FullName) + (Resolve-Path android\jni\rose_jni.c).Path
+foreach ($abi in $Abis) {
+    New-Item -ItemType Directory -Force "$out\lib\$abi" | Out-Null
+    $clang = Join-Path $tc "$($triples[$abi])21-clang.cmd"
+    Invoke-Tool $clang -std=c99 -O2 -fPIC -shared -Iinclude -Wall -Wno-unused-parameter `
+        @src -o "$out\lib\$abi\librose.so" -lm -llog `
+        '-Wl,-z,max-page-size=16384' '-Wl,--build-id=sha1' -s
+    Write-Host "ok: lib/$abi/librose.so"
+}
+
+# ---- dados (sem os arquivos derivados da gravação, que não são públicos) ----
+Copy-Item -Recurse data\pt-BR "$out\assets\data\pt-BR"
+Get-ChildItem "$out\assets\data" -Recurse -File |
+    Where-Object { $_.Name -like 'pulso-*' -or $_.Name -like '*_pulso.txt' -or $_.Name -like '*_real.txt' } |
+    Remove-Item
+
+# ---- recursos e manifesto ----
+$aapt2 = Join-Path $bt.FullName 'aapt2.exe'
+Invoke-Tool $aapt2 compile --dir android\res -o "$out\res.zip"
+Invoke-Tool $aapt2 link -I $androidJar --manifest android\AndroidManifest.xml `
+    -A "$out\assets" --java "$out\gen" -o "$out\base.apk" "$out\res.zip" --min-sdk-version 21 --target-sdk-version 35
+
+# ---- Java ----
+$java = @(Get-ChildItem android\src -Recurse -Filter *.java | ForEach-Object FullName) +
+        @(Get-ChildItem "$out\gen" -Recurse -Filter *.java | ForEach-Object FullName)
+Invoke-Tool javac -encoding UTF-8 -source 8 -target 8 '-Xlint:-options' -bootclasspath $androidJar `
+    -d "$out\classes" @java
+$classes = Get-ChildItem "$out\classes" -Recurse -Filter *.class | ForEach-Object FullName
+Invoke-Tool (Join-Path $bt.FullName 'd8.bat') --release --min-api 21 --lib $androidJar --output $out @classes
+
+# ---- monta o APK ----
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+$zip = [IO.Compression.ZipFile]::Open("$out\base.apk", 'Update')
+try {
+    [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, "$out\classes.dex", 'classes.dex') | Out-Null
+    foreach ($abi in $Abis) {
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, "$out\lib\$abi\librose.so", "lib/$abi/librose.so") | Out-Null
+    }
+} finally { $zip.Dispose() }
+
+Invoke-Tool (Join-Path $bt.FullName 'zipalign.exe') -f -p 4 "$out\base.apk" "$out\aligned.apk"
+
+$ks = Join-Path $env:USERPROFILE '.android\debug.keystore'
+if (-not (Test-Path $ks)) {
+    New-Item -ItemType Directory -Force (Split-Path $ks) | Out-Null
+    Invoke-Tool keytool -genkeypair -keystore $ks -storepass android -keypass android -alias androiddebugkey `
+        -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Android Debug,O=Android,C=US'
+}
+$apk = Join-Path $root "build\rose-$version.apk"
+Invoke-Tool (Join-Path $bt.FullName 'apksigner.bat') sign --ks $ks --ks-pass pass:android `
+    --key-pass pass:android --out $apk "$out\aligned.apk"
+Write-Host "ok: $apk"

@@ -77,6 +77,20 @@ escolha o Rose no Orca. O áudio é tocado pelo próprio Speech Dispatcher; marc
 soletração, pontuação e os tipos de voz do SSIP (male1 = Âmbar, male2 = Ônix, male3 = Quartzo,
 female1 = Jade) funcionam.
 
+## Android
+
+`android/` é um mecanismo de voz do sistema (Android 5 ou mais novo): depois de instalar
+o APK, escolha Rose em Configurações > Acessibilidade > Saída de texto para fala, e o
+TalkBack e os outros apps passam a usá-lo. As quatro vozes aparecem para o sistema; o app
+tem a voz padrão, um ajuste extra de velocidade, a entonação e um campo de teste.
+
+Para gerar sem Gradle (motor pelo NDK, Java pelo javac/d8):
+
+```
+$env:ANDROID_HOME = 'C:\caminho\do\sdk'   # com platforms;android-35, build-tools e ndk
+.\android\build_apk.ps1                   # -> build\rose-<versão>.apk
+```
+
 ## Testes
 
 ```powershell

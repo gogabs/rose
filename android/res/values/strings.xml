@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rose</string>
+    <string name="voice">Voz</string>
+    <string name="rate">Ajuste de velocidade</string>
+    <string name="inflection">Entonação</string>
+    <string name="test">Texto de teste</string>
+    <string name="speak">Falar</string>
+    <string name="system_settings">Configurações de voz do Android</string>
+    <string name="sample">Olá! Eu sou a Rose, uma voz em português do Brasil feita para leitores de tela.</string>
+    <string name="about">Para usar no TalkBack, escolha Rose como mecanismo preferido nas configurações de voz do Android. O ajuste de velocidade multiplica a velocidade escolhida no sistema.</string>
+</resources>

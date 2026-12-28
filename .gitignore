@@ -11,3 +11,6 @@ amostras/
 data/pt-BR/pulso-*.txt
 data/pt-BR/voices/*_pulso.txt
 data/pt-BR/voices/*_real.txt
+
+# SDK do Android baixado localmente para gerar o APK
+android/sdk/
