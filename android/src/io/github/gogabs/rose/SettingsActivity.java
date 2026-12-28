@@ -3,6 +3,7 @@ package io.github.gogabs.rose;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.speech.tts.TextToSpeech;
@@ -21,15 +22,20 @@ import java.util.Locale;
 
 /**
  * Tela do app (e "configurações do mecanismo" no Android): voz, ajuste de
- * velocidade e entonação, e um campo para ouvir. Feita só com componentes
- * padrão para funcionar bem com o TalkBack.
+ * velocidade e entonação, um campo para ouvir e as atualizações. Feita só com
+ * componentes padrão para funcionar bem com o TalkBack.
  */
 public class SettingsActivity extends Activity {
+    static final String EXTRA_INSTALL_UPDATE = "install_update";
+
     private SharedPreferences prefs;
     private TextToSpeech tts;
     private boolean ttsReady;
     private EditText text;
-    private TextView status;
+    private TextView updStatus;
+    private Button updButton;
+    private Updater.Release pending;
+    private boolean installWhenFound;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -41,13 +47,6 @@ public class SettingsActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         int pad = (int) (16 * getResources().getDisplayMetrics().density);
         root.setPadding(pad, pad, pad, pad);
-
-        status = new TextView(this);
-        status.setTextIsSelectable(true);
-        if (android.os.Build.VERSION.SDK_INT >= 19) status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        root.addView(status);
-        String last = prefs.getString(RoseTtsService.PREF_LAST_ERROR, null);
-        status.setText(last != null ? "Último erro do serviço: " + last : "Iniciando o teste de voz do sistema...");
 
         heading(root, R.string.voice);
         RadioGroup voices = new RadioGroup(this);
@@ -83,17 +82,11 @@ public class SettingsActivity extends Activity {
         speak.setText(R.string.speak);
         speak.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) { speak(); }
+            public void onClick(View v) {
+                if (ttsReady) tts.speak(text.getText().toString(), TextToSpeech.QUEUE_FLUSH, null, "teste");
+            }
         });
         root.addView(speak);
-
-        Button direct = new Button(this);
-        direct.setText(R.string.direct_test);
-        direct.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) { directTest(); }
-        });
-        root.addView(direct);
 
         Button sys = new Button(this);
         sys.setText(R.string.system_settings);
@@ -109,6 +102,22 @@ public class SettingsActivity extends Activity {
         });
         root.addView(sys);
 
+        heading(root, R.string.updates);
+        updStatus = new TextView(this);
+        if (Build.VERSION.SDK_INT >= 19) updStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        updStatus.setText(getString(R.string.update_version, Updater.installedVersion(this)));
+        root.addView(updStatus);
+        updButton = new Button(this);
+        updButton.setText(R.string.update_check);
+        updButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (pending != null) install(pending);
+                else check(true);
+            }
+        });
+        root.addView(updButton);
+
         TextView about = new TextView(this);
         about.setText(R.string.about);
         about.setPadding(0, pad, 0, 0);
@@ -122,19 +131,78 @@ public class SettingsActivity extends Activity {
             @Override
             public void onInit(int status) {
                 ttsReady = status == TextToSpeech.SUCCESS;
-                int lang = ttsReady ? tts.setLanguage(new Locale("pt", "BR")) : -99;
-                setStatus(ttsReady ? "Voz do sistema conectada ao Rose (idioma: " + lang + ")."
-                                   : "Não conectou ao serviço de voz do Rose (código " + status + ").");
+                if (ttsReady) tts.setLanguage(new Locale("pt", "BR"));
             }
         }, getPackageName());
+
+        UpdateJob.schedule(this);
+        if (Build.VERSION.SDK_INT >= 33 &&
+                checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[] { "android.permission.POST_NOTIFICATIONS" }, 1);
+        installWhenFound = getIntent().getBooleanExtra(EXTRA_INSTALL_UPDATE, false);
+        check(false);
     }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        if (i.getBooleanExtra(EXTRA_INSTALL_UPDATE, false)) {
+            if (pending != null) install(pending);
+            else { installWhenFound = true; check(true); }
+        }
+    }
+
+    // ---- atualizações ----
+
+    private void check(final boolean interactive) {
+        if (interactive) updStatus.setText(R.string.update_checking);
+        Updater.checkAsync(this, new Updater.CheckListener() {
+            @Override
+            public void onResult(Updater.Release r, Exception err) {
+                if (isFinishing()) return;
+                if (err != null) {
+                    if (interactive) updStatus.setText(getString(R.string.update_error, err.getMessage()));
+                    return;
+                }
+                if (r == null) {
+                    pending = null;
+                    if (interactive) updStatus.setText(getString(R.string.update_latest, Updater.installedVersion(SettingsActivity.this)));
+                    return;
+                }
+                pending = r;
+                updStatus.setText(getString(R.string.update_available, r.version));
+                updButton.setText(getString(R.string.update_install, r.version));
+                if (installWhenFound) { installWhenFound = false; install(r); }
+            }
+        });
+    }
+
+    private void install(Updater.Release r) {
+        if (!Updater.canInstall(this)) {
+            updStatus.setText(R.string.update_allow);
+            Updater.openInstallPermission(this);
+            return;
+        }
+        updButton.setEnabled(false);
+        updStatus.setText(getString(R.string.update_downloading, r.version));
+        Updater.downloadAndInstallAsync(this, r, new Updater.InstallListener() {
+            @Override
+            public void onDone(Exception err) {
+                updButton.setEnabled(true);
+                updStatus.setText(err == null ? getString(R.string.update_confirm)
+                                              : getString(R.string.update_error, err.getMessage()));
+            }
+        });
+    }
+
+    // ---- componentes ----
 
     private void heading(LinearLayout root, int res) {
         TextView t = new TextView(this);
         t.setText(res);
         t.setTextSize(20);
         t.setPadding(0, (int) (12 * getResources().getDisplayMetrics().density), 0, 0);
-        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        if (Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         root.addView(t);
     }
 
@@ -166,67 +234,7 @@ public class SettingsActivity extends Activity {
 
     /* o TalkBack anunciaria a posição da barra; anuncia o valor de verdade */
     private static void describe(SeekBar sb, int pct) {
-        if (android.os.Build.VERSION.SDK_INT >= 30) sb.setStateDescription(pct + "%");
-    }
-
-    private void speak() {
-        if (!ttsReady) { setStatus("O serviço de voz ainda não está pronto."); return; }
-        tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
-            @Override public void onStart(String id) { setStatus("Falando..."); }
-            @Override public void onDone(String id) { setStatus("Terminou de falar."); }
-            @Override public void onError(String id) { setStatus("Erro ao falar."); }
-            @Override public void onError(String id, int code) {
-                String last = prefs.getString(RoseTtsService.PREF_LAST_ERROR, "");
-                setStatus("Erro ao falar (código " + code + "). " + last);
-            }
-        });
-        Bundle p = new Bundle();
-        int r = tts.speak(text.getText().toString(), TextToSpeech.QUEUE_FLUSH, p, "teste");
-        if (r != TextToSpeech.SUCCESS) setStatus("O pedido de fala foi recusado (código " + r + ").");
-    }
-
-    /** Usa o motor direto, sem o serviço de voz do Android, e toca num AudioTrack. */
-    private void directTest() {
-        final String s = text.getText().toString();
-        setStatus("Testando o motor direto...");
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                RoseEngine e = null;
-                android.media.AudioTrack at = null;
-                try {
-                    e = new RoseEngine(SettingsActivity.this, 4096);
-                    e.setVoice(prefs.getString(RoseTtsService.PREF_VOICE, RoseEngine.DEFAULT_VOICE));
-                    e.setParams(100, 100, 100, 100);
-                    final java.io.ByteArrayOutputStream pcm = new java.io.ByteArrayOutputStream();
-                    int r = e.synth(s, new RoseEngine.AudioSink() {
-                        @Override public boolean write(byte[] buf, int len) { pcm.write(buf, 0, len); return false; }
-                    });
-                    byte[] a = pcm.toByteArray();
-                    int sr = e.sampleRate();
-                    setStatus("Motor direto: resultado " + r + ", " + (a.length / 2) + " amostras a " + sr + " Hz. Tocando...");
-                    if (a.length == 0) return;
-                    at = new android.media.AudioTrack(android.media.AudioManager.STREAM_MUSIC, sr,
-                            android.media.AudioFormat.CHANNEL_OUT_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT,
-                            a.length, android.media.AudioTrack.MODE_STATIC);
-                    at.write(a, 0, a.length);
-                    at.play();
-                    Thread.sleep(a.length * 500L / sr + 300);
-                    setStatus("Motor direto: tocou " + (a.length / 2) + " amostras.");
-                } catch (Throwable t) {
-                    setStatus("Motor direto falhou: " + t);
-                } finally {
-                    if (at != null) at.release();
-                    if (e != null) e.close();
-                }
-            }
-        }).start();
-    }
-
-    private void setStatus(final String s) {
-        runOnUiThread(new Runnable() {
-            @Override public void run() { status.setText(s); }
-        });
+        if (Build.VERSION.SDK_INT >= 30) sb.setStateDescription(pct + "%");
     }
 
     @Override

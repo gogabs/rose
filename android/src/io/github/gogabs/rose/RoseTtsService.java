@@ -21,7 +21,6 @@ public class RoseTtsService extends TextToSpeechService {
     static final String PREF_VOICE = "voice";
     static final String PREF_RATE = "rate";          // multiplicador extra, %
     static final String PREF_INFLECTION = "inflection";
-    static final String PREF_LAST_ERROR = "last_error";
     private static final String LANG = "por", COUNTRY = "BRA";
 
     private RoseEngine engine;
@@ -33,10 +32,8 @@ public class RoseTtsService extends TextToSpeechService {
         prefs = PreferenceManager.getDefaultSharedPreferences(this);
         try {
             engine = new RoseEngine(this, 4096);
-            prefs.edit().remove(PREF_LAST_ERROR).apply();
         } catch (Throwable e) {   // UnsatisfiedLinkError não é Exception
             Log.e(TAG, "falha ao iniciar o motor", e);
-            prefs.edit().putString(PREF_LAST_ERROR, "ao iniciar: " + e).apply();
         }
         super.onCreate();   // depois do motor: o super já pode consultar idiomas
     }
@@ -116,7 +113,6 @@ public class RoseTtsService extends TextToSpeechService {
             synthesize(req, cb);
         } catch (Throwable e) {
             Log.e(TAG, "falha na síntese", e);
-            prefs.edit().putString(PREF_LAST_ERROR, "na síntese: " + e).apply();
             cb.error(TextToSpeech.ERROR_SYNTHESIS);
         }
     }
@@ -124,12 +120,10 @@ public class RoseTtsService extends TextToSpeechService {
     private void synthesize(SynthesisRequest req, final SynthesisCallback cb) {
         stopRequested = false;
         if (engine == null) {
-            if (!prefs.contains(PREF_LAST_ERROR)) prefs.edit().putString(PREF_LAST_ERROR, "motor não iniciado").apply();
             cb.error(TextToSpeech.ERROR_SERVICE);
             return;
         }
         if (onIsLanguageAvailable(req.getLanguage(), req.getCountry(), req.getVariant()) < 0) {
-            prefs.edit().putString(PREF_LAST_ERROR, "idioma recusado: " + req.getLanguage() + "-" + req.getCountry()).apply();
             cb.error(TextToSpeech.ERROR_INVALID_REQUEST);
             return;
         }
@@ -163,10 +157,7 @@ public class RoseTtsService extends TextToSpeechService {
                 return stopRequested;
             }
         });
-        if (r < 0) {
-            prefs.edit().putString(PREF_LAST_ERROR, "rose_synth devolveu " + r).apply();
-            cb.error(TextToSpeech.ERROR_SYNTHESIS);
-        }
+        if (r < 0) cb.error(TextToSpeech.ERROR_SYNTHESIS);
         else if (r == 0 || !stopRequested) cb.done();
         // interrompido por onStop: o framework já descarta o pedido
     }

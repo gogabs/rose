@@ -91,6 +91,21 @@ $env:ANDROID_HOME = 'C:\caminho\do\sdk'   # com platforms;android-35, build-tool
 .\android\build_apk.ps1                   # -> build\rose-<versão>.apk
 ```
 
+O app procura atualização ao abrir e uma vez por dia (avisa por notificação), baixa o APK
+da última release do GitHub e o Android pede a confirmação da instalação.
+
+## Releases
+
+Enviar uma tag `vX.Y.Z` igual à versão de `nvda/addon/manifest.ini` dispara
+`.github/workflows/release.yml`: compila, roda os testes e publica a release com o
+complemento do NVDA, o pacote SAPI 5 e o APK assinado com a chave de release (segredos
+`ANDROID_KEYSTORE_B64` e `ANDROID_KEYSTORE_PASS`). A versão do APK vem do mesmo arquivo.
+
+```
+git tag v0.7.0
+git push origin v0.7.0
+```
+
 ## Testes
 
 ```powershell

@@ -1,0 +1,78 @@
+# Release automática: ao enviar uma tag vX.Y.Z (igual à versão de
+# nvda/addon/manifest.ini), compila, roda os testes e publica no GitHub o
+# complemento do NVDA, o pacote SAPI 5 e o APK do Android assinado.
+# O app Android procura essas releases para se atualizar.
+#
+# Segredos: ANDROID_KEYSTORE_B64 (keystore PKCS12 em base64, alias "rose")
+# e ANDROID_KEYSTORE_PASS.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Conferir versão
+        run: |
+          $ver = (Select-String nvda\addon\manifest.ini -Pattern '^version\s*=\s*(.+)$').Matches[0].Groups[1].Value.Trim()
+          if ("v$ver" -ne $env:GITHUB_REF_NAME) { throw "tag $env:GITHUB_REF_NAME não bate com manifest.ini ($ver)" }
+          "ROSE_VERSION=$ver" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: Compilar e testar
+        run: |
+          .\build.ps1
+          python tests\run_tests.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tests\troca_voz.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: NVDA e SAPI 5
+        run: |
+          .\nvda\build_addon.ps1
+          .\sapi\build_sapi.ps1
+
+      - name: Android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ROSE_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ROSE_KEY_ALIAS: rose
+        run: |
+          $sdkm = Join-Path $env:ANDROID_HOME 'cmdline-tools\latest\bin\sdkmanager.bat'
+          & $sdkm "platforms;android-35" "build-tools;35.0.1" | Out-Null
+          $ks = Join-Path $env:RUNNER_TEMP 'rose-release.keystore'
+          [IO.File]::WriteAllBytes($ks, [Convert]::FromBase64String($env:KEYSTORE_B64))
+          $env:ROSE_KEYSTORE = $ks
+          .\android\build_apk.ps1
+          Remove-Item $ks
+
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = $env:ROSE_VERSION
+          gh release create $env:GITHUB_REF_NAME --title "Rose $v" --generate-notes `
+            "build\rose-$v.nvda-addon" "build\rose-sapi-$v.zip" "build\rose-$v.apk"

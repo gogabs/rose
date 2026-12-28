@@ -5,7 +5,9 @@
 #   .\android\build_apk.ps1
 #
 # Precisa no SDK: platforms;android-35, build-tools;35.0.0 e um ndk.
-# Assina com a chave de depuração em ~\.android\debug.keystore (criada se faltar).
+# Versão: a de nvda/addon/manifest.ini (versionCode = maior*10000 + menor*100 + correção).
+# Assinatura: $env:ROSE_KEYSTORE / ROSE_KEYSTORE_PASS / ROSE_KEY_ALIAS (chave de release);
+# sem elas, a chave de depuração em ~\.android\debug.keystore (criada se faltar).
 param([string[]]$Abis = @('arm64-v8a', 'armeabi-v7a', 'x86_64'))
 
 $ErrorActionPreference = 'Stop'
@@ -14,15 +16,17 @@ Set-Location $root
 
 $sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } elseif ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { Join-Path $PSScriptRoot 'sdk' }
 if (-not (Test-Path $sdk)) { throw "Android SDK não encontrado ($sdk). Defina ANDROID_HOME." }
-$platform = Get-ChildItem "$sdk\platforms" -Directory | Sort-Object { [int]($_.Name -replace '\D', '') } | Select-Object -Last 1
-$bt = Get-ChildItem "$sdk\build-tools" -Directory | Sort-Object { [version]($_.Name -replace '-.*', '') } | Select-Object -Last 1
+$platform = Get-Item "$sdk\platforms\android-35" -ErrorAction SilentlyContinue
+if (-not $platform) { $platform = Get-ChildItem "$sdk\platforms" -Directory | Sort-Object Name | Select-Object -Last 1 }
+$bt = Get-ChildItem "$sdk\build-tools" -Directory | Where-Object Name -NotMatch 'rc' | Sort-Object { [version]$_.Name } | Select-Object -Last 1
 $ndk = Get-ChildItem "$sdk\ndk" -Directory | Sort-Object { [version]$_.Name } | Select-Object -Last 1
 if (-not $platform -or -not $bt -or -not $ndk) { throw 'faltam platforms, build-tools ou ndk no SDK' }
 $androidJar = Join-Path $platform.FullName 'android.jar'
 $tc = Join-Path $ndk.FullName 'toolchains\llvm\prebuilt\windows-x86_64\bin'
 
-$manifest = [xml](Get-Content android\AndroidManifest.xml -Raw -Encoding utf8)
-$version = $manifest.manifest.versionName
+$version = (Select-String nvda\addon\manifest.ini -Pattern '^version\s*=\s*(.+)$').Matches[0].Groups[1].Value.Trim()
+$vp = @($version.Split('.') | ForEach-Object { [int]$_ }) + @(0, 0, 0)
+$versionCode = $vp[0] * 10000 + $vp[1] * 100 + $vp[2]
 $out = Join-Path $root 'build\android'
 if (Test-Path $out) { Remove-Item -Recurse -Force $out }
 New-Item -ItemType Directory -Force "$out\classes", "$out\gen", "$out\assets\data", "$out\lib" | Out-Null
@@ -57,7 +61,8 @@ Get-ChildItem "$out\assets\data" -Recurse -File |
 $aapt2 = Join-Path $bt.FullName 'aapt2.exe'
 Invoke-Tool $aapt2 compile --dir android\res -o "$out\res.zip"
 Invoke-Tool $aapt2 link -I $androidJar --manifest android\AndroidManifest.xml `
-    --java "$out\gen" -o "$out\base.apk" "$out\res.zip" --min-sdk-version 21 --target-sdk-version 35
+    --java "$out\gen" -o "$out\base.apk" "$out\res.zip" --min-sdk-version 21 --target-sdk-version 35 `
+    --version-code $versionCode --version-name $version
 
 # ---- Java ----
 $java = @(Get-ChildItem android\src -Recurse -Filter *.java | ForEach-Object FullName) +
@@ -86,13 +91,16 @@ try {
 
 Invoke-Tool (Join-Path $bt.FullName 'zipalign.exe') -f -p 4 "$out\base.apk" "$out\aligned.apk"
 
-$ks = Join-Path $env:USERPROFILE '.android\debug.keystore'
-if (-not (Test-Path $ks)) {
+$ks = $env:ROSE_KEYSTORE; $ksPass = $env:ROSE_KEYSTORE_PASS; $alias = $env:ROSE_KEY_ALIAS
+if (-not $ks) { $ks = Join-Path $env:USERPROFILE '.android\debug.keystore'; $ksPass = 'android'; $alias = 'androiddebugkey' }
+if (-not $alias) { $alias = 'rose' }
+if (-not (Test-Path $ks) -and -not $env:ROSE_KEYSTORE) {
     New-Item -ItemType Directory -Force (Split-Path $ks) | Out-Null
     Invoke-Tool keytool -genkeypair -keystore $ks -storepass android -keypass android -alias androiddebugkey `
         -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Android Debug,O=Android,C=US'
 }
 $apk = Join-Path $root "build\rose-$version.apk"
-Invoke-Tool (Join-Path $bt.FullName 'apksigner.bat') sign --ks $ks --ks-pass pass:android `
-    --key-pass pass:android --out $apk "$out\aligned.apk"
+$env:ROSE_KS_PASS_ = $ksPass   # pelo ambiente, para a senha não aparecer na linha de comando
+Invoke-Tool (Join-Path $bt.FullName 'apksigner.bat') sign --ks $ks --ks-key-alias $alias --ks-pass env:ROSE_KS_PASS_ `
+    --key-pass env:ROSE_KS_PASS_ --out $apk "$out\aligned.apk"
 Write-Host "ok: $apk"
