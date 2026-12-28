@@ -44,6 +44,18 @@ TRACOS = [
         "My sister bought a beautiful red dress for the party on Saturday.",
         "The new library downtown opens early every morning except Sunday.",
     ]),
+    ("6", "r de fim de sílaba e \"er\" mais fortes (door, her, water)", [
+        "Her mother left the water near the door.",
+        "Turn the burner off after dinner.",
+    ]),
+    ("7", "tr e dr como \"chr\" e \"jr\", r sem voz depois de p e k (tree, dream, pray)", [
+        "The children tried to draw a tree.",
+        "Please pray for the crew on that train.",
+    ]),
+    ("8", "r de começo de sílaba mais grave e lento (red, around, very)", [
+        "The red rose was very bright.",
+        "We ran around the river every morning.",
+    ]),
     ("12345", "tudo ligado contra tudo desligado", [
         "I can't believe the weather turned so cold this week.",
         "Could you water the plants in the garden for me?",

@@ -563,6 +563,13 @@ void g2p_en_postlex(const rose_data *d, phvec *p)
             }
         }
 
+        /* tr e dr africados: tree = "chree", dream = "jream" */
+        if (EN_ON(d, EN_TRDR) && nx && !nx->wstart && !strcmp(nx->s, "r") &&
+            !(pv && !a->wstart && (!strcmp(pv->s, "s") || !strcmp(pv->s, "n")))) {   /* street, hundred: não */
+            if (!strcmp(a->s, "t") || !strcmp(a->s, "t_h")) strcpy(a->s, "tS");
+            else if (!strcmp(a->s, "d")) strcpy(a->s, "dZ");
+        }
+
         /* l escuro em fim de sílaba: antes de consoante ou no fim da palavra */
         if (!strcmp(a->s, "l") && !a->wstart && (!nx || nx->wstart || !vowelish_sym(nx->s)))
             strcpy(a->s, "5");

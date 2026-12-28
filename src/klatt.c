@@ -234,15 +234,23 @@ static void en_offsets(rules *r)
         }
         /* vogal antes de r de fim de sílaba (car, more, here): o r entra devagar na vogal */
         if (rho && (seg_is(r, i + 1, "R") || (seg_is(r, i + 1, "r") && !(i + 2 < r->n && is_vowelish(r->cls[i + 2]) && !r->s->v[i + 1].wstart)))) {
-            o[2][1] = 0.25f * (1250 - r->tg[i].F[1]);
-            o[2][2] = 0.4f * (1650 - r->tg[i].F[2]);
+            int st = EN_ON(d, EN_RSTRONG);
+            o[2][1] = (st ? 0.35f : 0.25f) * (1250 - r->tg[i].F[1]);
+            o[2][2] = (st ? 0.6f : 0.4f) * ((st ? 1550 : 1650) - r->tg[i].F[2]);
         }
     }
     if (rho)
         for (int i = 0; i < r->n; i++) {
             const char *s = r->s->v[i].s;
-            if (!strcmp(s, "r")) { r->tg[i].F[2] = 1350; r->tg[i].F[1] = 1050; if (r->tg[i].L3 > 0) r->tg[i].L3 = 1400; }
-            else if (!strcmp(s, "3")) { r->tg[i].F[2] = 1500; }
+            if (!strcmp(s, "r")) {
+                if (EN_ON(d, EN_RINIT)) { r->tg[i].F[2] = 1250; r->tg[i].F[1] = 950; r->tg[i].B[2] = 100; if (r->tg[i].L3 > 0) r->tg[i].L3 = 1300; if (r->tg[i].L2 > 0) r->tg[i].L2 = 1000; }
+                else { r->tg[i].F[2] = 1350; r->tg[i].F[1] = 1050; if (r->tg[i].L3 > 0) r->tg[i].L3 = 1400; }
+            }
+            else if (!strcmp(s, "3")) {
+                if (EN_ON(d, EN_RSTRONG)) { r->tg[i].F[2] = 1380; r->tg[i].F[1] = 1350; r->tg[i].B[2] = 100; }
+                else r->tg[i].F[2] = 1500;
+            }
+            else if (!strcmp(s, "R") && EN_ON(d, EN_RSTRONG)) { r->tg[i].F[2] = 1450; r->tg[i].F[1] = 1200; r->tg[i].B[2] = 100; }
         }
 }
 
@@ -433,7 +441,7 @@ static void prepare(rules *r)
             if (i > 0 && !strcmp(r->s->v[i - 1].s, "J")) a = 65;
             if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "J")) b = 50;
             if (EN_ON(d, EN_RHOTIC)) {
-                if (i > 0 && !strcmp(r->s->v[i - 1].s, "r")) a = 65;
+                if (i > 0 && !strcmp(r->s->v[i - 1].s, "r")) a = EN_ON(d, EN_RINIT) ? 85 : 65;
                 if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "r")) b = 80;
                 if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "R")) b = dur * 0.6;
             }
@@ -442,6 +450,7 @@ static void prepare(rules *r)
         else if (c == PC_GLIDE) { a = b = dur * 0.35; }  /* segura o alvo no meio */
         else if (r->tg[i].transp) { a = b = dur / 2; }
         else if (c == PC_PAUSE) { a = b = 0; }
+        else if (EN_ON(d, EN_RINIT) && !strcmp(r->s->v[i].s, "r")) { a = dur * 0.4; b = dur * 0.3; }  /* r que se move devagar */
         else { a = b = dur / 3 < 12 ? dur / 3 : 12; }
         if (a + b > dur * 0.95) {
             double sc = dur * 0.95 / (a + b);
@@ -544,6 +553,13 @@ static void amps(const rules *r, int i, double u, float *av, float *ah, float *a
     default:
         *av = k->AV; *ah = k->AH; *af = k->AF; *ab = k->AB;
         for (int j = 0; j < 5; j++) A[j] = k->A[j];
+        /* r depois de p/k aspirado ou de tr: começa sem voz, só sopro (pray, cry, tree) */
+        if (c == PC_LIQUID && i > 0 && EN_ON(r->d, EN_TRDR) && !strcmp(r->s->v[i].s, "r")) {
+            const char *pp = r->s->v[i - 1].s;
+            if (!strcmp(pp, "p_h") || !strcmp(pp, "k_h") || !strcmp(pp, "t_h") || !strcmp(pp, "tS")) {
+                if (u < dur * 0.55) { *av = 0; *ah = 52; }
+            }
+        }
         if (c == PC_FRICATIVE && r->voiced[i]) {
             float vg = en_voicing(r, i, u, dur, 1);
             if (vg < 1) { *av += 20 * log10f(vg + 1e-3f); *af += 3 * (1 - vg); }
