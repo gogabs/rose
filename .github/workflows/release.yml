@@ -21,9 +21,9 @@ jobs:
       run:
         shell: powershell
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -31,7 +31,7 @@ jobs:
         with:
           version: 0.17.1
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -64,8 +64,9 @@ jobs:
           $sdkm = Join-Path $env:ANDROID_HOME 'cmdline-tools\latest\bin\sdkmanager.bat'
           & $sdkm "platforms;android-35" "build-tools;35.0.1" | Out-Null
           $ks = Join-Path $env:RUNNER_TEMP 'rose-release.keystore'
-          [IO.File]::WriteAllBytes($ks, [Convert]::FromBase64String($env:KEYSTORE_B64))
+          [IO.File]::WriteAllBytes($ks, [Convert]::FromBase64String($env:KEYSTORE_B64.Trim()))
           $env:ROSE_KEYSTORE = $ks
+          $env:ROSE_KEYSTORE_PASS = $env:ROSE_KEYSTORE_PASS.Trim()
           .\android\build_apk.ps1
           Remove-Item $ks
 
