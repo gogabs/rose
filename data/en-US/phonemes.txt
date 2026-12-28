@@ -1,0 +1,55 @@
+# Inventário de fonemas do inglês americano (símbolos do Rose, parecidos com SAMPA)
+# símbolo  classe  sonoro  duração_inerente_ms  duração_mínima_ms
+# (durações das regras de Klatt, 1979; a prosódia do inglês encurta a partir daqui)
+#
+# ditongos viram vogal + semivogal de saída: eI = e Y, aI = a Y, OI = O Y, oU = o W, aU = a W
+_    pause      0  0    0
+i    vowel      1  155  55
+I    vowel      1  135  40
+e    vowel      1  125  65
+E    vowel      1  150  70
+{    vowel      1  230  80
+A    vowel      1  240  100
+O    vowel      1  240  100
+o    vowel      1  150  60
+U    vowel      1  160  60
+u    vowel      1  210  70
+V    vowel      1  140  60
+@    vowel      1  120  45
+3    vowel      1  180  80
+a    vowel      1  170  90
+# semivogais de saída dos ditongos
+Y    glide      1  75   40
+W    glide      1  75   35
+j    glide      1  80   40
+w    glide      1  80   60
+l    liquid     1  80   40
+# 5: l "escuro", em fim de sílaba (feel, milk)
+5    liquid     1  85   45
+r    liquid     1  80   30
+# 4: t/d batido entre vogais (water, ladder)
+4    tap        1  30   20
+p    stop       0  90   50
+b    stop       1  85   60
+t    stop       0  75   50
+d    stop       1  75   50
+k    stop       0  80   60
+g    stop       1  80   60
+# oclusivas surdas aspiradas (início de palavra ou de sílaba tônica)
+p_h  stop       0  105  65
+t_h  stop       0  100  65
+k_h  stop       0  105  70
+tS   affricate  0  90   60
+dZ   affricate  1  80   50
+f    fricative  0  100  80
+v    fricative  1  60   40
+T    fricative  0  90   60
+D    fricative  1  50   30
+s    fricative  0  105  60
+z    fricative  1  75   40
+S    fricative  0  105  80
+Z    fricative  1  70   40
+h    rhotic     0  80   20
+m    nasal      1  70   60
+n    nasal      1  60   50
+N    nasal      1  95   80

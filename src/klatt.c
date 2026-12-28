@@ -317,15 +317,15 @@ static void prepare(rules *r)
     for (int i = 0; i < n; i++) {
         const char *ps = r->s->v[i].s;
         int c = r->cls[i];
-        if (is_vowelish(c)) { r->lip[i] = strchr("uoOw", ps[0]) ? 1.f : 0.f; continue; }
+        if (is_vowelish(c)) { r->lip[i] = strchr("uoOwUW", ps[0]) ? 1.f : 0.f; continue; }
         if (c == PC_PAUSE) continue;
         /* vogal seguinte (pula um r/l de encontro: "pra", "plu") e anterior */
         int nv = -1, pv = -1;
         if (i + 1 < n && is_vowelish(r->cls[i + 1])) nv = i + 1;
         else if (i + 2 < n && (r->cls[i + 1] == PC_TAP || r->cls[i + 1] == PC_LIQUID) && is_vowelish(r->cls[i + 2])) nv = i + 2;
         if (i > 0 && is_vowelish(r->cls[i - 1])) pv = i - 1;
-        float rnd_n = nv >= 0 && strchr("uoOw", r->s->v[nv].s[0]) ? 1.f : 0.f;
-        float rnd_p = pv >= 0 && strchr("uoOw", r->s->v[pv].s[0]) ? 0.5f : 0.f;
+        float rnd_n = nv >= 0 && strchr("uoOwUW", r->s->v[nv].s[0]) ? 1.f : 0.f;
+        float rnd_p = pv >= 0 && strchr("uoOwUW", r->s->v[pv].s[0]) ? 0.5f : 0.f;
         float lp = rnd_n > rnd_p ? rnd_n : rnd_p;
         r->lip[i] = lp;
         ktarget *k = &r->tg[i];
@@ -409,7 +409,17 @@ static void amps(const rules *r, int i, double u, float *av, float *ah, float *a
         case 'k': bu = 18; vot = 26; break;
         case 'g': bu = 14; vot = 0;  break;
         }
-        if (bu + vot > dur * 0.6) { double sc = dur * 0.6 / (bu + vot); bu *= sc; vot *= sc; }
+        /* aspiradas do inglês (p_h, t_h, k_h): soltura com sopro longo */
+        double lim = 0.6;
+        if (r->s->v[i].s[1] == '_' && r->s->v[i].s[2] == 'h') {
+            switch (r->s->v[i].s[0]) {
+            case 'p': bu = 6;  vot = 48; break;
+            case 't': bu = 11; vot = 55; break;
+            case 'k': bu = 16; vot = 62; break;
+            }
+            lim = 0.75;
+        }
+        if (bu + vot > dur * lim) { double sc = dur * lim / (bu + vot); bu *= sc; vot *= sc; }
         double rel = dur - bu - vot;
         /* sonora: barra de vozeamento forte e sem queda na oclusão */
         if (u < rel) { *av = r->voiced[i] ? k->AV : 0; }

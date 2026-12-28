@@ -117,7 +117,7 @@ def main():
 
     m.send("LIST VOICES\n")
     r = m.reply()
-    ok(len(r) == 5 and r[0].split("\t")[0][4:] == "ambar" and r[-1][3] == " ", "LIST VOICES")
+    ok(len(r) == 9 and r[0].split("\t")[0][4:] == "ambar" and "ambar-en\ten" in r[4] and r[-1][3] == " ", "LIST VOICES")
 
     settings = ["pitch=0", "pitch_range=0", "rate=0", "volume=100", "punctuation_mode=some",
                 "spelling_mode=off", "cap_let_recogn=none", "voice=male1",

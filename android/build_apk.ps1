@@ -1,4 +1,4 @@
-﻿# Gera build\rose-<versão>.apk sem Gradle: NDK (clang) para o motor, aapt2,
+# Gera build\rose-<versão>.apk sem Gradle: NDK (clang) para o motor, aapt2,
 # javac, d8, zipalign e apksigner do Android SDK.
 #
 #   $env:ANDROID_HOME = 'C:\caminho\do\sdk'   (ou android\sdk dentro do repo)
@@ -53,6 +53,7 @@ foreach ($abi in $Abis) {
 
 # ---- dados (sem os arquivos derivados da gravação, que não são públicos) ----
 Copy-Item -Recurse data\pt-BR "$out\assets\data\pt-BR"
+Copy-Item -Recurse data\en-US "$out\assets\data\en-US"
 Get-ChildItem "$out\assets\data" -Recurse -File |
     Where-Object { $_.Name -like 'pulso-*' -or $_.Name -like '*_pulso.txt' -or $_.Name -like '*_real.txt' } |
     Remove-Item

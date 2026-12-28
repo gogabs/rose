@@ -1,0 +1,65 @@
+# Formas átonas das palavras gramaticais (ARPAbet, sem tônica). Na fala corrida
+# elas perdem o acento e a vogal enfraquece: "a cup of tea" = [@ k'Vp @v t'i].
+a AH0
+an AH0 N
+the DH AH0
+of AH0 V
+to T AH0
+and AH0 N D
+or ER0
+but B AH0 T
+nor N ER0
+for F ER0
+from F R AH0 M
+at AH0 T
+as AH0 Z
+than DH AH0 N
+in IH0 N
+on AA0 N
+by B AY0
+with W IH0 DH
+into IH0 N T UW0
+can K AH0 N
+could K UH0 D
+would W UH0 D
+should SH UH0 D
+will W IH0 L
+shall SH AH0 L
+must M AH0 S T
+was W AH0 Z
+were W ER0
+is IH0 Z
+are ER0
+am AH0 M
+be B IY0
+been B IH0 N
+has HH AH0 Z
+have HH AH0 V
+had HH AH0 D
+do D UW0
+does D AH0 Z
+i AY0
+me M IY0
+my M AY0
+you Y UW0
+your Y ER0
+he HH IY0
+him HH IH0 M
+his HH IH0 Z
+she SH IY0
+her HH ER0
+it IH0 T
+its IH0 T S
+it's IH0 T S
+we W IY0
+us AH0 S
+our AW0 ER0
+they DH EY0
+them DH AH0 M
+their DH EH0 R
+i'm AY0 M
+i'll AY0 L
+you're Y ER0
+we're W ER0
+they're DH EH0 R
+there's DH ER0 Z

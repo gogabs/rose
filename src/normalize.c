@@ -903,6 +903,7 @@ static int parse_word(const rose_data *d, const uint32_t *c, int n, int i,
 
 void normalize(const rose_data *d, const char *utf8, int level, itemvec *o)
 {
+    if (d->lang == LANG_EN) { normalize_en(d, utf8, level, o); return; }
     uint32_t *c;
     int n = (int)utf8_to_cps(utf8, strlen(utf8), &c);
 

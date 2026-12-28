@@ -1,13 +1,17 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "internal.h"
 
 struct rose {
-    rose_data d;
+    rose_data L[2];                 /* LANG_PT, LANG_EN */
+    int has[2];
+    int primary;                    /* idioma da pasta passada a rose_new */
+    rose_data *d;                   /* idioma atual */
     int level;
     prosody_cfg pc;
     klatt_cfg kc;
-    char dir[1024];
+    char dir[2][1024];
     double base_pitch, base_range;  /* do perfil de voz */
     int pitch_pct, infl_pct;        /* 100 = como no perfil */
 };
@@ -27,17 +31,68 @@ static void remember_voice(rose *f)
     apply_scales(f);
 }
 
+/* a outra língua fica na pasta irmã: data/pt-BR <-> data/en-US */
+static void sibling_dir(const char *dir, int lang, char *out, size_t n)
+{
+    size_t l = strlen(dir);
+    while (l > 0 && (dir[l - 1] == '/' || dir[l - 1] == '\\')) l--;
+    size_t b = l;
+    while (b > 0 && dir[b - 1] != '/' && dir[b - 1] != '\\') b--;
+    snprintf(out, n, "%.*s%s", (int)b, dir, lang == LANG_EN ? "en-US" : "pt-BR");
+}
+
+/* voz nas duas línguas: o perfil (tom, fonte, ritmo) vem da língua principal;
+   da outra, só os alvos de formantes da mesma voz */
+static int load_voice_all(rose *f, const char *name)
+{
+    int pr = f->primary, ot = 1 - pr;
+    int r = data_load_voice(&f->L[pr], f->dir[pr], name, &f->kc, &f->pc);
+    if (f->has[ot]) {
+        klatt_cfg k = f->kc;
+        prosody_cfg p = f->pc;
+        if (data_load_voice(&f->L[ot], f->dir[ot], name, &k, &p) < 0)
+            data_load_voice(&f->L[ot], f->dir[ot], "ambar", &k, &p);
+        /* pulso medido da voz (se houver) vale nas duas */
+        free(f->L[ot].src);
+        f->L[ot].src = NULL;
+        f->L[ot].src_n = f->L[ot].src_len = 0;
+        if (f->L[pr].src) {
+            size_t sz = (size_t)f->L[pr].src_n * f->L[pr].src_len * sizeof(float);
+            f->L[ot].src = malloc(sz);
+            if (f->L[ot].src) {
+                memcpy(f->L[ot].src, f->L[pr].src, sz);
+                f->L[ot].src_n = f->L[pr].src_n;
+                f->L[ot].src_len = f->L[pr].src_len;
+            }
+        }
+    }
+    return r;
+}
+
 rose *rose_new(const char *datadir, char *err, size_t errlen)
 {
     rose *f = calloc(1, sizeof *f);
-    if (data_load(&f->d, datadir, err, errlen) < 0) { free(f); return NULL; }
-    strncpy(f->dir, datadir, sizeof f->dir - 1);
+    rose_data tmp;
+    if (data_load(&tmp, datadir, err, errlen) < 0) { free(f); return NULL; }
+    int pr = tmp.lang;
+    f->L[pr] = tmp;
+    f->has[pr] = 1;
+    f->primary = pr;
+    strncpy(f->dir[pr], datadir, sizeof f->dir[pr] - 1);
+    sibling_dir(datadir, 1 - pr, f->dir[1 - pr], sizeof f->dir[1 - pr]);
+    if (data_load(&tmp, f->dir[1 - pr], NULL, 0) == 0 && tmp.lang == 1 - pr) {
+        f->L[1 - pr] = tmp;
+        f->has[1 - pr] = 1;
+    } else if (f->has[1 - pr] == 0) {
+        f->dir[1 - pr][0] = 0;
+    }
+    f->d = &f->L[pr];
     f->level = ROSE_PUNCT_SOME;
     f->pc.rate = 1.0;
     f->kc.fs = 22050;
     f->kc.volume = 1.0;
     klatt_cfg_default(&f->kc, &f->pc);
-    data_load_voice(&f->d, f->dir, "ambar", &f->kc, &f->pc); /* se existir */
+    load_voice_all(f, "ambar"); /* se existir */
     f->pitch_pct = f->infl_pct = 100;
     remember_voice(f);
     return f;
@@ -45,9 +100,35 @@ rose *rose_new(const char *datadir, char *err, size_t errlen)
 
 int rose_set_voice(rose *f, const char *name)
 {
-    int r = data_load_voice(&f->d, f->dir, name, &f->kc, &f->pc);
+    double rate = f->pc.rate;
+    int r = load_voice_all(f, name);
+    f->pc.rate = rate;
     remember_voice(f);
     return r;
+}
+
+static int lang_code(const char *lang)
+{
+    if (!lang || !lang[0] || !lang[1]) return -1;
+    char a = (char)(lang[0] | 0x20), b = (char)(lang[1] | 0x20);
+    if (lang[2] && lang[2] != '-' && lang[2] != '_') return -1;
+    if (a == 'p' && b == 't') return LANG_PT;
+    if (a == 'e' && b == 'n') return LANG_EN;
+    return -1;
+}
+
+int rose_has_language(rose *f, const char *lang)
+{
+    int l = lang_code(lang);
+    return l >= 0 && f->has[l];
+}
+
+int rose_set_language(rose *f, const char *lang)
+{
+    int l = lang_code(lang);
+    if (l < 0 || !f->has[l]) return -1;
+    f->d = &f->L[l];
+    return 0;
 }
 
 void rose_set_pitch_scale(rose *f, int percent)
@@ -71,7 +152,7 @@ int rose_voice_pitch(rose *f) { return (int)(f->base_pitch + 0.5); }
 void rose_free(rose *f)
 {
     if (!f) return;
-    data_free(&f->d);
+    for (int l = 0; l < 2; l++) if (f->has[l]) data_free(&f->L[l]);
     free(f);
 }
 
@@ -100,7 +181,7 @@ void rose_set_punct_level(rose *f, int level)
 
 int rose_load_voice_map(rose *f, const char *path)
 {
-    return data_load_map(&f->d, path);
+    return data_load_map(f->d, path);
 }
 
 /* ---- pistas de entonação por palavra ---- */
@@ -118,6 +199,12 @@ static const char *const WH_PRE[] = { "o", "por", "pra", "para", "de", "com", "e
 static const char *const CUES[] = { "que", "porque", "quando", "onde", "se", "mas", "pois", "como",
                                     "enquanto", "embora", "para", "pra", "e", "ou", "nem", "até",
                                     "depois", "antes", "sem", "porém", "então", "caso", NULL };
+/* inglês */
+static const char *const WH1_EN[] = { "what", "where", "when", "who", "whom", "whose", "why", "how", "which", NULL };
+static const char *const WH_PRE_EN[] = { "and", "but", "so", "or", NULL };
+static const char *const CUES_EN[] = { "and", "but", "because", "which", "that", "when", "while", "although",
+                                       "though", "if", "so", "or", "unless", "since", "until", "where", "who",
+                                       "whereas", "before", "after", NULL };
 
 static void tag_range(phvec *ph, int a, int b, int t)
 {
@@ -144,26 +231,28 @@ static int verb_like(const rose_data *d, const char *w)
 static void add_word(rose *f, phvec *ph, const char *w, const char *prev, int widx, int *pstart)
 {
     int st = ph->n;
-    g2p_word_ctx(&f->d, w, prev, ph);
-    if ((widx == 0 && in_words(WH1, w)) ||
-        (widx == 1 && prev && in_words(WH_PRE, prev) && in_words(WH1, w)))
+    int en = f->d->lang == LANG_EN;
+    const char *const *wh1 = en ? WH1_EN : WH1, *const *whp = en ? WH_PRE_EN : WH_PRE, *const *cues = en ? CUES_EN : CUES;
+    g2p_word_ctx(f->d, w, prev, ph);
+    if ((widx == 0 && in_words(wh1, w)) ||
+        (widx == 1 && prev && in_words(whp, prev) && in_words(wh1, w)))
         tag_range(ph, st, ph->n, TAG_WH);
-    if ((!strcmp(w, "e") || !strcmp(w, "ou")) && *pstart >= 0)
+    if ((en ? (!strcmp(w, "and") || !strcmp(w, "or")) : (!strcmp(w, "e") || !strcmp(w, "ou"))) && *pstart >= 0)
         tag_range(ph, *pstart, st, TAG_PRECONJ);
-    if (widx > 0 && ph->n > st && in_words(CUES, w)) ph->v[st].tag |= TAG_CUE;
-    if (widx > 0 && ph->n > st && verb_like(&f->d, w)) ph->v[st].tag |= TAG_VERB;
+    if (widx > 0 && ph->n > st && in_words(cues, w)) ph->v[st].tag |= TAG_CUE;
+    if (widx > 0 && ph->n > st && verb_like(f->d, w)) ph->v[st].tag |= TAG_VERB;
     *pstart = st;
 }
 /* Texto -> segmentos (fonema, duração, F0), com pausa inicial curta. */
 static void text_to_segs(rose *f, const char *text, segvec *out)
 {
     itemvec it = {0};
-    normalize(&f->d, text, f->level, &it);
+    normalize(f->d, text, f->level, &it);
 
     seg_t g;
     memset(&g, 0, sizeof g);
     strcpy(g.s, "_");
-    g.ph = ph_find(&f->d, "_");
+    g.ph = ph_find(f->d, "_");
     g.dur = 30;
     sv_push(out, &g);
 
@@ -178,14 +267,14 @@ static void text_to_segs(rose *f, const char *text, segvec *out)
             prev = NULL;
             widx = 0;
             pstart = -1;
-            g2p_postlex(&f->d, &ph);
-            prosody_phrase(&f->d, &ph, it.v[i].brk, &f->pc, out);
+            g2p_postlex(f->d, &ph);
+            prosody_phrase(f->d, &ph, it.v[i].brk, &f->pc, out);
             ph.n = 0;
         }
     }
     if (ph.n) {
-        g2p_postlex(&f->d, &ph);
-        prosody_phrase(&f->d, &ph, BRK_NONE, &f->pc, out);
+        g2p_postlex(f->d, &ph);
+        prosody_phrase(f->d, &ph, BRK_NONE, &f->pc, out);
     }
     pv_free(&ph);
     items_free(&it);
@@ -197,7 +286,7 @@ int rose_text_to_pho(rose *f, const char *text, rose_write_fn write, void *user)
     text_to_segs(f, text, &s);
     strbuf out;
     sb_init(&out);
-    segs_to_pho(&f->d, &s, &out);
+    segs_to_pho(f->d, &s, &out);
     if (out.n) write(user, out.s, out.n);
     sb_free(&out);
     sv_free(&s);
@@ -217,16 +306,16 @@ int rose_sample_rate(rose *f) { return f->kc.fs; }
    áudio assim que fica pronta, para o primeiro som sair logo. */
 int rose_synth(rose *f, const char *text, rose_audio_fn audio, void *user)
 {
-    if (!f->d.has_klatt) return -1;
+    if (!f->d->has_klatt) return -1;
     f->kc.rate = f->pc.rate * (f->pc.tempo > 0.3 ? f->pc.tempo : 1.0);
     itemvec it = {0};
-    normalize(&f->d, text, f->level, &it);
+    normalize(f->d, text, f->level, &it);
 
     segvec s = {0};
     seg_t g;
     memset(&g, 0, sizeof g);
     strcpy(g.s, "_");
-    g.ph = ph_find(&f->d, "_");
+    g.ph = ph_find(f->d, "_");
     g.dur = 10;
     sv_push(&s, &g);
 
@@ -243,34 +332,36 @@ int rose_synth(rose *f, const char *text, rose_audio_fn audio, void *user)
         prev = NULL;
         widx = 0;
         pstart = -1;
-        g2p_postlex(&f->d, &ph);
-        prosody_phrase(&f->d, &ph, it.v[i].brk, &f->pc, &s);
+        g2p_postlex(f->d, &ph);
+        prosody_phrase(f->d, &ph, it.v[i].brk, &f->pc, &s);
         ph.n = 0;
-        r = klatt_render(&f->d, &s, &f->kc, audio, user);
+        r = klatt_render(f->d, &s, &f->kc, audio, user);
         s.n = 0;
     }
     if (!r && ph.n) {
-        g2p_postlex(&f->d, &ph);
-        prosody_phrase(&f->d, &ph, BRK_NONE, &f->pc, &s);
+        g2p_postlex(f->d, &ph);
+        prosody_phrase(f->d, &ph, BRK_NONE, &f->pc, &s);
     }
-    if (!r && s.n > 1) r = klatt_render(&f->d, &s, &f->kc, audio, user);
+    if (!r && s.n > 1) r = klatt_render(f->d, &s, &f->kc, audio, user);
     pv_free(&ph);
     sv_free(&s);
     items_free(&it);
     return r;
 }
 
-static const char *brk_name(int b)
+static const char *brk_name(int b, int lang)
 {
     static const char *n[] = { "", "aspas", "vírgula", "ponto e vírgula", "dois pontos",
                                "ponto", "interrogação", "exclamação", "parágrafo" };
-    return (b >= 0 && b <= BRK_PARA) ? n[b] : "";
+    static const char *e[] = { "", "quote", "comma", "semicolon", "colon",
+                               "period", "question", "exclamation", "paragraph" };
+    return (b >= 0 && b <= BRK_PARA) ? (lang == LANG_EN ? e[b] : n[b]) : "";
 }
 
 int rose_text_to_phonemes(rose *f, const char *text, rose_write_fn write, void *user)
 {
     itemvec it = {0};
-    normalize(&f->d, text, f->level, &it);
+    normalize(f->d, text, f->level, &it);
 
     /* Aplica as regras de frase e depois imprime palavra por palavra. */
     strbuf out;
@@ -282,12 +373,12 @@ int rose_text_to_phonemes(rose *f, const char *text, rose_write_fn write, void *
         int end = (i == it.n) || it.v[i].type == IT_BREAK;
         if (!end) {
             starts[i] = ph.n;
-            g2p_word_ctx(&f->d, it.v[i].text, i > first ? it.v[i - 1].text : NULL, &ph);
+            g2p_word_ctx(f->d, it.v[i].text, i > first ? it.v[i - 1].text : NULL, &ph);
             continue;
         }
         /* quantos fonemas cada palavra gerou, antes das regras de frase */
         int nprod_end = ph.n;
-        g2p_postlex(&f->d, &ph);
+        g2p_postlex(f->d, &ph);
         int k = 0;
         for (int w = first; w < i; w++) {
             int produced = ((w + 1 < i) ? starts[w + 1] : nprod_end) - starts[w];
@@ -296,7 +387,7 @@ int rose_text_to_phonemes(rose *f, const char *text, rose_write_fn write, void *
                 int b = k + 1;
                 while (b < ph.n && !ph.v[b].wstart) b++;
                 for (int m = k; m < b; m++) {
-                    if (ph.v[m].stress) sb_putc(&out, '\'');
+                    if (ph.v[m].stress) sb_putc(&out, ph.v[m].stress == 2 ? ',' : '\'');
                     sb_puts(&out, ph.v[m].s);
                     if (m + 1 < b) sb_putc(&out, ' ');
                 }
@@ -304,7 +395,7 @@ int rose_text_to_phonemes(rose *f, const char *text, rose_write_fn write, void *
             }
             sb_putc(&out, '\n');
         }
-        if (i < it.n) sb_printf(&out, "| %s\n", brk_name(it.v[i].brk));
+        if (i < it.n) sb_printf(&out, "| %s\n", brk_name(it.v[i].brk, f->d->lang));
         ph.n = 0;
         first = i + 1;
     }

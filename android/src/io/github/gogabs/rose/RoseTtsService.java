@@ -22,6 +22,9 @@ public class RoseTtsService extends TextToSpeechService {
     static final String PREF_RATE = "rate";          // multiplicador extra, %
     static final String PREF_INFLECTION = "inflection";
     private static final String LANG = "por", COUNTRY = "BRA";
+    private static final String LANG_EN = "eng", COUNTRY_EN = "USA";
+    /** idioma carregado por último (onLoadLanguage), para onGetLanguage */
+    private volatile boolean english;
 
     private RoseEngine engine;
     private volatile boolean stopRequested;
@@ -46,40 +49,63 @@ public class RoseTtsService extends TextToSpeechService {
 
     // ---- idiomas ----
 
+    static boolean isEnglish(String lang) {
+        return LANG_EN.equalsIgnoreCase(lang) || "en".equalsIgnoreCase(lang);
+    }
+
+    static boolean isPortuguese(String lang) {
+        return LANG.equalsIgnoreCase(lang) || "pt".equalsIgnoreCase(lang);
+    }
+
     @Override
     protected int onIsLanguageAvailable(String lang, String country, String variant) {
-        if (!LANG.equalsIgnoreCase(lang) && !"pt".equalsIgnoreCase(lang)) return TextToSpeech.LANG_NOT_SUPPORTED;
-        if (COUNTRY.equalsIgnoreCase(country) || "BR".equalsIgnoreCase(country))
-            return TextToSpeech.LANG_COUNTRY_AVAILABLE;
-        return TextToSpeech.LANG_AVAILABLE;
+        if (isPortuguese(lang)) {
+            if (COUNTRY.equalsIgnoreCase(country) || "BR".equalsIgnoreCase(country))
+                return TextToSpeech.LANG_COUNTRY_AVAILABLE;
+            return TextToSpeech.LANG_AVAILABLE;
+        }
+        if (isEnglish(lang)) {
+            if (COUNTRY_EN.equalsIgnoreCase(country) || "US".equalsIgnoreCase(country))
+                return TextToSpeech.LANG_COUNTRY_AVAILABLE;
+            return TextToSpeech.LANG_AVAILABLE;
+        }
+        return TextToSpeech.LANG_NOT_SUPPORTED;
     }
 
     @Override
     protected String[] onGetLanguage() {
-        return new String[] { LANG, COUNTRY, "" };
+        return english ? new String[] { LANG_EN, COUNTRY_EN, "" } : new String[] { LANG, COUNTRY, "" };
     }
 
     @Override
     protected int onLoadLanguage(String lang, String country, String variant) {
-        return onIsLanguageAvailable(lang, country, variant);
+        int r = onIsLanguageAvailable(lang, country, variant);
+        if (r >= 0) english = isEnglish(lang);
+        return r;
     }
 
     // ---- vozes (API 21+) ----
 
     static String voiceName(String profile) { return "pt-BR-x-rose-" + profile; }
 
+    static String voiceNameEn(String profile) { return "en-US-x-rose-" + profile; }
+
     static String profileOf(String voiceName) {
         if (voiceName == null) return null;
-        String p = voiceName.startsWith("pt-BR-x-rose-") ? voiceName.substring(13) : voiceName;
+        String p = voiceName.startsWith("pt-BR-x-rose-") || voiceName.startsWith("en-US-x-rose-")
+                ? voiceName.substring(13) : voiceName;
         return RoseEngine.voiceIndex(p) >= 0 ? p : null;
     }
 
     @Override
     public List<Voice> onGetVoices() {
         List<Voice> l = new ArrayList<>();
-        Locale br = new Locale("pt", "BR");
+        Locale br = new Locale("pt", "BR"), us = new Locale("en", "US");
         for (String v : RoseEngine.VOICES)
             l.add(new Voice(voiceName(v), br, Voice.QUALITY_NORMAL, Voice.LATENCY_VERY_LOW,
+                    false, new HashSet<String>()));
+        for (String v : RoseEngine.VOICES)
+            l.add(new Voice(voiceNameEn(v), us, Voice.QUALITY_NORMAL, Voice.LATENCY_VERY_LOW,
                     false, new HashSet<String>()));
         return l;
     }
@@ -97,7 +123,8 @@ public class RoseTtsService extends TextToSpeechService {
     @Override
     public String onGetDefaultVoiceNameFor(String lang, String country, String variant) {
         if (onIsLanguageAvailable(lang, country, variant) < 0) return null;
-        return voiceName(prefs.getString(PREF_VOICE, RoseEngine.DEFAULT_VOICE));
+        String p = prefs.getString(PREF_VOICE, RoseEngine.DEFAULT_VOICE);
+        return isEnglish(lang) ? voiceNameEn(p) : voiceName(p);
     }
 
     // ---- síntese ----
@@ -132,6 +159,8 @@ public class RoseTtsService extends TextToSpeechService {
         // continua mandando esse nome mesmo depois de a escolha mudar no app.
         String profile = prefs.getString(PREF_VOICE, RoseEngine.DEFAULT_VOICE);
         if (!engine.setVoice(profile)) engine.setVoice(RoseEngine.DEFAULT_VOICE);
+        // o idioma vem do pedido (TalkBack troca sozinho em textos marcados com o idioma)
+        if (!engine.setLanguage(isEnglish(req.getLanguage()) ? "en" : "pt")) engine.setLanguage("pt");
 
         int rate = req.getSpeechRate() * prefs.getInt(PREF_RATE, 100) / 100;
         rate = Math.max(30, Math.min(rate, 800));

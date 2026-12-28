@@ -758,6 +758,7 @@ static int in_list(const char **l, const char *w)
 
 void g2p_word_ctx(const rose_data *d, const char *word, const char *prev, phvec *out)
 {
+    if (d->lang == LANG_EN) { g2p_en_word(d, word, out); return; }
     int start = out->n;
     g2p_word(d, word, out);
     if (!d->nhg || !prev || !*prev) return;
@@ -779,6 +780,7 @@ void g2p_word_ctx(const rose_data *d, const char *word, const char *prev, phvec 
 
 void g2p_postlex(const rose_data *d, phvec *p)
 {
+    if (d->lang == LANG_EN) { g2p_en_postlex(d, p); return; }
     nasal_coda(d, p);
     hiatus(d, p);
     epenthesis(d, p);

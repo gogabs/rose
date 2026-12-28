@@ -47,6 +47,8 @@ jobs:
           .\build.ps1
           python tests\run_tests.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tests\run_tests.py --lang en
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python tests\troca_voz.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 

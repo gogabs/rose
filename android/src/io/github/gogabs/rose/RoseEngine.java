@@ -27,12 +27,13 @@ public final class RoseEngine {
     private static native long nativeNew(String dataDir) throws IOException;
     private static native void nativeFree(long h);
     private static native boolean nativeSetVoice(long h, String name);
+    private static native boolean nativeSetLanguage(long h, String lang);
     private static native void nativeSetParams(long h, int rate, int pitch, int infl, int vol);
     private static native int nativeSampleRate(long h);
     private native int nativeSynth(long h, String text, byte[] buf);
 
     private long handle;
-    private String voice = "";
+    private String voice = "", lang = "";
     private final byte[] buf;
     private AudioSink sink;
 
@@ -53,6 +54,14 @@ public final class RoseEngine {
         if (name.equals(voice)) return true;
         if (!nativeSetVoice(handle, name)) return false;
         voice = name;
+        return true;
+    }
+
+    /** "pt" ou "en". Devolve false se o idioma não está nos dados. */
+    public boolean setLanguage(String l) {
+        if (l.equals(lang)) return true;
+        if (!nativeSetLanguage(handle, l)) return false;
+        lang = l;
         return true;
     }
 

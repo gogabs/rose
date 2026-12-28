@@ -5,6 +5,11 @@
 # entram na fila de áudio como blocos vazios com onDone, então são avisados
 # exatamente quando o áudio anterior termina de tocar. cancel() muda a
 # "geração": a DLL para no próximo bloco e a fila é descartada.
+#
+# Idiomas: português e inglês. Cada voz existe nos dois ("ambar" e
+# "ambar-en"); a voz escolhida dá o idioma principal, e o LangChangeCommand
+# (troca automática de idioma do NVDA, quando o documento marca o idioma)
+# muda para o outro no meio da fala.
 
 import ctypes
 import os
@@ -29,7 +34,7 @@ from synthDriverHandler import SynthDriver as BaseSynthDriver
 from synthDriverHandler import VoiceInfo, synthDoneSpeaking, synthIndexReached
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data")
+DATA = os.path.join(HERE, "data", "pt-BR")   # o inglês vem de data\en-US, ao lado
 DLL = os.path.join(HERE, "rose.dll" if struct.calcsize("P") == 8 else "rose32.dll")
 
 AUDIO_FN = CFUNCTYPE(c_int, c_void_p, POINTER(c_short), c_size_t)
@@ -48,6 +53,8 @@ def _load_dll():
 	dll.rose_new.argtypes = [c_char_p, c_char_p, c_size_t]
 	dll.rose_free.argtypes = [c_void_p]
 	dll.rose_set_voice.argtypes = [c_void_p, c_char_p]
+	dll.rose_set_language.argtypes = [c_void_p, c_char_p]
+	dll.rose_has_language.argtypes = [c_void_p, c_char_p]
 	dll.rose_synth.argtypes = [c_void_p, c_char_p, AUDIO_FN, c_void_p]
 	dll.rose_sample_rate.argtypes = [c_void_p]
 	for n in ("rose_set_rate", "rose_set_pitch_scale", "rose_set_inflection", "rose_set_volume", "rose_set_punct_level"):
@@ -117,6 +124,8 @@ class SynthDriver(BaseSynthDriver):
 		self._inflection = 80
 		self._volume = 100
 		self._voice = "ambar"
+		self._base = "pt"   # idioma da voz escolhida
+		self._hasEn = bool(self._dll.rose_has_language(self._h, b"en"))
 		self._gen = 0
 		self._lock = threading.Lock()
 		self._queue = queue.Queue()
@@ -180,6 +189,7 @@ class SynthDriver(BaseSynthDriver):
 				flush()
 			elif isinstance(item, LangChangeCommand):
 				flush()
+				jobs.append(("lang", item.lang))
 			else:
 				log.debugWarning("rose: comando não suportado %r" % item)
 		flush()
@@ -248,10 +258,18 @@ class SynthDriver(BaseSynthDriver):
 				pending.remove(idx)
 			synthIndexReached.notify(synth=self, index=idx)
 
+		self._dll.rose_set_language(self._h, self._base.encode("ascii"))
 		for it in items:
 			if not self._alive(gen):
 				return
 			kind = it[0]
+			if kind == "lang":
+				# None = volta ao idioma da voz; idioma que o Rose não tem também
+				lang = (it[1] or "").lower()[:2]
+				if lang not in ("pt", "en") or (lang == "en" and not self._hasEn):
+					lang = self._base
+				self._dll.rose_set_language(self._h, lang.encode("ascii"))
+				continue
 			if kind == "text":
 				self._apply(it[2])
 				self._dll.rose_synth(self._h, it[1].encode("utf-8"), cb, None)
@@ -306,10 +324,12 @@ class SynthDriver(BaseSynthDriver):
 	def _getAvailableVoices(self):
 		voices = {}
 		vdir = os.path.join(DATA, "voices")
-		for f in sorted(os.listdir(vdir)):
-			if f.endswith(".txt"):
-				vid = f[:-4]
-				voices[vid] = VoiceInfo(vid, VOICE_NAMES.get(vid, vid.capitalize()), "pt_BR")
+		names = [f[:-4] for f in sorted(os.listdir(vdir)) if f.endswith(".txt")]
+		for vid in names:
+			voices[vid] = VoiceInfo(vid, VOICE_NAMES.get(vid, vid.capitalize()), "pt_BR")
+		if self._hasEn:
+			for vid in names:
+				voices[vid + "-en"] = VoiceInfo(vid + "-en", VOICE_NAMES.get(vid, vid.capitalize()) + " (inglês)", "en_US")
 		return voices
 
 	def _get_voice(self):
@@ -318,11 +338,14 @@ class SynthDriver(BaseSynthDriver):
 	def _set_voice(self, v):
 		if v not in self.availableVoices:
 			v = "ambar"
-		self._dll.rose_set_voice(self._h, v.encode("ascii"))
+		base = v[:-3] if v.endswith("-en") else v
+		self._base = "en" if v.endswith("-en") else "pt"
+		self._dll.rose_set_voice(self._h, base.encode("ascii"))
+		self._dll.rose_set_language(self._h, self._base.encode("ascii"))
 		self._voice = v
 
 	def _get_language(self):
-		return "pt_BR"
+		return "en_US" if self._base == "en" else "pt_BR"
 
 	def _get_availableLanguages(self):
-		return {"pt_BR"}
+		return {"pt_BR", "en_US"} if self._hasEn else {"pt_BR"}

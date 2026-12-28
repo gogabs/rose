@@ -131,7 +131,7 @@ int main(int argc, char **argv)
 
     const char *datadir = NULL, *infile = NULL, *outfile = NULL, *mapfile = NULL;
     const char *wavfile = NULL;
-    const char *voice = NULL;
+    const char *voice = NULL, *lang = NULL;
     int rate = 100, pitch = 0, level = ROSE_PUNCT_SOME, phon = 0, play = 0, volume = 100;
     int i = 1;
     for (; i < argc; i++) {
@@ -147,6 +147,7 @@ int main(int argc, char **argv)
         case 'r': rate = v ? atoi(v) : 100; i++; break;
         case 'p': pitch = v ? atoi(v) : 0; i++; break;
         case 'V': voice = v; i++; break;
+        case 'L': lang = v; i++; break;
         case 'l':
             if (!v) break;
             level = !strcmp(v, "none") ? 0 : !strcmp(v, "some") ? 1 : !strcmp(v, "most") ? 2 : 3;
@@ -159,7 +160,7 @@ int main(int argc, char **argv)
         case 'h':
         default:
             fprintf(stderr,
-                "uso: rose [-a] [-w saida.wav] [-V voz] [-d dados] [-f entrada] [-o saida.pho]\n"
+                "uso: rose [-a] [-w saida.wav] [-V voz] [-L pt|en] [-d dados] [-f entrada] [-o saida.pho]\n"
                 "          [-r velocidade%%] [-p hz] [-v volume%%] [-l none|some|most|all]\n"
                 "          [-m mapa] [-x] [texto...]\n"
                 "  -a  fala o texto    -w  grava WAV    sem -a/-w: gera .pho (MBROLA)\n"
@@ -191,6 +192,10 @@ int main(int argc, char **argv)
     char err[256];
     rose *f = rose_new(datadir ? datadir : find_data(argv[0]), err, sizeof err);
     if (!f) { fprintf(stderr, "erro: %s\n", err); return 1; }
+    if (lang && rose_set_language(f, lang) < 0) {
+        fprintf(stderr, "idioma indisponível: %s\n", lang);
+        return 1;
+    }
     if (voice && rose_set_voice(f, voice) < 0) {
         fprintf(stderr, "voz desconhecida: %s\n", voice);
         return 1;

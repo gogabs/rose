@@ -12,9 +12,11 @@ foreach ($t in @(@('x86_64-windows-gnu', 'x64'), @('x86-windows-gnu', 'x86'))) {
     Remove-Item "$out\$($t[1])\*" -Include *.lib, *.pdb -ErrorAction SilentlyContinue
 }
 # dados públicos (sem os pulsos tirados de gravações, que ficam só na máquina)
-New-Item -ItemType Directory -Force "$out\data\pt-BR\voices" | Out-Null
-Copy-Item data\pt-BR\*.txt "$out\data\pt-BR\" -Exclude 'pulso-*'
-Copy-Item data\pt-BR\voices\*.txt "$out\data\pt-BR\voices\" -Exclude '*_pulso.txt', '*_real.txt'
+foreach ($lang in 'pt-BR', 'en-US') {
+    New-Item -ItemType Directory -Force "$out\data\$lang\voices" | Out-Null
+    Copy-Item "data\$lang\*.txt" "$out\data\$lang\" -Exclude 'pulso-*'
+    Copy-Item "data\$lang\voices\*.txt" "$out\data\$lang\voices\" -Exclude '*_pulso.txt', '*_real.txt'
+}
 Copy-Item sapi\instalar.cmd, sapi\desinstalar.cmd $out
 $zip = "build\rose-sapi-$ver.zip"
 if (Test-Path $zip) { Remove-Item $zip }

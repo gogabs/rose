@@ -1,0 +1,123 @@
+# Casos da bateria de regressão do inglês (python tests/run_tests.py --lang en).
+# O esperado de cada caso fica em tests/regressao-en.tsv (gerado e revisado).
+
+# vogais
+beat
+bit
+bait
+bet
+bat
+pot
+bought
+boat
+put
+boot
+but
+about
+bird
+bite
+bout
+boy
+
+# consoantes
+think
+this
+measure
+church
+judge
+sing
+yes
+we
+red
+light
+feel
+milk
+hat
+
+# aspiração e t batido
+pin
+spin
+top
+stop
+attack
+water
+city
+ladder
+better
+get it
+
+# formas átonas e "the"
+a cup of tea
+the apple
+the dog
+I can do it
+give it to him
+
+# palavras fora do dicionário
+screenreader
+unbelievably
+googling
+Bonagio
+Wexley
+
+# números
+42
+1,250
+3.14
+-7
+50%
+1st
+22nd
+the 1990s
+in 1999
+since 2010
+December 22
+December 22, 2026
+1999 apples
+
+# horas
+at 10:30
+10:30 am
+5 pm
+the score was 10:30
+
+# dinheiro
+$5
+$5.50
+$1
+€20
+£3.99
+$5 million
+
+# unidades só depois de número
+5 kg
+30 cm
+2 GB
+72 °F
+CM
+MG
+cm
+
+# siglas e abreviações
+NASA
+FBI
+USB
+HTML
+CDs
+Mr. Smith
+Dr. Jones
+St. Louis
+Main St.
+e.g. this
+U.S.A.
+No. 5
+Say no.
+
+# frases
+Hello, how are you today?
+Where did you put my keys?
+Are you coming tomorrow?
+What a beautiful day!
+The quick brown fox jumps over the lazy dog.
+I bought apples, bananas, and oranges.
+She said she would call me back when she got home from work.

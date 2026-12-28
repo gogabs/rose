@@ -7,6 +7,8 @@ Estado atual:
 - **front-end** pronto para testes (texto -> fonemas -> duração e entonação);
 - **síntese por formantes** (estilo Klatt) funcionando, sem nenhuma gravação: é a voz atual;
 - **driver do NVDA** (complemento `.nvda-addon`), com as vozes Âmbar, Jade, Ônix e Quartzo;
+- **inglês americano** (CMUdict, regras de Klatt para o ritmo), nas mesmas quatro vozes, com
+  troca automática de idioma no NVDA, no SAPI 5, no Speech Dispatcher e no Android;
 - bateria de regressão (`tests/`) para cada mudança de pronúncia ou de som;
 - saída `.pho` do MBROLA e roteiro de gravação para um futuro motor de difones.
 
@@ -31,10 +33,42 @@ Linux/macOS: `make`. Núcleo em C99 sem dependências.
 
 Opções: `-a` falar, `-w` WAV, `-o` saída .pho, `-f` entrada, `-d` pasta de dados,
 `-r` velocidade em %, `-p` tom em Hz, `-v` volume em %, `-l none|some|most|all`,
-`-m` mapa de fonemas MBROLA, `-V ambar|jade|onix|quartzo` voz, `-x` depuração.
+`-m` mapa de fonemas MBROLA, `-V ambar|jade|onix|quartzo` voz, `-L pt|en` idioma, `-x` depuração.
 
 Também dá para ouvir o front-end com o MBROLA e uma voz br (licença só para uso não comercial):
 `rose "Olá" | mbrola br3 - saida.wav`.
+
+## Inglês
+
+Os dados ficam em `data/en-US`, ao lado de `data/pt-BR`: quem abre o Rose com a pasta do
+português ganha o inglês junto (`rose_set_language(r, "en")` na API, `-L en` na linha de comando).
+
+```powershell
+.\build\rose.exe -L en -a "Hello, how are you today?"
+.\build\rose.exe -L en -x "The water costs $5.50."      # fonemas: t batido, aspiração, l escuro
+```
+
+- **Pronúncia**: [CMUdict](data/en-US/cmudict.txt) (126 mil palavras, licença BSD, gerado por
+  `tools/make_cmudict.py`), [léxico próprio](data/en-US/lexicon.txt) e
+  [formas átonas](data/en-US/fraco.txt) das palavras gramaticais (a, the, of, to...). Palavra fora
+  do dicionário: derivada de uma que está nele (-s, -ed, -ing, -er, -ly, un-, re-, compostas como
+  *screenreader*) ou regras de letra para som (estilo NRL) com tônica por terminação.
+- **Regras de frase**: t/d batido (*water*, *get it*), p/t/k aspirados no começo de palavra e
+  antes de tônica (mas não depois de s: *spin*), l escuro em fim de sílaba, *the* antes de vogal.
+- **Normalização** com o mesmo princípio conservador do português: 1999 só vira ano com pista
+  (*in 1999*, *since*, mês antes); 10:30 só vira hora com *at*, *from*... ou am/pm; datas com
+  barra ficam literais; unidade só logo depois de número e na grafia certa (*5 cm*, *2 GB*);
+  siglas soltas são soletradas (*CM*, *MG*), menos as que se leem como palavra (*NASA*).
+- **Prosódia**: durações de Klatt (1979), com átonas bem mais curtas (ritmo acentual), vogal
+  mais longa antes de consoante sonora e alongamento no fim da frase; um pico de tom em cada
+  tônica de palavra de conteúdo, queda no fim da afirmação e da pergunta com *wh-*, subida na
+  pergunta de sim ou não.
+- **Vozes**: as mesmas quatro, com alvos de formantes do inglês ([klatt.txt](data/en-US/klatt.txt));
+  as tabelas da Jade e da Quartzo saem de `tools/derive_en_klatt.py`.
+
+Teste de inteligibilidade: `python tools\intelligibility_en.py` gera
+`build\inteligibilidade-en.html`, onde você ouve frases sem ver o texto, escreve o que entendeu
+e recebe a porcentagem de palavras certas por voz.
 
 ## NVDA
 
@@ -48,6 +82,10 @@ diante) e a de 32 bits (anteriores). Velocidade, reforço de velocidade, tom, en
 volume e voz seguem os controles do NVDA; a pontuação fica a cargo do próprio NVDA.
 O áudio sai frase a frase enquanto é gerado e para na hora ao interromper.
 
+Cada voz aparece também em inglês (**Âmbar (inglês)** etc.). A voz escolhida dá o idioma
+principal; com a troca automática de idioma do NVDA ligada, trechos marcados com o outro idioma
+(páginas em inglês, documentos com idioma) trocam sozinhos.
+
 Para testar o driver sem o NVDA (módulos falsos, DLL de verdade):
 `python nvda\test_driver.py build\addon\synthDrivers`.
 
@@ -59,7 +97,8 @@ Para testar o driver sem o NVDA (módulos falsos, DLL de verdade):
 
 Extraia o zip numa pasta fixa e rode `instalar.cmd` (pede administrador). Aparecem as vozes
 **Rose Âmbar**, **Rose Jade**, **Rose Ônix** e **Rose Quartzo** em qualquer programa SAPI 5
-(Narrador não, que só usa as vozes OneCore). Registra a DLL de 64 e a de 32 bits; não mova a
+(Narrador não, que só usa as vozes OneCore), e as mesmas em inglês (**Rose Âmbar (inglês)**...).
+Trechos marcados com `<lang langid="409">` no XML do SAPI trocam de idioma. Registra a DLL de 64 e a de 32 bits; não mova a
 pasta depois. `desinstalar.cmd` remove. Velocidade, tom, volume, marcadores (bookmarks) e
 soletração seguem o SAPI; interromper corta na hora.
 
@@ -75,14 +114,16 @@ O `make install` põe `sd_rose` na pasta de módulos do Speech Dispatcher (pelo 
 mão, acrescente `AddModule "rose" "sd_rose" "rose.conf"`. Depois: `spd-say -o rose "Olá"`, ou
 escolha o Rose no Orca. O áudio é tocado pelo próprio Speech Dispatcher; marcas de índice,
 soletração, pontuação e os tipos de voz do SSIP (male1 = Âmbar, male2 = Ônix, male3 = Quartzo,
-female1 = Jade) funcionam.
+female1 = Jade) funcionam. `SET language=en` (ou as vozes `ambar-en`, `jade-en`...) fala em inglês.
 
 ## Android
 
 `android/` é um mecanismo de voz do sistema (Android 5 ou mais novo): depois de instalar
 o APK, escolha Rose em Configurações > Acessibilidade > Saída de texto para fala, e o
-TalkBack e os outros apps passam a usá-lo. As quatro vozes aparecem para o sistema; o app
-tem a voz padrão, um ajuste extra de velocidade, a entonação e um campo de teste.
+TalkBack e os outros apps passam a usá-lo. As quatro vozes aparecem para o sistema, em
+português e em inglês (en-US); o idioma vem de cada pedido, então o TalkBack lê em inglês os
+textos marcados como inglês. O app tem a voz padrão, um ajuste extra de velocidade, a
+entonação e um campo de teste.
 
 Para gerar sem Gradle (motor pelo NDK, Java pelo javac/d8):
 
@@ -111,6 +152,7 @@ git push origin v0.7.0
 ```powershell
 python tests\run_tests.py              # compara com o esperado
 python tests\run_tests.py --atualizar  # regrava o esperado, depois de revisar as mudanças
+python tests\run_tests.py --lang en    # inglês: tests\casos-en.txt e tests\regressao-en.tsv
 ```
 
 [tests/casos.txt](tests/casos.txt) tem os casos por categoria; [tests/regressao.tsv](tests/regressao.tsv)
@@ -198,6 +240,8 @@ Se a voz usar nomes de fonemas diferentes, ajuste `data/voices/mbrola-br.map` e 
 | `src/g2p.c` | regras de pronúncia do pt-BR: sílabas, tônica, ditongos, nasais, alofones |
 | `src/prosody.c` | duração e entonação (declarativa, pergunta sim/não e com palavra interrogativa, exclamação, listas, grupos em frases longas) |
 | `src/klatt.c` | regras de transição e sintetizador de formantes |
+| `src/normalize_en.c`, `src/g2p_en.c`, `src/prosody_en.c` | o mesmo para o inglês |
+| `data/en-US/` | dados do inglês: CMUdict, léxico, formas átonas, abreviações, símbolos, formantes, vozes |
 | `data/pt-BR/klatt.txt` | alvos de formantes e amplitudes de cada fonema |
 | `data/pt-BR/symbols.txt` | **tabela de símbolos editável**, com níveis de pontuação do NVDA |
 | `data/pt-BR/lexicon.txt` | exceções de pronúncia (vogais abertas, x com som de ks...) |

@@ -268,6 +268,19 @@ check([e[2] for e in events if e[1] == "index"] == [19], "marcador avisado mesmo
 events.clear(); s.speak([CharacterModeCommand(True), "b", IndexCommand(20)]); check(wait_for("done"), "letra depois do som")
 WavePlayer.drop_empty = False
 
+# 4c. inglês: vozes em inglês e troca de idioma no meio da fala
+check({"ambar-en", "jade-en", "onix-en", "quartzo-en"} <= set(s.availableVoices), "vozes em inglês")
+s._set_voice("jade-en")
+check(s._get_language() == "en_US", "voz em inglês muda o idioma")
+events.clear(); s.speak(["Hello, this is English.", IndexCommand(1)]); check(wait_for("done"), "fala em inglês")
+s._set_voice("ambar")
+check(s._get_language() == "pt_BR", "voz em português volta o idioma")
+events.clear()
+s.speak(["Em português,", LangChangeCommand("en_US"), "and now in English,", LangChangeCommand(None), "e de volta.",
+         LangChangeCommand("fr_FR"), "Bonjour.", IndexCommand(2)])
+check(wait_for("done"), "troca de idioma no meio da fala")
+check([e[2] for e in events if e[1] == "index"] == [2], "marcador depois das trocas")
+
 # 5. muitos cancelamentos seguidos (digitação rápida)
 for i in range(50):
     s.speak(["letra %d" % i])

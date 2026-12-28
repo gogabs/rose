@@ -1,0 +1,33 @@
+# Perfil da voz para o inglês: igual ao do português (data/pt-BR/voices), com os
+# alvos de formantes do inglês. Usado quando o Rose é aberto direto em data/en-US.
+# Quartzo: voz medida de uma gravação; base: perfil ambar
+klatt     klatt-quartzo.txt
+pitch     113
+range     1.53
+oq        0.58     # fração aberta do ciclo glotal
+tilt      0.0
+rd        0.70     # fonte LF: 0,3 tensa .. 2,7 soprosa (0 = fonte antiga)
+breath    0        # sopro misturado à voz (dB)
+flutter   0.006    # oscilação lenta do tom
+bwscale   1.0      # escala das larguras de banda
+gain      0.884
+f4        3771
+b4        250
+f5        4571
+b5        300
+p4        3400
+p5        4400
+p6        5300
+f3ref     2741
+tempo     1.16     # ritmo medido na gravação (multiplica a velocidade)
+micro     1.58     # tom depois de consoantes, medido (1 = padrão)
+# durações por classe medidas na gravação (tools/fit_dur.py)
+dur       vtonica 0.98
+dur       vpretonica 1.03
+dur       vatona 1.02
+dur       fricativa 1.02
+dur       nasal 0.96
+dur       liquida 0.96
+dur       rotica 0.94
+dur       semivogal 1.03
+dur       final 1.15

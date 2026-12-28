@@ -36,6 +36,7 @@ typedef struct {
     int  cls;
     int  voiced;
     int  dur;      /* ms, velocidade normal */
+    int  dmin;     /* duração mínima (inglês: regras de Klatt), 0 = sem */
     char out[16];  /* nome do fonema na voz (mapa) */
 } phdef;
 
@@ -67,7 +68,10 @@ typedef struct {
     int   transp;       /* formantes "transparentes" (herda da vogal) */
 } ktarget;
 
+enum { LANG_PT, LANG_EN };
+
 typedef struct {
+    int    lang;             /* LANG_* (pela pasta: en-* = inglês) */
     phdef  ph[96];
     ktarget kt[96];
     int    has_klatt;
@@ -82,6 +86,9 @@ typedef struct {
     struct cjkent *cjj; int ncjj;  /* ideograma -> leitura japonesa */
     char  *cjstr;                  /* leituras (texto do arquivo) */
     kv    *abbr; int nabbr;
+    kv    *dict; int ndict;  /* inglês: cmudict.txt (ARPAbet), aponta para dictbuf */
+    char  *dictbuf;
+    kv    *weak; int nweak;  /* inglês: fraco.txt, formas átonas de palavras gramaticais */
     symdef *sym; int nsym;
 } rose_data;
 
@@ -132,6 +139,12 @@ void g2p_word(const rose_data *d, const char *word, phvec *out);
 /* como g2p_word, olhando a palavra anterior (homógrafos); prev pode ser NULL */
 void g2p_word_ctx(const rose_data *d, const char *word, const char *prev, phvec *out);
 void g2p_postlex(const rose_data *d, phvec *p);
+/* inglês (g2p_en.c, normalize_en.c, prosody_en.c) */
+void g2p_en_word(const rose_data *d, const char *word, phvec *out);
+void g2p_en_postlex(const rose_data *d, phvec *p);
+void normalize_en(const rose_data *d, const char *utf8, int punct_level, itemvec *out);
+void num_en_cardinal(uint64_t n, strbuf *out);
+void num_en_ordinal(uint64_t n, strbuf *out);
 
 /* ---- prosódia ---- */
 typedef struct {
@@ -162,6 +175,8 @@ void sv_free(segvec *s);
 
 void prosody_phrase(const rose_data *d, const phvec *p, int brk,
                     const prosody_cfg *cfg, segvec *out);
+void prosody_phrase_en(const rose_data *d, const phvec *p, int brk,
+                       const prosody_cfg *cfg, segvec *out);
 void segs_to_pho(const rose_data *d, const segvec *s, strbuf *out);
 
 /* ---- síntese por formantes ---- */

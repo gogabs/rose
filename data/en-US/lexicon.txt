@@ -1,0 +1,31 @@
+﻿# Léxico próprio do inglês (ARPAbet), vence o CMUdict.
+# Nomes das letras (o normalizador soletra com "a_", "b_"...).
+a_ EY1
+b_ B IY1
+c_ S IY1
+d_ D IY1
+e_ IY1
+f_ EH1 F
+g_ JH IY1
+h_ EY1 CH
+i_ AY1
+j_ JH EY1
+k_ K EY1
+l_ EH1 L
+m_ EH1 M
+n_ EH1 N
+o_ OW1
+p_ P IY1
+q_ K Y UW1
+r_ AA1 R
+s_ EH1 S
+t_ T IY1
+u_ Y UW1
+v_ V IY1
+w_ D AH1 B AH0 L Y UW0
+x_ EH1 K S
+y_ W AY1
+z_ Z IY1
+# palavras do dia a dia de quem usa leitor de tela
+nvda EH1 N V IY1 D IY1 EY1
+rose R OW1 Z

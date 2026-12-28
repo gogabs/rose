@@ -103,6 +103,7 @@ static int make_groups(const rose_data *d, const phvec *pv, int *grp)
 void prosody_phrase(const rose_data *d, const phvec *pv, int brk,
                     const prosody_cfg *cfg, segvec *out)
 {
+    if (d->lang == LANG_EN) { prosody_phrase_en(d, pv, brk, cfg, out); return; }
     int n = pv->n;
     double rate = (cfg->rate > 0.1 ? cfg->rate : 1.0) * (cfg->tempo > 0.3 ? cfg->tempo : 1.0);
     double B = cfg->pitch;

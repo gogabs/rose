@@ -72,6 +72,16 @@ Java_io_github_gogabs_rose_RoseEngine_nativeSetVoice(JNIEnv *env, jclass cls, jl
     return ok == 0 ? JNI_TRUE : JNI_FALSE;
 }
 
+/* "pt" ou "en": true se o idioma existe nos dados */
+JNIEXPORT jboolean JNICALL
+Java_io_github_gogabs_rose_RoseEngine_nativeSetLanguage(JNIEnv *env, jclass cls, jlong h, jstring lang)
+{
+    const char *l = (*env)->GetStringUTFChars(env, lang, NULL);
+    int ok = rose_set_language(H(h), l);
+    (*env)->ReleaseStringUTFChars(env, lang, l);
+    return ok == 0 ? JNI_TRUE : JNI_FALSE;
+}
+
 JNIEXPORT void JNICALL
 Java_io_github_gogabs_rose_RoseEngine_nativeSetParams(JNIEnv *env, jclass cls, jlong h,
                                                      jint rate, jint pitch, jint infl, jint vol)

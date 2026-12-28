@@ -1,6 +1,6 @@
 # Monta o complemento do NVDA: build\rose-<versão>.nvda-addon
 #   DLL de 64 bits (NVDA 2026.1 em diante) e de 32 bits (NVDA anteriores),
-#   driver em nvda\addon e os dados de data\pt-BR.
+#   driver em nvda\addon e os dados de data\pt-BR e data\en-US.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
@@ -19,7 +19,12 @@ if ($LASTEXITCODE) { exit $LASTEXITCODE }
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 Get-ChildItem $drv -Include *.pdb, *.lib, *.exp -Recurse | Remove-Item -Force
 
-Copy-Item -Recurse data\pt-BR (Join-Path $drv 'data')
+New-Item -ItemType Directory -Force (Join-Path $drv 'data') | Out-Null
+foreach ($lang in 'pt-BR', 'en-US') {
+    Copy-Item -Recurse data\$lang (Join-Path $drv "data\$lang")
+}
+# pulso da gravação (privado, fora do Git) não vai no pacote
+Get-ChildItem (Join-Path $drv 'data') -Recurse -Include 'pulso-*.txt', '*_pulso.txt', '*_real.txt' | Remove-Item -Force
 
 $ver = (Select-String nvda\addon\manifest.ini -Pattern '^version\s*=\s*(.+)$').Matches[0].Groups[1].Value.Trim()
 $out = Join-Path $root "build\rose-$ver.nvda-addon"

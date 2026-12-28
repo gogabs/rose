@@ -1,0 +1,152 @@
+# Symbols: symbol<TAB>how to say it<TAB>level<TAB>pause (optional)
+# Mesmo formato de data/pt-BR/symbols.txt.
+#
+# level: none, some, most, all, char
+# pause: comma, semicolon, colon, period, question, exclamation, quote
+
+# ---- pontuação ----
+.	dot	all	period
+,	comma	all	comma
+;	semicolon	most	semicolon
+:	colon	most	colon
+?	question	all	question
+!	bang	all	exclamation
+¿	inverted question	most
+¡	inverted bang	most
+...	dot dot dot	all	period
+…	dot dot dot	all	period
+"	quote	most	quote
+“	left quote	most	quote
+”	right quote	most	quote
+'	tick	all
+‘	left tick	most	quote
+’	right tick	most	quote
+«	left angle quote	most	quote
+»	right angle quote	most	quote
+(	left paren	most	comma
+)	right paren	most	comma
+[	left bracket	most
+]	right bracket	most
+{	left brace	most
+}	right brace	most
+-	dash	most
+‐	hyphen	most
+–	en dash	most	comma
+—	em dash	most	comma
+_	underline	most
+/	slash	some
+\	backslash	most
+|	bar	most
+¦	broken bar	most
+·	middle dot	most
+
+# ---- símbolos comuns ----
+@	at	some
+#	number	some
+$	dollar	some
+%	percent	some
+‰	per mille	some
+&	and	some
+*	star	some
++	plus	some
+=	equals	some
+<	less than	some
+>	greater than	some
+^	caret	most
+~	tilde	most
+`	grave	most
+´	acute	most
+¨	diaeresis	most
+§	section	some
+¶	pilcrow	some
+°	degrees	some
+º	ordinal	most
+ª	ordinal	most
+†	dagger	some
+•	bullet	some
+◦	white bullet	some
+▪	black square	some
+
+# ---- matemática ----
+×	times	some
+÷	divided by	some
+±	plus or minus	some
+−	minus	some
+≠	not equal to	some
+≈	almost equal to	some
+≤	less than or equal to	some
+≥	greater than or equal to	some
+∞	infinity	some
+√	square root	some
+∑	sum	some
+π	pi	some
+µ	micro	some
+²	squared	some
+³	cubed	some
+½	one half	some
+¼	one quarter	some
+¾	three quarters	some
+==	equals equals	most
+!=	not equal	most
+<=	less or equal	most
+>=	greater or equal	most
+->	arrow	most
+=>	double arrow	most
+
+# ---- moedas e marcas ----
+€	euro	some
+£	pound	some
+¥	yen	some
+¢	cents	some
+©	copyright	some
+®	registered	some
+™	trademark	some
+
+# ---- setas e marcas de seleção ----
+→	right arrow	some
+←	left arrow	some
+↑	up arrow	some
+↓	down arrow	some
+↔	left right arrow	some
+✓	check	some
+✔	check	some
+✗	cross	some
+✘	cross	some
+★	star	some
+☆	white star	some
+
+# ---- emojis frequentes ----
+😀	grinning face	some
+😃	grinning face with big eyes	some
+😄	grinning face with smiling eyes	some
+😁	beaming face	some
+😂	face with tears of joy	some
+🤣	rolling on the floor laughing	some
+😊	smiling face with smiling eyes	some
+😉	winking face	some
+😍	heart eyes	some
+😘	face blowing a kiss	some
+😎	smiling face with sunglasses	some
+🤔	thinking face	some
+😐	neutral face	some
+😢	crying face	some
+😭	loudly crying face	some
+😡	pouting face	some
+😱	face screaming in fear	some
+🙄	face with rolling eyes	some
+🙂	slightly smiling face	some
+🙃	upside down face	some
+👍	thumbs up	some
+👎	thumbs down	some
+👏	clapping hands	some
+🙏	folded hands	some
+👋	waving hand	some
+💪	flexed biceps	some
+❤	red heart	some
+💔	broken heart	some
+🔥	fire	some
+🎉	party popper	some
+✨	sparkles	some
+⚠	warning	some
+❌	cross mark	some
+✅	check mark	some

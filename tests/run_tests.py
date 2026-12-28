@@ -4,6 +4,7 @@ uso:
   python tests/run_tests.py            compara com tests/regressao.tsv
   python tests/run_tests.py --atualizar  regrava o esperado (depois de revisar!)
   python tests/run_tests.py --dll caminho/rose.dll
+  python tests/run_tests.py --lang en   inglês (casos-en.txt, regressao-en.tsv)
 
 Para cada caso de tests/casos.txt:
   1. transcrição (fonemas por palavra) igual à de regressao.tsv;
@@ -15,10 +16,12 @@ import ctypes, os, sys
 from ctypes import CFUNCTYPE, POINTER, c_char_p, c_int, c_short, c_size_t, c_void_p
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CASES = os.path.join(ROOT, "tests", "casos.txt")
-GOLD = os.path.join(ROOT, "tests", "regressao.tsv")
-
 args = sys.argv[1:]
+LANG = args[args.index("--lang") + 1] if "--lang" in args else "pt"
+SUF = "" if LANG == "pt" else "-" + LANG
+CASES = os.path.join(ROOT, "tests", f"casos{SUF}.txt")
+GOLD = os.path.join(ROOT, "tests", f"regressao{SUF}.tsv")
+
 dllpath = os.path.join(ROOT, "build", "rose.dll")
 if "--dll" in args:
     dllpath = args[args.index("--dll") + 1]
@@ -44,6 +47,9 @@ err = ctypes.create_string_buffer(512)
 h = dll.rose_new(os.path.join(ROOT, "data", "pt-BR").encode("mbcs"), err, 512)
 if not h:
     sys.exit("rose_new: " + err.value.decode())
+dll.rose_set_language.argtypes = [c_void_p, c_char_p]
+if dll.rose_set_language(h, LANG.encode()) != 0:
+    sys.exit(f"idioma indisponível: {LANG}")
 
 
 def transcribe(text):

@@ -1,0 +1,111 @@
+# Esperado da bateria (tests/run_tests.py --atualizar). Revise as mudanças antes!
+# vogais
+beat	beat[b 'i t]
+bit	bit[b 'I t]
+bait	bait[b 'e Y t]
+bet	bet[b 'E t]
+bat	bat[b '{ t]
+pot	pot[p_h 'A t]
+bought	bought[b 'A t]
+boat	boat[b 'o W t]
+put	put[p_h 'U t]
+boot	boot[b 'u t]
+but	but[b @ t]
+about	about[@ b 'a W t]
+bird	bird[b '3 d]
+bite	bite[b 'a Y t]
+bout	bout[b 'a W t]
+boy	boy[b 'O Y]
+# consoantes
+think	think[T 'I N k]
+this	this[D 'I s]
+measure	measure[m 'E Z 3]
+church	church[tS '3 tS]
+judge	judge[dZ 'V dZ]
+sing	sing[s 'I N]
+yes	yes[j 'E s]
+we	we[w i]
+red	red[r 'E d]
+light	light[l 'a Y t]
+feel	feel[f 'i 5]
+milk	milk[m 'I 5 k]
+hat	hat[h '{ t]
+# aspiração e t batido
+pin	pin[p_h 'I n]
+spin	spin[s p 'I n]
+top	top[t_h 'A p]
+stop	stop[s t 'A p]
+attack	attack[@ t_h '{ k]
+water	water[w 'O 4 3]
+city	city[s 'I 4 i]
+ladder	ladder[l '{ 4 3]
+better	better[b 'E 4 3]
+get it	get[g 'E 4] it[I t]
+# formas átonas e "the"
+a cup of tea	a[@] cup[k_h 'V p] of[@ v] tea[t_h 'i]
+the apple	the[D i] apple['{ p @ 5]
+the dog	the[D @] dog[d 'O g]
+I can do it	i[a Y] can[k_h @ n] do[d u] it[I t]
+give it to him	give[g 'I v] it[I t] to[t_h @] him[h I m]
+# palavras fora do dicionário
+screenreader	screenreader[s k r 'i n r ,i 4 3]
+unbelievably	unbelievably[,V n b @ l 'i v @ b l i]
+googling	googling[g 'u g l I N]
+Bonagio	bonagio[b @ n 'e Y dZ I o W]
+Wexley	wexley[w 'E k s l i]
+# números
+42	forty[f 'O r 4 i] two[t_h 'u]
+1,250	one[w 'V n] thousand[T 'a W z @ n d] two[t_h 'u] hundred[h 'V n d r @ d] fifty[f 'I f t i]
+3.14	three[T r 'i] point[p_h 'O Y n t] one[w 'V n] four[f 'O r]
+-7	minus[m 'a Y n @ s] seven[s 'E v @ n]
+50%	fifty[f 'I f t i] percent[p_h 3 s 'E n t]
+1st	first[f '3 s t]
+22nd	twenty[t_h w 'E n t i] second[s 'E k @ n d]
+the 1990s	the[D @] nineteen[n 'a Y n t_h 'i n] nineties[n 'a Y n t i z]
+in 1999	in[I n] nineteen[n 'a Y n t_h 'i n] ninety[n 'a Y n t i] nine[n 'a Y n]
+since 2010	since[s 'I n s] twenty[t_h w 'E n t i] ten[t_h 'E n]
+December 22	december[d I s 'E m b 3] twenty[t_h w 'E n t i] second[s 'E k @ n d]
+December 22, 2026	december[d I s 'E m b 3] twenty[t_h w 'E n t i] second[s 'E k @ n d] |comma twenty[t_h w 'E n t i] twenty[t_h w 'E n t i] six[s 'I k s]
+1999 apples	one[w 'V n] thousand[T 'a W z @ n d] nine[n 'a Y n] hundred[h 'V n d r @ d] ninety[n 'a Y n t i] nine[n 'a Y n] apples['{ p @ 5 z]
+# horas
+at 10:30	at[@ t] ten[t_h 'E n] thirty[T '3 d ,i]
+10:30 am	ten[t_h 'E n] thirty[T '3 d ,i] a_['e Y] m_['E m]
+5 pm	five[f 'a Y v] p_[p_h 'i] m_['E m]
+the score was 10:30	the[D @] score[s k 'O r] was[w @ z] ten[t_h 'E n] colon[k_h 'o W l @ n] thirty[T '3 d ,i]
+# dinheiro
+$5	five[f 'a Y v] dollars[d 'A l 3 z]
+$5.50	five[f 'a Y v] dollars[d 'A l 3 z] and[@ n d] fifty[f 'I f t i] cents[s 'E n t s]
+$1	one[w 'V n] dollar[d 'A l 3]
+€20	twenty[t_h w 'E n t i] euros[j 'u r ,o W z]
+£3.99	three[T r 'i] pounds[p_h 'a W n d z] and[@ n d] ninety[n 'a Y n t i] nine[n 'a Y n] pence[p_h 'E n s]
+$5 million	five[f 'a Y v] million[m 'I l j @ n] dollars[d 'A l 3 z]
+# unidades só depois de número
+5 kg	five[f 'a Y v] kilograms[k_h 'I l @ g r ,{ m z]
+30 cm	thirty[T '3 d ,i] centimeters[s 'E n t @ m ,i 4 3 z]
+2 GB	two[t_h 'u] gigabytes[g 'I g @ b ,a Y t s]
+72 °F	seventy[s 'E v @ n t i] two[t_h 'u] degrees[d I g r 'i z] fahrenheit[f 'E r @ n h ,a Y t]
+CM	c_[s 'i] m_['E m]
+MG	m_['E m] g_[dZ 'i]
+cm	c_[s 'i] m_['E m]
+# siglas e abreviações
+NASA	nasa[n '{ s @]
+FBI	f_['E f] b_[b 'i] i_['a Y]
+USB	u_[j 'u] s_['E s] b_[b 'i]
+HTML	h_['e Y tS] t_[t_h 'i] m_['E m] l_['E 5]
+CDs	c_[s 'i] d_s[d 'i z]
+Mr. Smith	mister[m 'I s t 3] smith[s m 'I T]
+Dr. Jones	doctor[d 'A k t 3] jones[dZ 'o W n z]
+St. Louis	saint[s 'e Y n t] louis[l 'u I s]
+Main St.	main[m 'e Y n] street[s t r 'i t] |period
+e.g. this	for[f 3] example[I g z '{ m p @ 5] this[D 'I s]
+U.S.A.	u_[j 'u] s_['E s] a_['e Y]
+No. 5	number[n 'V m b 3] five[f 'a Y v]
+Say no.	say[s 'e Y] no[n 'o W] |period
+# frases
+Hello, how are you today?	hello[h @ l 'o W] |comma how[h 'a W] are[3] you[j u] today[t_h @ d 'e Y] |question
+Where did you put my keys?	where[w 'E r] did[d 'I d] you[j u] put[p_h 'U t] my[m a Y] keys[k_h 'i z] |question
+Are you coming tomorrow?	are[3] you[j u] coming[k_h 'V m I N] tomorrow[t_h @ m 'A r ,o W] |question
+What a beautiful day!	what[w 'V 4] a[@] beautiful[b j 'u 4 @ f @ 5] day[d 'e Y] |exclamation
+The quick brown fox jumps over the lazy dog.	the[D @] quick[k_h w 'I k] brown[b r 'a W n] fox[f 'A k s] jumps[dZ 'V m p s] over['o W v 3] the[D @] lazy[l 'e Y z i] dog[d 'O g] |period
+I bought apples, bananas, and oranges.	i[a Y] bought[b 'A t] apples['{ p @ 5 z] |comma bananas[b @ n '{ n @ z] |comma and[@ n d] oranges['O r @ n dZ @ z] |period
+She said she would call me back when she got home from work.	she[S i] said[s 'E d] she[S i] would[w U d] call[k_h 'O 5] me[m i] back[b '{ k] when[w 'E n] she[S i] got[g 'A t] home[h 'o W m] from[f r @ m] work[w '3 k] |period

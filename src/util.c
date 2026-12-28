@@ -155,7 +155,7 @@ void pv_push(phvec *p, const char *s, int stress)
     ph_t *x = &p->v[p->n++];
     memset(x, 0, sizeof *x);
     strncpy(x->s, s, sizeof x->s - 1);
-    x->stress = (unsigned char)(stress ? 1 : 0);
+    x->stress = (unsigned char)(stress == 2 ? 2 : stress ? 1 : 0);   /* 2: tônica secundária (inglês) */
 }
 
 void pv_free(phvec *p) { free(p->v); p->v = NULL; p->n = p->cap = 0; }

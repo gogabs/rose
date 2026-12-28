@@ -54,6 +54,12 @@ ROSE_API void rose_set_pitch_scale(rose *f, int percent);
 ROSE_API void rose_set_inflection(rose *f, int percent);
 ROSE_API int  rose_voice_pitch(rose *f);
 
+/* Idioma: "pt-BR" ou "en-US" (basta "pt"/"en"). O inglês é carregado da pasta
+   irmã da passada a rose_new (data/pt-BR -> data/en-US). Devolve 0 se trocou,
+   -1 se o idioma não está disponível. rose_has_language: 1 se está. */
+ROSE_API int rose_set_language(rose *f, const char *lang);
+ROSE_API int rose_has_language(rose *f, const char *lang);
+
 /* Arquivo "fonema_interno fonema_da_voz" por linha. */
 ROSE_API int rose_load_voice_map(rose *f, const char *path);
 

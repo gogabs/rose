@@ -34,6 +34,7 @@ typedef struct {
     int punct;                              /* ROSE_PUNCT_* */
     int spell;
     char voice[32];                         /* nome da voz do Rose */
+    char lang[8];                           /* "pt" ou "en" (SET language=...) */
 } settings;
 
 typedef struct {
@@ -51,7 +52,7 @@ static volatile int stop_req;     /* 1 = STOP, 2 = PAUSE */
 static int quitting;
 static rose *R;
 static char default_voice[32] = "ambar";
-static settings cur = { 0, 0, 0, 100, ROSE_PUNCT_SOME, 0, "" };
+static settings cur = { 0, 0, 0, 100, ROSE_PUNCT_SOME, 0, "", "" };
 
 /* ------------------------------------------------------------ saída */
 
@@ -185,6 +186,7 @@ static void speak_ssml(synth_ctx *c, char *s, int spell)
 static void apply(const settings *st)
 {
     rose_set_voice(R, st->voice[0] ? st->voice : default_voice);
+    if (rose_set_language(R, st->lang[0] ? st->lang : "pt") < 0) rose_set_language(R, "pt");
     /* velocidade: -100 = 50%, 0 = 100%, +100 = 600% (como no NVDA) */
     int rp = st->rate <= 0 ? 100 + st->rate / 2 : (int)(100 * pow(6.0, st->rate / 100.0) + 0.5);
     rose_set_rate(R, rp);
@@ -329,8 +331,16 @@ static void set_param(char *line)
         cur.punct = !strcmp(v, "none") ? ROSE_PUNCT_NONE : !strcmp(v, "all") ? ROSE_PUNCT_ALL :
                     !strcmp(v, "most") ? ROSE_PUNCT_MOST : ROSE_PUNCT_SOME;
     } else if (!strcmp(k, "spelling_mode")) cur.spell = !strcmp(v, "on");
-    else if (!strcmp(k, "synthesis_voice")) {
-        if (voice_ok(v)) snprintf(cur.voice, sizeof cur.voice, "%s", v);
+    else if (!strcmp(k, "language")) {
+        /* en, en-US, en_GB... -> inglês; o resto, português */
+        snprintf(cur.lang, sizeof cur.lang, "%s", (v[0] == 'e' || v[0] == 'E') && (v[1] == 'n' || v[1] == 'N') ? "en" : "pt");
+    } else if (!strcmp(k, "synthesis_voice")) {
+        char b[32];
+        snprintf(b, sizeof b, "%s", v);
+        size_t bl = strlen(b);
+        /* "ambar-en": a voz em inglês */
+        if (bl > 3 && !strcmp(b + bl - 3, "-en")) { b[bl - 3] = 0; snprintf(cur.lang, sizeof cur.lang, "en"); }
+        if (voice_ok(b)) snprintf(cur.voice, sizeof cur.voice, "%s", b);
     } else if (!strcmp(k, "voice")) {
         /* tipos de voz do SSIP: masculinas e femininas */
         const char *m = NULL;
@@ -415,6 +425,8 @@ int main(int argc, char **argv)
         } else if (!strncmp(l, "LIST VOICES", 11)) {
             pthread_mutex_lock(&out_mx);
             for (int i = 0; i < NVOICES; i++) printf("200-%s\tpt\tnone\n", VOICES[i]);
+            if (rose_has_language(R, "en"))
+                for (int i = 0; i < NVOICES; i++) printf("200-%s-en\ten\tnone\n", VOICES[i]);
             printf("200 OK VOICE LIST SENT\n");
             fflush(stdout);
             pthread_mutex_unlock(&out_mx);

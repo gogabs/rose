@@ -1,0 +1,55 @@
+# Abreviações do inglês: forma (minúscula, com o ponto quando houver)  leitura
+# Sem ponto, só formas que nunca são palavras. "st." e "no." têm regra própria
+# (saint/street; number só antes de número), em src/normalize_en.c.
+mr.	mister
+mrs.	missus
+ms.	miz
+dr.	doctor
+prof.	professor
+jr.	junior
+sr.	senior
+st.	street
+no.	number
+nos.	numbers
+vs.	versus
+etc.	et cetera
+approx.	approximately
+dept.	department
+inc.	incorporated
+ltd.	limited
+corp.	corporation
+ave.	avenue
+blvd.	boulevard
+rd.	road
+mt.	mount
+gov.	governor
+sen.	senator
+capt.	captain
+lt.	lieutenant
+sgt.	sergeant
+jan.	january
+feb.	february
+apr.	april
+jun.	june
+jul.	july
+aug.	august
+sep.	september
+sept.	september
+oct.	october
+nov.	november
+dec.	december
+mon.	monday
+tue.	tuesday
+tues.	tuesday
+thu.	thursday
+thurs.	thursday
+fri.	friday
+e.g.	for example
+i.e.	that is
+a.m.	a_ m_
+p.m.	p_ m_
+u.s.	u_ s_
+u.k.	u_ k_
+u.s.a.	u_ s_ a_
+# sem ponto
+etc	et cetera

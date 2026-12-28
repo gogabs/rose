@@ -4,7 +4,9 @@
  * Implementa ISpTTSEngine e ISpObjectWithToken. Cada voz (Âmbar, Jade, Ônix,
  * Quartzo) é um token de voz que aponta para a mesma classe; o valor
  * "RoseVoice" do token diz qual perfil carregar. Os dados ficam em
- * <pasta da DLL>\data\pt-BR ou <pasta da DLL>\..\data\pt-BR.
+ * <pasta da DLL>\data\pt-BR ou <pasta da DLL>\..\data\pt-BR (o inglês, em data\en-US).
+ * Os tokens "_en" abrem a mesma voz em inglês (valor "RoseLang"); um trecho
+ * marcado com outro idioma no XML do SAPI troca na hora.
  *
  *   regsvr32 rose_sapi.dll                  todos os usuários (administrador)
  *   regsvr32 /u rose_sapi.dll               remove
@@ -99,6 +101,7 @@ struct Engine {
     ISpObjectToken *token;
     rose *r;
     int base_pitch;
+    char lang[4];         /* idioma do token: "pt" ou "en" */
 };
 
 #define FROM_TTS(p) ((Engine *)(p))
@@ -170,6 +173,12 @@ static HRESULT STDMETHODCALLTYPE tok_set(void *p, ISpObjectToken *t)
         CoTaskMemFree(v);
     }
     rose_set_voice(e->r, voice);
+    strcpy(e->lang, "pt");
+    if (SUCCEEDED(ISpObjectToken_GetStringValue(t, L"RoseLang", &v)) && v) {
+        if (!_wcsicmp(v, L"en")) strcpy(e->lang, "en");
+        CoTaskMemFree(v);
+    }
+    rose_set_language(e->r, e->lang);
     e->base_pitch = rose_voice_pitch(e->r);
     return S_OK;
 }
@@ -315,6 +324,12 @@ static HRESULT STDMETHODCALLTYPE tts_speak(void *p, DWORD flags, REFGUID fmt, co
             LONG rg = st->PitchAdj.RangeAdj;
             rose_set_inflection(e->r, rg < -10 ? 0 : rg > 10 ? 200 : (int)(100 + 10 * rg));
             rose_set_volume(e->r, (int)(st->Volume * svol / 100));
+            /* idioma do trecho (<lang langid="409"> no SSML/XML do SAPI) */
+            {
+                WORD pl = st->LangID & 0x3FF;
+                const char *lg = pl == 0x09 ? "en" : pl == 0x16 ? "pt" : e->lang;
+                if (rose_set_language(e->r, lg) < 0) rose_set_language(e->r, e->lang);
+            }
             add_event(&c, SPEI_SENTENCE_BOUNDARY, SPET_LPARAM_IS_UNDEFINED, frag->ulTextLen, frag->ulTextSrcOffset);
             add_event(&c, SPEI_WORD_BOUNDARY, SPET_LPARAM_IS_UNDEFINED, frag->ulTextLen, frag->ulTextSrcOffset);
             char *s = to_utf8(frag->pTextStart, (int)frag->ulTextLen, st->eAction == SPVA_SpellOut);
@@ -374,12 +389,17 @@ STDAPI DllCanUnloadNow(void) { return g_objs == 0 && g_locks == 0 ? S_OK : S_FAL
 
 /* ------------------------------------------------------------ registro */
 
-static const struct { const wchar_t *id, *name, *gender; } VOICES[] = {
-    { L"ambar",   L"Rose Âmbar", L"Male" },
-    { L"jade",    L"Rose Jade",       L"Female" },
-    { L"onix",    L"Rose Ônix",  L"Male" },
-    { L"quartzo", L"Rose Quartzo",    L"Male" },
+static const struct { const wchar_t *id, *voice, *name, *gender, *lang, *lcid; } VOICES[] = {
+    { L"ambar",      L"ambar",   L"Rose Âmbar",              L"Male",   L"pt", L"416" },
+    { L"jade",       L"jade",    L"Rose Jade",               L"Female", L"pt", L"416" },
+    { L"onix",       L"onix",    L"Rose Ônix",               L"Male",   L"pt", L"416" },
+    { L"quartzo",    L"quartzo", L"Rose Quartzo",            L"Male",   L"pt", L"416" },
+    { L"ambar_en",   L"ambar",   L"Rose Âmbar (inglês)",     L"Male",   L"en", L"409" },
+    { L"jade_en",    L"jade",    L"Rose Jade (inglês)",      L"Female", L"en", L"409" },
+    { L"onix_en",    L"onix",    L"Rose Ônix (inglês)",      L"Male",   L"en", L"409" },
+    { L"quartzo_en", L"quartzo", L"Rose Quartzo (inglês)",   L"Male",   L"en", L"409" },
 };
+#define NVOICES ((int)(sizeof VOICES / sizeof *VOICES))
 #define TOKENS L"Software\\Microsoft\\Speech\\Voices\\Tokens\\"
 
 static LONG set_str(HKEY root, const wchar_t *path, const wchar_t *name, const wchar_t *val)
@@ -402,17 +422,18 @@ static HRESULT do_register(HKEY root)
     _snwprintf(path, 512, L"Software\\Classes\\CLSID\\%ls\\InprocServer32", CLSID_STR);
     r |= set_str(root, path, NULL, dll);
     r |= set_str(root, path, L"ThreadingModel", L"Both");
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < NVOICES; i++) {
         _snwprintf(path, 512, TOKENS L"Rose_%ls", VOICES[i].id);
         r |= set_str(root, path, NULL, VOICES[i].name);
-        r |= set_str(root, path, L"416", VOICES[i].name);
+        r |= set_str(root, path, VOICES[i].lcid, VOICES[i].name);
         r |= set_str(root, path, L"CLSID", CLSID_STR);
-        r |= set_str(root, path, L"RoseVoice", VOICES[i].id);
+        r |= set_str(root, path, L"RoseVoice", VOICES[i].voice);
+        r |= set_str(root, path, L"RoseLang", VOICES[i].lang);
         _snwprintf(path, 512, TOKENS L"Rose_%ls\\Attributes", VOICES[i].id);
         r |= set_str(root, path, L"Name", VOICES[i].name);
         r |= set_str(root, path, L"Gender", VOICES[i].gender);
         r |= set_str(root, path, L"Age", L"Adult");
-        r |= set_str(root, path, L"Language", L"416");
+        r |= set_str(root, path, L"Language", VOICES[i].lcid);
         r |= set_str(root, path, L"Vendor", L"Rose");
     }
     return r ? E_ACCESSDENIED : S_OK;  /* sem permissão no registro */
@@ -423,7 +444,7 @@ static HRESULT do_unregister(HKEY root)
     wchar_t path[512];
     _snwprintf(path, 512, L"Software\\Classes\\CLSID\\%ls", CLSID_STR);
     RegDeleteTreeW(root, path);
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < NVOICES; i++) {
         _snwprintf(path, 512, TOKENS L"Rose_%ls", VOICES[i].id);
         RegDeleteTreeW(root, path);
     }

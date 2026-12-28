@@ -112,8 +112,10 @@ static int ph_line(void *ctx, char *line)
 {
     rose_data *d = ctx;
     char sym[16], cls[32];
-    int voiced, dur;
-    if (sscanf(line, "%15s %31s %d %d", sym, cls, &voiced, &dur) != 4) return 0;
+    int voiced, dur, dmin = 0;
+    int nf = sscanf(line, "%15s %31s %d %d %d", sym, cls, &voiced, &dur, &dmin);
+    if (nf < 4) return 0;
+    if (nf < 5) dmin = 0;
     if (d->nph >= (int)(sizeof d->ph / sizeof *d->ph)) return 1;
     phdef *p = &d->ph[d->nph];
     int c = parse_class(cls);
@@ -123,6 +125,7 @@ static int ph_line(void *ctx, char *line)
     p->cls = c;
     p->voiced = voiced;
     p->dur = dur;
+    p->dmin = dmin;
     d->nph++;
     return 0;
 }
@@ -275,6 +278,35 @@ static int klatt_line(void *ctx, char *line)
     return 0;
 }
 
+/* cmudict.txt: "palavra FONEMAS", grande (126 mil linhas): as chaves e os
+   valores apontam para dentro do texto do arquivo, sem uma cópia por linha */
+static void load_dict(rose_data *d, const char *path)
+{
+    char *buf = read_file(path, NULL);
+    if (!buf) return;
+    int cap = 0;
+    for (char *p = buf; *p; p++) if (*p == '\n') cap++;
+    d->dict = malloc(((size_t)cap + 1) * sizeof *d->dict);
+    d->dictbuf = buf;
+    char *p = buf;
+    while (*p) {
+        char *nl = strchr(p, '\n');
+        if (nl) *nl = 0;
+        size_t ln = strlen(p);
+        if (ln && p[ln - 1] == '\r') p[--ln] = 0;
+        char *sp = strchr(p, ' ');
+        if (*p && *p != '#' && sp && d->ndict <= cap) {
+            *sp = 0;
+            d->dict[d->ndict].k = p;
+            d->dict[d->ndict].v = sp + 1;
+            d->ndict++;
+        }
+        if (!nl) break;
+        p = nl + 1;
+    }
+    qsort(d->dict, (size_t)d->ndict, sizeof *d->dict, kv_cmp);
+}
+
 /* ---- carga ---- */
 
 static void load_cjk(rose_data *d, const char *path);
@@ -283,6 +315,15 @@ int data_load(rose_data *d, const char *dir, char *err, size_t errlen)
 {
     char path[1024];
     memset(d, 0, sizeof *d);
+    {
+        /* idioma pelo nome da pasta: .../en-US = inglês */
+        const char *b = dir + strlen(dir);
+        while (b > dir && (b[-1] == '/' || b[-1] == '\\')) b--;
+        const char *e = b;
+        while (b > dir && b[-1] != '/' && b[-1] != '\\') b--;
+        if (e - b >= 2 && (b[0] == 'e' || b[0] == 'E') && (b[1] == 'n' || b[1] == 'N') && (e - b == 2 || b[2] == '-' || b[2] == '_'))
+            d->lang = LANG_EN;
+    }
 
     snprintf(path, sizeof path, "%s/phonemes.txt", dir);
     if (for_lines(path, ph_line, d) < 0 || d->nph == 0) {
@@ -301,6 +342,12 @@ int data_load(rose_data *d, const char *dir, char *err, size_t errlen)
     load_cjk(d, path);
     snprintf(path, sizeof path, "%s/abbrev.txt", dir);
     load_kv(path, &d->abbr, &d->nabbr);
+    if (d->lang == LANG_EN) {
+        snprintf(path, sizeof path, "%s/cmudict.txt", dir);
+        load_dict(d, path);
+        snprintf(path, sizeof path, "%s/fraco.txt", dir);
+        load_kv(path, &d->weak, &d->nweak);
+    }
 
     symvec sv = {0};
     snprintf(path, sizeof path, "%s/symbols.txt", dir);
@@ -576,6 +623,10 @@ void data_free(rose_data *d)
     free(d->hg);
     for (int i = 0; i < d->nvb; i++) { free(d->vb[i].k); free(d->vb[i].v); }
     free(d->vb);
+    free(d->dict);
+    free(d->dictbuf);
+    for (int i = 0; i < d->nweak; i++) { free(d->weak[i].k); free(d->weak[i].v); }
+    free(d->weak);
     free(d->src);
     free(d->cjm);
     free(d->cjj);
