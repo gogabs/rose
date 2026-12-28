@@ -69,9 +69,13 @@ typedef struct {
 } ktarget;
 
 enum { LANG_PT, LANG_EN };
+/* traços do sotaque americano que dá para desligar um a um (página de comparação) */
+enum { EN_DEVOICE = 1, EN_GLIDE = 2, EN_RHOTIC = 3, EN_FINALS = 4, EN_INTON = 5 };
+#define EN_ON(d, k) ((d)->lang == LANG_EN && (((d)->en_feat >> (k)) & 1u))
 
 typedef struct {
     int    lang;             /* LANG_* (pela pasta: en-* = inglês) */
+    unsigned en_feat;        /* traços do inglês ligados (EN_*); ROSE_EN_OFF="1,3" desliga, para comparar */
     phdef  ph[96];
     ktarget kt[96];
     int    has_klatt;

@@ -68,7 +68,10 @@ português ganha o inglês junto (`rose_set_language(r, "en")` na API, `-L en` n
 
 Teste de inteligibilidade: `python tools\intelligibility_en.py` gera
 `build\inteligibilidade-en.html`, onde você ouve frases sem ver o texto, escreve o que entendeu
-e recebe a porcentagem de palavras certas por voz.
+e recebe a porcentagem de palavras certas por voz. `python tools\ab_en_features.py` gera
+`build\comparacao-sotaque-en.html`, comparação cega de cada traço do sotaque americano ligado e
+desligado (b/d/g sem voz, vogais que deslizam, r, finais, entonação); na linha de comando,
+`ROSE_EN_OFF=1,3` desliga traços (números de `EN_*` em `src/internal.h`).
 
 ## NVDA
 

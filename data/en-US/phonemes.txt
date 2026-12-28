@@ -39,6 +39,10 @@ g    stop       1  80   60
 p_h  stop       0  105  65
 t_h  stop       0  100  65
 k_h  stop       0  105  70
+# fim de palavra: sem soltura (that boy) e t com glote (button, what time)
+p_}  stop       0  70   45
+t_?  stop       0  60   40
+k_}  stop       0  70   45
 tS   affricate  0  90   60
 dZ   affricate  1  80   50
 f    fricative  0  100  80

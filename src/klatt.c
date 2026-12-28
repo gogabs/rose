@@ -200,7 +200,68 @@ typedef struct {
     double rd_base;    /* Rd do perfil de voz; 0 = fonte antiga */
     double micro;      /* escala da microentonação */
     float *lip;        /* arredondamento por segmento */
+    float (*off)[3][3]; /* inglês: deslocamento de F1-F3 no início, no fim (linear) e no fim (curva lenta, r) */
 } rules;
+
+/* ---- inglês americano: vogais que deslizam e r retroflexo ---- */
+
+static int seg_is(const rules *r, int i, const char *s) { return i >= 0 && i < r->n && !strcmp(r->s->v[i].s, s); }
+
+static void en_offsets(rules *r)
+{
+    const rose_data *d = r->d;
+    int glide = EN_ON(d, EN_GLIDE), rho = EN_ON(d, EN_RHOTIC);
+    for (int i = 0; i < r->n; i++) {
+        float (*o)[3] = r->off[i];
+        const char *s = r->s->v[i].s;
+        int c = r->cls[i];
+        if (c != PC_VOWEL) continue;
+        float w = r->s->v[i].stress ? 1.f : 0.5f;
+        if (glide) {
+            float s1 = 0, s2 = 0, e1 = 0, e2 = 0;
+            int nasal_next = i + 1 < r->n && r->cls[i + 1] == PC_NASAL;
+            if (!strcmp(s, "i"))      { s1 = 30;  s2 = -150; e2 = 40; }          /* [Ii] */
+            else if (!strcmp(s, "I")) { e1 = 30;  e2 = -120; }                   /* centraliza */
+            else if (!strcmp(s, "E")) { e1 = -20; e2 = -150; }                   /* [E@] */
+            else if (!strcmp(s, "{")) {
+                if (nasal_next) { s1 = -170; s2 = 280; e1 = 10; e2 = -150; }    /* man, can: [e@] */
+                else            { s1 = -50;  s2 = 90;  e2 = -120; }
+            }
+            else if (!strcmp(s, "O")) { e1 = -40; e2 = 60; }
+            else if (!strcmp(s, "U")) { e2 = 120; }
+            else if (!strcmp(s, "u")) { s1 = 20; s2 = 300; e2 = -80; }          /* u americano, de frente para trás */
+            o[0][0] = s1 * w; o[0][1] = s2 * w; o[1][0] = e1 * w; o[1][1] = e2 * w;
+        }
+        /* vogal antes de r de fim de sílaba (car, more, here): o r entra na vogal */
+        if (rho && seg_is(r, i + 1, "r") && !(i + 2 < r->n && is_vowelish(r->cls[i + 2]) && !r->s->v[i + 1].wstart)) {
+            o[2][1] = 0.35f * (1250 - r->tg[i].F[1]);
+            o[2][2] = 0.6f * (1650 - r->tg[i].F[2]);
+        }
+    }
+    if (rho)
+        for (int i = 0; i < r->n; i++) {
+            const char *s = r->s->v[i].s;
+            if (!strcmp(s, "r")) { r->tg[i].F[2] = 1350; r->tg[i].F[1] = 1050; if (r->tg[i].L3 > 0) r->tg[i].L3 = 1400; }
+            else if (!strcmp(s, "3")) { r->tg[i].F[2] = 1500; }
+        }
+}
+
+/* sonoras do inglês: quase sem voz na oclusão no começo (depois de pausa ou
+   surda) e perdendo a voz no fim (antes de pausa ou surda) */
+static float en_voicing(const rules *r, int i, double u, double span, int fric)
+{
+    if (!EN_ON(r->d, EN_DEVOICE) || !r->voiced[i]) return 1.f;
+    int pre = i == 0 || r->cls[i - 1] == PC_PAUSE || !r->voiced[i - 1];
+    int post = i + 1 >= r->n || r->cls[i + 1] == PC_PAUSE || !r->voiced[i + 1];
+    double x = span > 0 ? u / span : 1;
+    if (x > 1) x = 1;
+    double g = 1, h = 1;
+    if (pre) g = fric ? 0.4 + 0.6 * (x < 0.5 ? x / 0.5 : 1)          /* chiado que ganha voz */
+                      : (x > 0.85 ? (x - 0.85) / 0.15 : 0);         /* oclusão muda, voz só no fim */
+    if (post) h = fric ? (x < 0.3 ? 1 : x > 0.8 ? 0.15 : 1 - 0.85 * (x - 0.3) / 0.5)
+                       : (x < 0.35 ? 1 : x > 0.75 ? 0 : (0.75 - x) / 0.4);
+    return (float)(g < h ? g : h);
+}
 
 /* valor de F1/F2/F3 na fronteira consoante->vogal */
 static float onset(const ktarget *C, int ccls, const ktarget *V, int k)
@@ -310,6 +371,8 @@ static void prepare(rules *r)
         }
     }
 
+    if (r->d->lang == LANG_EN) en_offsets(r);
+
     /* coarticulação entre vogais através da consoante (Öhman): o locus de F2
        se desloca um pouco para as vogais vizinhas; e lábios arredondados de
        u/o (antecipados antes, mantidos depois) abaixam F2/F3 da consoante e o
@@ -327,6 +390,7 @@ static void prepare(rules *r)
         float rnd_n = nv >= 0 && strchr("uoOwUW", r->s->v[nv].s[0]) ? 1.f : 0.f;
         float rnd_p = pv >= 0 && strchr("uoOwUW", r->s->v[pv].s[0]) ? 0.5f : 0.f;
         float lp = rnd_n > rnd_p ? rnd_n : rnd_p;
+        if (EN_ON(r->d, EN_RHOTIC) && !strcmp(ps, "r") && nv == i + 1 && lp < 0.8f) lp = 0.8f;
         r->lip[i] = lp;
         ktarget *k = &r->tg[i];
         if (k->transp || !strcmp(ps, "J")) continue;
@@ -368,6 +432,10 @@ static void prepare(rules *r)
             /* nh: transição palatal longa, como um i nasal deslizando */
             if (i > 0 && !strcmp(r->s->v[i - 1].s, "J")) a = 65;
             if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "J")) b = 50;
+            if (EN_ON(d, EN_RHOTIC)) {
+                if (i > 0 && !strcmp(r->s->v[i - 1].s, "r")) a = 65;
+                if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "r")) b = 80;
+            }
         }
         else if (c == PC_GLIDE) { a = b = dur * 0.35; }  /* segura o alvo no meio */
         else if (r->tg[i].transp) { a = b = dur / 2; }
@@ -419,14 +487,19 @@ static void amps(const rules *r, int i, double u, float *av, float *ah, float *a
             }
             lim = 0.75;
         }
+        /* inglês: sem soltura (p_}, t_}, k_}: "that boy", "stop now") ou com
+           fechamento de glote no lugar (t_?: "button", "what time") */
+        const char *ss = r->s->v[i].s;
+        if (ss[1] == '_' && (ss[2] == '}' || ss[2] == '?')) return;
         if (bu + vot > dur * lim) { double sc = dur * lim / (bu + vot); bu *= sc; vot *= sc; }
         double rel = dur - bu - vot;
+        float vg = en_voicing(r, i, u, rel, 0);
         /* sonora: barra de vozeamento forte e sem queda na oclusão */
-        if (u < rel) { *av = r->voiced[i] ? k->AV : 0; }
+        if (u < rel) { *av = r->voiced[i] ? k->AV + (vg < 1 ? 20 * log10f(vg + 1e-3f) : 0) : 0; }
         else if (u < rel + bu) {
             /* explosão que decai: menos estalo */
             float dec = (float)(6.0 * (u - rel) / bu);
-            *av = r->voiced[i] ? k->AV : 0;
+            *av = r->voiced[i] && vg > 0.5f ? k->AV : 0;
             *af = k->AF - dec; *ab = k->AB > 0 ? k->AB - dec : 0;
             for (int j = 0; j < 5; j++) A[j] = k->A[j];
             *burst = 1;
@@ -451,7 +524,7 @@ static void amps(const rules *r, int i, double u, float *av, float *ah, float *a
         /* oclusão, soltura com ataque forte (como um t) e chiado que some rápido */
         double clo = dur * 0.45;
         /* sonora: só um murmúrio fraco na oclusão, pra soltura contrastar */
-        if (u < clo) { *av = r->voiced[i] ? k->AV - 14 : 0; return; }
+        if (u < clo) { *av = r->voiced[i] && en_voicing(r, i, u, clo, 0) > 0.5f ? k->AV - 14 : 0; return; }
         double x = (u - clo) / (dur - clo);
         *av = r->voiced[i] ? k->AV - 3 : 0;
         *ab = k->AB;
@@ -469,6 +542,15 @@ static void amps(const rules *r, int i, double u, float *av, float *ah, float *a
     default:
         *av = k->AV; *ah = k->AH; *af = k->AF; *ab = k->AB;
         for (int j = 0; j < 5; j++) A[j] = k->A[j];
+        if (c == PC_FRICATIVE && r->voiced[i]) {
+            float vg = en_voicing(r, i, u, dur, 1);
+            if (vg < 1) { *av += 20 * log10f(vg + 1e-3f); *af += 3 * (1 - vg); }
+        }
+        /* vogal antes de t de glote: a voz aperta e range no fim */
+        if ((c == PC_VOWEL || c == PC_GLIDE) && i + 1 < r->n && !strcmp(r->s->v[i + 1].s, "t_?") && u > dur - 30) {
+            double x = (u - (dur - 30)) / 30;
+            *av -= (float)(5 * x);
+        }
         /* fim de frase: a voz relaxa e fica levemente soprosa */
         if ((c == PC_VOWEL || c == PC_NVOWEL) && i + 1 < r->n && r->cls[i + 1] == PC_PAUSE &&
             r->s->v[i + 1].dur >= 150 && u > dur * 0.6) {
@@ -541,7 +623,12 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
         for (int k = 0; k < 3; k++) {
             float bl = si > 0 ? bnd_F(r, si - 1, k) : r->tg[si].F[k];
             float br = si + 1 < n ? bnd_F(r, si, k) : r->tg[si].F[k];
-            q->F[k] = track(r, si, u, r->tg[si].F[k], bl, br);
+            float tgt = r->tg[si].F[k];
+            if (r->off) {
+                double x = r->s->v[si].dur > 0 ? u / r->s->v[si].dur : 0;
+                tgt += (float)(r->off[si][0][k] * (1 - x) + r->off[si][1][k] * x + r->off[si][2][k] * x * x);
+            }
+            q->F[k] = track(r, si, u, tgt, bl, br);
             float bbl = si > 0 ? 0.5f * (r->tg[si - 1].B[k] + r->tg[si].B[k]) : r->tg[si].B[k];
             float bbr = si + 1 < n ? 0.5f * (r->tg[si + 1].B[k] + r->tg[si].B[k]) : r->tg[si].B[k];
             q->B[k] = track(r, si, u, r->tg[si].B[k], bbl, bbr);
@@ -803,6 +890,7 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
     r.tin = calloc((size_t)r.n, sizeof *r.tin);
     r.tout = calloc((size_t)r.n, sizeof *r.tout);
     r.lip = calloc((size_t)r.n, sizeof *r.lip);
+    if (d->lang == LANG_EN) r.off = calloc((size_t)r.n, sizeof *r.off);
     prepare(&r);
     int nf;
     kfr *F = build_frames(&r, fs, N, &nf);
@@ -984,6 +1072,6 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
     if (!aborted && nb) aborted = fn(user, buf, (size_t)nb) != 0;
 
     free(F);
-    free(r.tg); free(r.cls); free(r.voiced); free(r.t0); free(r.tin); free(r.tout); free(r.lip);
+    free(r.tg); free(r.cls); free(r.voiced); free(r.t0); free(r.tin); free(r.tout); free(r.lip); free(r.off);
     return aborted ? 1 : 0;
 }

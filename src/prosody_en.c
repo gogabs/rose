@@ -199,6 +199,27 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
             }
         }
 
+        /* quais tônicas de conteúdo levam pico (H*). Com EN_INTON, menos picos:
+           o primeiro do grupo e depois só a cada 3+ sílabas, nunca colado ao
+           nuclear; as outras tônicas ficam quase no nível da linha de base */
+        int inton = EN_ON(d, EN_INTON);
+        unsigned char *acc = calloc((size_t)n, 1);
+        {
+            int since = 99, g = -1;
+            for (int i = 0; i < n; i++) {
+                if (!isvow(ph[i])) continue;
+                if (grp[i] != g) { g = grp[i]; since = 99; }
+                int cand = pv->v[i].stress == 1 && wcont[i] && i != last_st;
+                if (cand && inton && last_st > i && grp[last_st] == g) {
+                    int left = 0;
+                    for (int j = i + 1; j < last_st; j++) left += isvow(ph[j]);
+                    if (left < 2 && since != 99) cand = 0;
+                }
+                if (cand && (!inton || since >= 3)) { acc[i] = 1; since = 0; }
+                else since++;
+            }
+        }
+
         int whq = wh && brk == BRK_QUESTION;
         int ynq = brk == BRK_QUESTION && !whq;
         double t = 0;
@@ -216,7 +237,7 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                 int G = grp[i];
                 double frac = gT[G] > 0 ? (t - g0[G] + dur[i] / 2) / gT[G] : 0.5;
                 double top = 1.06 - 0.03 * G;
-                double span = (ng > 1 ? 0.14 : 0.18) * (ynq ? 0.4 : 1.0);
+                double span = (ng > 1 ? 0.14 : 0.18) * (ynq ? 0.4 : 1.0) * (inton ? 1.3 : 1.0);
                 double decl = B * RG((ynq ? 1.04 : 1.0) * (top - span * frac));
                 int st = pv->v[i].stress;
                 if (i == last_st) {
@@ -248,12 +269,22 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                 } else if (G < ng - 1 && i == gst[G]) {
                     pt(&g, 15, decl * RG(1.1));
                     pt(&g, 90, decl * RG(1.12));
-                } else if (st == 1 && wcont[i]) {
+                } else if (acc[i]) {
                     /* acento H*: o primeiro mais alto, os outros descem (downstep) */
-                    double a = nacc == 0 ? 1.2 : 1.13;
-                    pt(&g, 25, decl * RG(a));
-                    pt(&g, 80, decl * RG(a - 0.04));
+                    if (inton) {
+                        /* pico tardio, no fim da sílaba tônica, e cada um mais baixo */
+                        double a = 1.22 * pow(0.95, nacc);
+                        if (a < 1.08) a = 1.08;
+                        pt(&g, 20, decl * RG(1.0 + 0.4 * (a - 1)));
+                        pt(&g, 85, decl * RG(a));
+                    } else {
+                        double a = nacc == 0 ? 1.2 : 1.13;
+                        pt(&g, 25, decl * RG(a));
+                        pt(&g, 80, decl * RG(a - 0.04));
+                    }
                     nacc++;
+                } else if (st == 1 && wcont[i]) {
+                    pt(&g, 50, decl * RG(1.01));
                 } else if (st == 2) {
                     pt(&g, 50, decl * RG(1.03));
                 } else {
@@ -263,7 +294,7 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
             sv_push(out, &g);
             t += dur[i];
         }
-        free(gst); free(g0); free(gT); free(grp);
+        free(gst); free(g0); free(gT); free(grp); free(acc);
         free(ph); free(wbeg); free(wend); free(sylst); free(wsyl); free(wcont); free(dur);
     }
 

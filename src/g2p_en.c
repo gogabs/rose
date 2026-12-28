@@ -509,9 +509,16 @@ static int vowelish_sym(const char *s)
     return is_vow_sym(s) || !strcmp(s, "Y") || !strcmp(s, "W") || !strcmp(s, "j") || !strcmp(s, "w");
 }
 
+/* depois de i vem n silábico no fim da palavra: @/I átono + n (button, certain) */
+static int syl_n_after(const phvec *p, int i)
+{
+    const ph_t *nx = i + 1 < p->n ? &p->v[i + 1] : NULL;
+    return nx && !nx->stress && !nx->wstart && (!strcmp(nx->s, "@") || !strcmp(nx->s, "I")) &&
+           i + 2 < p->n && !strcmp(p->v[i + 2].s, "n") && (i + 3 >= p->n || p->v[i + 3].wstart);
+}
+
 void g2p_en_postlex(const rose_data *d, phvec *p)
 {
-    (void)d;
     int n = p->n;
     for (int i = 0; i < n; i++) {
         ph_t *a = &p->v[i];
@@ -527,7 +534,8 @@ void g2p_en_postlex(const rose_data *d, phvec *p)
            tônica (water, city, get it, ladder) */
         if ((!strcmp(a->s, "t") || !strcmp(a->s, "d")) && pv && nx && !nx->stress &&
             is_vow_sym(nx->s) && (vowelish_sym(pv->s) || !strcmp(pv->s, "r")) &&
-            !a->wstart && !(nx->wstart && nx->stress))
+            !a->wstart && !(nx->wstart && nx->stress) &&
+            !(EN_ON(d, EN_FINALS) && syl_n_after(p, i)))
             strcpy(a->s, "4");
 
         /* oclusiva surda aspirada: começo de palavra ou antes de tônica,
@@ -548,5 +556,35 @@ void g2p_en_postlex(const rose_data *d, phvec *p)
         /* l escuro em fim de sílaba: antes de consoante ou no fim da palavra */
         if (!strcmp(a->s, "l") && !a->wstart && (!nx || nx->wstart || !vowelish_sym(nx->s)))
             strcpy(a->s, "5");
+    }
+
+    if (!EN_ON(d, EN_FINALS)) return;
+    for (int i = 0; i < p->n; i++) {
+        ph_t *a = &p->v[i];
+        ph_t *nx = i + 1 < p->n ? &p->v[i + 1] : NULL;
+        ph_t *pv = i > 0 ? &p->v[i - 1] : NULL;
+        int wend = !nx || nx->wstart;
+
+        /* t antes de n silábico: glote no lugar (button, mountain, certain) */
+        if (!strcmp(a->s, "t") && !a->wstart && pv && syl_n_after(p, i) &&
+            (vowelish_sym(pv->s) || !strcmp(pv->s, "n") || !strcmp(pv->s, "r"))) {
+            strcpy(a->s, "t_?");
+            continue;
+        }
+        /* nt antes de vogal átona: o t some (winter, twenty, internet, want it) */
+        if (!strcmp(a->s, "t") && !a->wstart && pv && !strcmp(pv->s, "n") && nx && !nx->stress &&
+            is_vow_sym(nx->s) && !(nx->wstart && nx->stress)) {
+            memmove(a, a + 1, (size_t)(p->n - i - 1) * sizeof *a);
+            p->n--;
+            i--;
+            continue;
+        }
+        /* fim de palavra antes de consoante: t vira glote, p/k sem soltura
+           (what time, that boy, stop now, look back) */
+        if (wend && nx && !vowelish_sym(nx->s) && strcmp(nx->s, "_") && pv && !a->wstart) {
+            if (!strcmp(a->s, "t")) strcpy(a->s, "t_?");
+            else if (!strcmp(a->s, "p")) strcpy(a->s, "p_}");
+            else if (!strcmp(a->s, "k")) strcpy(a->s, "k_}");
+        }
     }
 }
