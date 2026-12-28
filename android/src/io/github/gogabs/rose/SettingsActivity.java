@@ -29,6 +29,7 @@ public class SettingsActivity extends Activity {
     private TextToSpeech tts;
     private boolean ttsReady;
     private EditText text;
+    private TextView status;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -40,6 +41,13 @@ public class SettingsActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         int pad = (int) (16 * getResources().getDisplayMetrics().density);
         root.setPadding(pad, pad, pad, pad);
+
+        status = new TextView(this);
+        status.setTextIsSelectable(true);
+        if (android.os.Build.VERSION.SDK_INT >= 19) status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        root.addView(status);
+        String last = prefs.getString(RoseTtsService.PREF_LAST_ERROR, null);
+        status.setText(last != null ? "Último erro do serviço: " + last : "Iniciando o teste de voz do sistema...");
 
         heading(root, R.string.voice);
         RadioGroup voices = new RadioGroup(this);
@@ -79,6 +87,14 @@ public class SettingsActivity extends Activity {
         });
         root.addView(speak);
 
+        Button direct = new Button(this);
+        direct.setText(R.string.direct_test);
+        direct.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) { directTest(); }
+        });
+        root.addView(direct);
+
         Button sys = new Button(this);
         sys.setText(R.string.system_settings);
         sys.setOnClickListener(new View.OnClickListener() {
@@ -106,7 +122,9 @@ public class SettingsActivity extends Activity {
             @Override
             public void onInit(int status) {
                 ttsReady = status == TextToSpeech.SUCCESS;
-                if (ttsReady) tts.setLanguage(new Locale("pt", "BR"));
+                int lang = ttsReady ? tts.setLanguage(new Locale("pt", "BR")) : -99;
+                setStatus(ttsReady ? "Voz do sistema conectada ao Rose (idioma: " + lang + ")."
+                                   : "Não conectou ao serviço de voz do Rose (código " + status + ").");
             }
         }, getPackageName());
     }
@@ -152,8 +170,63 @@ public class SettingsActivity extends Activity {
     }
 
     private void speak() {
-        if (!ttsReady) return;
-        tts.speak(text.getText().toString(), TextToSpeech.QUEUE_FLUSH, null, "teste");
+        if (!ttsReady) { setStatus("O serviço de voz ainda não está pronto."); return; }
+        tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+            @Override public void onStart(String id) { setStatus("Falando..."); }
+            @Override public void onDone(String id) { setStatus("Terminou de falar."); }
+            @Override public void onError(String id) { setStatus("Erro ao falar."); }
+            @Override public void onError(String id, int code) {
+                String last = prefs.getString(RoseTtsService.PREF_LAST_ERROR, "");
+                setStatus("Erro ao falar (código " + code + "). " + last);
+            }
+        });
+        Bundle p = new Bundle();
+        int r = tts.speak(text.getText().toString(), TextToSpeech.QUEUE_FLUSH, p, "teste");
+        if (r != TextToSpeech.SUCCESS) setStatus("O pedido de fala foi recusado (código " + r + ").");
+    }
+
+    /** Usa o motor direto, sem o serviço de voz do Android, e toca num AudioTrack. */
+    private void directTest() {
+        final String s = text.getText().toString();
+        setStatus("Testando o motor direto...");
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                RoseEngine e = null;
+                android.media.AudioTrack at = null;
+                try {
+                    e = new RoseEngine(SettingsActivity.this, 4096);
+                    e.setVoice(prefs.getString(RoseTtsService.PREF_VOICE, RoseEngine.DEFAULT_VOICE));
+                    e.setParams(100, 100, 100, 100);
+                    final java.io.ByteArrayOutputStream pcm = new java.io.ByteArrayOutputStream();
+                    int r = e.synth(s, new RoseEngine.AudioSink() {
+                        @Override public boolean write(byte[] buf, int len) { pcm.write(buf, 0, len); return false; }
+                    });
+                    byte[] a = pcm.toByteArray();
+                    int sr = e.sampleRate();
+                    setStatus("Motor direto: resultado " + r + ", " + (a.length / 2) + " amostras a " + sr + " Hz. Tocando...");
+                    if (a.length == 0) return;
+                    at = new android.media.AudioTrack(android.media.AudioManager.STREAM_MUSIC, sr,
+                            android.media.AudioFormat.CHANNEL_OUT_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT,
+                            a.length, android.media.AudioTrack.MODE_STATIC);
+                    at.write(a, 0, a.length);
+                    at.play();
+                    Thread.sleep(a.length * 500L / sr + 300);
+                    setStatus("Motor direto: tocou " + (a.length / 2) + " amostras.");
+                } catch (Throwable t) {
+                    setStatus("Motor direto falhou: " + t);
+                } finally {
+                    if (at != null) at.release();
+                    if (e != null) e.close();
+                }
+            }
+        }).start();
+    }
+
+    private void setStatus(final String s) {
+        runOnUiThread(new Runnable() {
+            @Override public void run() { status.setText(s); }
+        });
     }
 
     @Override

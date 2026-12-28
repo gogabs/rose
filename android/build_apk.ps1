@@ -57,7 +57,7 @@ Get-ChildItem "$out\assets\data" -Recurse -File |
 $aapt2 = Join-Path $bt.FullName 'aapt2.exe'
 Invoke-Tool $aapt2 compile --dir android\res -o "$out\res.zip"
 Invoke-Tool $aapt2 link -I $androidJar --manifest android\AndroidManifest.xml `
-    -A "$out\assets" --java "$out\gen" -o "$out\base.apk" "$out\res.zip" --min-sdk-version 21 --target-sdk-version 35
+    --java "$out\gen" -o "$out\base.apk" "$out\res.zip" --min-sdk-version 21 --target-sdk-version 35
 
 # ---- Java ----
 $java = @(Get-ChildItem android\src -Recurse -Filter *.java | ForEach-Object FullName) +
@@ -72,6 +72,13 @@ Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $zip = [IO.Compression.ZipFile]::Open("$out\base.apk", 'Update')
 try {
     [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, "$out\classes.dex", 'classes.dex') | Out-Null
+    # assets entram aqui, não pelo aapt2 -A: no Windows ele grava "assets/data\pt-BR\..."
+    # com barra invertida, e o Android não acha a pasta
+    $abase = (Resolve-Path "$out\assets").Path
+    foreach ($f in Get-ChildItem $abase -Recurse -File) {
+        $name = 'assets/' + $f.FullName.Substring($abase.Length + 1).Replace('\', '/')
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $f.FullName, $name) | Out-Null
+    }
     foreach ($abi in $Abis) {
         [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, "$out\lib\$abi\librose.so", "lib/$abi/librose.so") | Out-Null
     }

@@ -6,6 +6,7 @@
     <string name="inflection">Entonação</string>
     <string name="test">Texto de teste</string>
     <string name="speak">Falar</string>
+    <string name="direct_test">Testar o motor direto</string>
     <string name="system_settings">Configurações de voz do Android</string>
     <string name="sample">Olá! Eu sou a Rose, uma voz em português do Brasil feita para leitores de tela.</string>
     <string name="about">Para usar no TalkBack, escolha Rose como mecanismo preferido nas configurações de voz do Android. O ajuste de velocidade multiplica a velocidade escolhida no sistema.</string>
