@@ -29,3 +29,11 @@ z_ Z IY1
 # palavras do dia a dia de quem usa leitor de tela
 nvda EH1 N V IY1 D IY1 EY1
 rose R OW1 Z
+# grafia igual, pronúncia diferente: fica a leitura mais comum em texto e em telas
+wind W IH1 N D
+live L IH1 V
+lead L IY1 D
+read R IY1 D
+close K L OW1 Z
+use Y UW1 Z
+wound W UW1 N D

@@ -121,3 +121,8 @@ What a beautiful day!
 The quick brown fox jumps over the lazy dog.
 I bought apples, bananas, and oranges.
 She said she would call me back when she got home from work.
+
+# grafia igual: leitura mais comum
+A cold wind blew through the street.
+Close the window and live with it.
+Read the file, then use it.
