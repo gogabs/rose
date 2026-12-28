@@ -71,9 +71,9 @@ typedef struct {
 enum { LANG_PT, LANG_EN };
 /* traços do sotaque americano que dá para desligar um a um (página de comparação) */
 enum { EN_DEVOICE = 1, EN_GLIDE = 2, EN_RHOTIC = 3, EN_FINALS = 4, EN_INTON = 5,
-       EN_RSTRONG = 6,   /* r de fim de sílaba e "er" mais graves (mais r) */
        EN_TRDR = 7,      /* tr/dr africados (tree, dream) e r sem voz depois de p/k aspirados */
-       EN_RINIT = 8 };   /* r de começo de sílaba mais grave e arredondado, entrada lenta na vogal */
+       EN_FINLEN = 9 };  /* fim de frase menos alongado (Klatt 1979 é fala de laboratório, lenta) */
+/* 6 (r final mais forte) e 8 (r inicial mais grave) foram testados e descartados */
 #define EN_ON(d, k) ((d)->lang == LANG_EN && (((d)->en_feat >> (k)) & 1u))
 
 typedef struct {

@@ -234,23 +234,15 @@ static void en_offsets(rules *r)
         }
         /* vogal antes de r de fim de sílaba (car, more, here): o r entra devagar na vogal */
         if (rho && (seg_is(r, i + 1, "R") || (seg_is(r, i + 1, "r") && !(i + 2 < r->n && is_vowelish(r->cls[i + 2]) && !r->s->v[i + 1].wstart)))) {
-            int st = EN_ON(d, EN_RSTRONG);
-            o[2][1] = (st ? 0.35f : 0.25f) * (1250 - r->tg[i].F[1]);
-            o[2][2] = (st ? 0.6f : 0.4f) * ((st ? 1550 : 1650) - r->tg[i].F[2]);
+            o[2][1] = 0.25f * (1250 - r->tg[i].F[1]);
+            o[2][2] = 0.4f * (1650 - r->tg[i].F[2]);
         }
     }
     if (rho)
         for (int i = 0; i < r->n; i++) {
             const char *s = r->s->v[i].s;
-            if (!strcmp(s, "r")) {
-                if (EN_ON(d, EN_RINIT)) { r->tg[i].F[2] = 1250; r->tg[i].F[1] = 950; r->tg[i].B[2] = 100; if (r->tg[i].L3 > 0) r->tg[i].L3 = 1300; if (r->tg[i].L2 > 0) r->tg[i].L2 = 1000; }
-                else { r->tg[i].F[2] = 1350; r->tg[i].F[1] = 1050; if (r->tg[i].L3 > 0) r->tg[i].L3 = 1400; }
-            }
-            else if (!strcmp(s, "3")) {
-                if (EN_ON(d, EN_RSTRONG)) { r->tg[i].F[2] = 1380; r->tg[i].F[1] = 1350; r->tg[i].B[2] = 100; }
-                else r->tg[i].F[2] = 1500;
-            }
-            else if (!strcmp(s, "R") && EN_ON(d, EN_RSTRONG)) { r->tg[i].F[2] = 1450; r->tg[i].F[1] = 1200; r->tg[i].B[2] = 100; }
+            if (!strcmp(s, "r")) { r->tg[i].F[2] = 1350; r->tg[i].F[1] = 1050; if (r->tg[i].L3 > 0) r->tg[i].L3 = 1400; }
+            else if (!strcmp(s, "3")) { r->tg[i].F[2] = 1500; }
         }
 }
 
@@ -441,7 +433,7 @@ static void prepare(rules *r)
             if (i > 0 && !strcmp(r->s->v[i - 1].s, "J")) a = 65;
             if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "J")) b = 50;
             if (EN_ON(d, EN_RHOTIC)) {
-                if (i > 0 && !strcmp(r->s->v[i - 1].s, "r")) a = EN_ON(d, EN_RINIT) ? 85 : 65;
+                if (i > 0 && !strcmp(r->s->v[i - 1].s, "r")) a = 65;
                 if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "r")) b = 80;
                 if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "R")) b = dur * 0.6;
             }
@@ -450,7 +442,6 @@ static void prepare(rules *r)
         else if (c == PC_GLIDE) { a = b = dur * 0.35; }  /* segura o alvo no meio */
         else if (r->tg[i].transp) { a = b = dur / 2; }
         else if (c == PC_PAUSE) { a = b = 0; }
-        else if (EN_ON(d, EN_RINIT) && !strcmp(r->s->v[i].s, "r")) { a = dur * 0.4; b = dur * 0.3; }  /* r que se move devagar */
         else { a = b = dur / 3 < 12 ? dur / 3 : 12; }
         if (a + b > dur * 0.95) {
             double sc = dur * 0.95 / (a + b);
