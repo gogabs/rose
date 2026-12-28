@@ -7,7 +7,7 @@
     <string name="test">Texto de teste</string>
     <string name="speak">Falar</string>
     <string name="system_settings">Configurações de voz do Android</string>
-    <string name="sample">Olá! Eu sou a Rose, uma voz em português do Brasil feita para leitores de tela.</string>
+    <string name="sample">Olá! Eu sou a Rose, uma voz para leitores de tela, em português do Brasil e em inglês.</string>
     <string name="about">Para usar no TalkBack, escolha Rose como mecanismo preferido nas configurações de voz do Android. O ajuste de velocidade multiplica a velocidade escolhida no sistema.</string>
     <string name="updates">Atualizações</string>
     <string name="update_version">Versão instalada: %1$s.</string>
@@ -21,5 +21,12 @@
     <string name="update_confirm">Download concluído. Confirme a instalação na janela do Android.</string>
     <string name="update_allow">Permita que o Rose instale apps e toque de novo em instalar.</string>
     <string name="update_error">Não deu para atualizar: %1$s</string>
+    <string name="problems">Problemas</string>
+    <string name="engine_failed">O motor de voz não iniciou:</string>
+    <string name="last_crash">O app fechou sozinho da última vez:</string>
+    <string name="copy_error">Copiar o erro</string>
+    <string name="copied">Erro copiado.</string>
+    <string name="clear_error">Apagar o aviso de travamento</string>
+    <string name="cleared">Aviso apagado.</string>
     <string name="update_failed">A atualização do Rose falhou: %1$s</string>
 </resources>

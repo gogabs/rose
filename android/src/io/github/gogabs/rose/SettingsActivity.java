@@ -40,6 +40,7 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Voices.installCrashHandler(this);
         prefs = PreferenceManager.getDefaultSharedPreferences(this);
         setTitle(R.string.app_name);
 
@@ -50,20 +51,20 @@ public class SettingsActivity extends Activity {
 
         heading(root, R.string.voice);
         RadioGroup voices = new RadioGroup(this);
-        String cur = prefs.getString(RoseTtsService.PREF_VOICE, RoseEngine.DEFAULT_VOICE);
-        for (int i = 0; i < RoseEngine.VOICES.length; i++) {
+        String cur = prefs.getString(RoseTtsService.PREF_VOICE, Voices.DEFAULT);
+        for (int i = 0; i < Voices.NAMES.length; i++) {
             RadioButton rb = new RadioButton(this);
-            rb.setText(RoseEngine.VOICE_LABELS[i]);
+            rb.setText(Voices.LABELS[i]);
             rb.setId(1000 + i);
             voices.addView(rb);
-            if (RoseEngine.VOICES[i].equals(cur)) rb.setChecked(true);
+            if (Voices.NAMES[i].equals(cur)) rb.setChecked(true);
         }
         voices.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(RadioGroup g, int id) {
                 int i = id - 1000;
-                if (i >= 0 && i < RoseEngine.VOICES.length)
-                    prefs.edit().putString(RoseTtsService.PREF_VOICE, RoseEngine.VOICES[i]).apply();
+                if (i >= 0 && i < Voices.NAMES.length)
+                    prefs.edit().putString(RoseTtsService.PREF_VOICE, Voices.NAMES[i]).apply();
             }
         });
         root.addView(voices);
@@ -118,6 +119,8 @@ public class SettingsActivity extends Activity {
         });
         root.addView(updButton);
 
+        problems(root);
+
         TextView about = new TextView(this);
         about.setText(R.string.about);
         about.setPadding(0, pad, 0, 0);
@@ -135,10 +138,17 @@ public class SettingsActivity extends Activity {
             }
         }, getPackageName());
 
-        UpdateJob.schedule(this);
-        if (Build.VERSION.SDK_INT >= 33 &&
-                checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED)
-            requestPermissions(new String[] { "android.permission.POST_NOTIFICATIONS" }, 1);
+        // nada do que vem abaixo pode impedir a tela de abrir
+        try {
+            UpdateJob.schedule(this);
+        } catch (Throwable e) {
+            Voices.save(this, Voices.CRASH_FILE, Voices.trace(e));
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= 33 &&
+                    checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED)
+                requestPermissions(new String[] { "android.permission.POST_NOTIFICATIONS" }, 1);
+        } catch (Throwable ignored) { }
         installWhenFound = getIntent().getBooleanExtra(EXTRA_INSTALL_UPDATE, false);
         check(false);
     }
@@ -193,6 +203,44 @@ public class SettingsActivity extends Activity {
                                               : getString(R.string.update_error, err.getMessage()));
             }
         });
+    }
+
+    /** Mostra a falha do motor e o último travamento, se houver, para copiar e mandar. */
+    private void problems(LinearLayout root) {
+        final String eng = Voices.read(this, Voices.ENGINE_FILE), crash = Voices.read(this, Voices.CRASH_FILE);
+        if (eng == null && crash == null) return;
+        heading(root, R.string.problems);
+        final TextView t = new TextView(this);
+        StringBuilder sb = new StringBuilder();
+        if (eng != null) sb.append(getString(R.string.engine_failed)).append("\n").append(eng).append("\n");
+        if (crash != null) sb.append(getString(R.string.last_crash)).append("\n").append(crash);
+        t.setText(sb.toString().trim());
+        t.setTextIsSelectable(true);
+        root.addView(t);
+        Button copy = new Button(this);
+        copy.setText(R.string.copy_error);
+        copy.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("Rose", t.getText()));
+                v.announceForAccessibility(getString(R.string.copied));
+            }
+        });
+        root.addView(copy);
+        if (crash != null) {
+            Button clear = new Button(this);
+            clear.setText(R.string.clear_error);
+            clear.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Voices.clear(SettingsActivity.this, Voices.CRASH_FILE);
+                    v.announceForAccessibility(getString(R.string.cleared));
+                    v.setEnabled(false);
+                }
+            });
+            root.addView(clear);
+        }
     }
 
     // ---- componentes ----

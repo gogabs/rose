@@ -10,6 +10,8 @@ name: release
 on:
   push:
     tags: ['v*']
+  # rodar à mão: só compila e testa, e guarda os pacotes como artefato (sem release)
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -39,7 +41,7 @@ jobs:
       - name: Conferir versão
         run: |
           $ver = (Select-String nvda\addon\manifest.ini -Pattern '^version\s*=\s*(.+)$').Matches[0].Groups[1].Value.Trim()
-          if ("v$ver" -ne $env:GITHUB_REF_NAME) { throw "tag $env:GITHUB_REF_NAME não bate com manifest.ini ($ver)" }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and "v$ver" -ne $env:GITHUB_REF_NAME) { throw "tag $env:GITHUB_REF_NAME não bate com manifest.ini ($ver)" }
           "ROSE_VERSION=$ver" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
 
       - name: Compilar e testar
@@ -72,7 +74,18 @@ jobs:
           .\android\build_apk.ps1
           Remove-Item $ks
 
+      - name: Guardar pacotes (execução manual)
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacotes
+          path: |
+            build/*.nvda-addon
+            build/rose-sapi-*.zip
+            build/*.apk
+
       - name: Publicar release
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

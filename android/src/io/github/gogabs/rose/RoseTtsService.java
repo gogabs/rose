@@ -32,11 +32,14 @@ public class RoseTtsService extends TextToSpeechService {
 
     @Override
     public void onCreate() {
+        Voices.installCrashHandler(this);
         prefs = PreferenceManager.getDefaultSharedPreferences(this);
         try {
             engine = new RoseEngine(this, 4096);
+            Voices.clear(this, Voices.ENGINE_FILE);
         } catch (Throwable e) {   // UnsatisfiedLinkError não é Exception
             Log.e(TAG, "falha ao iniciar o motor", e);
+            Voices.save(this, Voices.ENGINE_FILE, Voices.trace(e));
         }
         super.onCreate();   // depois do motor: o super já pode consultar idiomas
     }
@@ -94,17 +97,17 @@ public class RoseTtsService extends TextToSpeechService {
         if (voiceName == null) return null;
         String p = voiceName.startsWith("pt-BR-x-rose-") || voiceName.startsWith("en-US-x-rose-")
                 ? voiceName.substring(13) : voiceName;
-        return RoseEngine.voiceIndex(p) >= 0 ? p : null;
+        return Voices.index(p) >= 0 ? p : null;
     }
 
     @Override
     public List<Voice> onGetVoices() {
         List<Voice> l = new ArrayList<>();
         Locale br = new Locale("pt", "BR"), us = new Locale("en", "US");
-        for (String v : RoseEngine.VOICES)
+        for (String v : Voices.NAMES)
             l.add(new Voice(voiceName(v), br, Voice.QUALITY_NORMAL, Voice.LATENCY_VERY_LOW,
                     false, new HashSet<String>()));
-        for (String v : RoseEngine.VOICES)
+        for (String v : Voices.NAMES)
             l.add(new Voice(voiceNameEn(v), us, Voice.QUALITY_NORMAL, Voice.LATENCY_VERY_LOW,
                     false, new HashSet<String>()));
         return l;
@@ -123,7 +126,7 @@ public class RoseTtsService extends TextToSpeechService {
     @Override
     public String onGetDefaultVoiceNameFor(String lang, String country, String variant) {
         if (onIsLanguageAvailable(lang, country, variant) < 0) return null;
-        String p = prefs.getString(PREF_VOICE, RoseEngine.DEFAULT_VOICE);
+        String p = prefs.getString(PREF_VOICE, Voices.DEFAULT);
         return isEnglish(lang) ? voiceNameEn(p) : voiceName(p);
     }
 
@@ -157,8 +160,8 @@ public class RoseTtsService extends TextToSpeechService {
         // A voz escolhida no app vale sempre. O nome de voz que vem no pedido não
         // serve: o Android guarda a voz padrão que recebeu na primeira vez e
         // continua mandando esse nome mesmo depois de a escolha mudar no app.
-        String profile = prefs.getString(PREF_VOICE, RoseEngine.DEFAULT_VOICE);
-        if (!engine.setVoice(profile)) engine.setVoice(RoseEngine.DEFAULT_VOICE);
+        String profile = prefs.getString(PREF_VOICE, Voices.DEFAULT);
+        if (!engine.setVoice(profile)) engine.setVoice(Voices.DEFAULT);
         // o idioma vem do pedido (TalkBack troca sozinho em textos marcados com o idioma)
         if (!engine.setLanguage(isEnglish(req.getLanguage()) ? "en" : "pt")) engine.setLanguage("pt");
 

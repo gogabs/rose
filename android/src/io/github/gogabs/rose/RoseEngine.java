@@ -14,10 +14,6 @@ import java.io.OutputStream;
 public final class RoseEngine {
     static { System.loadLibrary("rose"); }
 
-    /** Vozes: nome do perfil, nome exibido, feminina. */
-    public static final String[] VOICES = { "ambar", "jade", "onix", "quartzo" };
-    public static final String[] VOICE_LABELS = { "Âmbar", "Jade", "Ônix", "Quartzo" };
-    public static final String DEFAULT_VOICE = "ambar";
 
     public interface AudioSink {
         /** Devolve true para interromper a fala. */
@@ -40,6 +36,7 @@ public final class RoseEngine {
     public RoseEngine(Context ctx, int bufBytes) throws IOException {
         File dir = ensureData(ctx);
         handle = nativeNew(dir.getAbsolutePath());
+        if (handle == 0) throw new IOException("o motor não carregou os dados de " + dir);
         buf = new byte[Math.max(512, bufBytes & ~1)];
     }
 
@@ -86,10 +83,6 @@ public final class RoseEngine {
         return sink == null || sink.write(buf, len);
     }
 
-    public static int voiceIndex(String name) {
-        for (int i = 0; i < VOICES.length; i++) if (VOICES[i].equals(name)) return i;
-        return -1;
-    }
 
     // ---- dados ----
 
@@ -107,6 +100,8 @@ public final class RoseEngine {
         if (p.getLong("copied", -1) == ver && new File(dir, "phonemes.txt").exists()) return dir;
         deleteTree(root);
         copyAssets(ctx.getAssets(), "data", root);
+        if (!new File(dir, "phonemes.txt").exists())
+            throw new IOException("o APK veio sem os dados da voz (assets/data/pt-BR)");
         p.edit().putLong("copied", ver).apply();
         return dir;
     }

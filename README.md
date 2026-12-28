@@ -140,11 +140,11 @@ da última release do GitHub e o Android pede a confirmação da instalação.
 Enviar uma tag `vX.Y.Z` igual à versão de `nvda/addon/manifest.ini` dispara
 `.github/workflows/release.yml`: compila, roda os testes e publica a release com o
 complemento do NVDA, o pacote SAPI 5 e o APK assinado com a chave de release (segredos
-`ANDROID_KEYSTORE_B64` e `ANDROID_KEYSTORE_PASS`). A versão do APK vem do mesmo arquivo.
+`ANDROID_KEYSTORE_B64` e `ANDROID_KEYSTORE_PASS`). A versão do APK vem do mesmo arquivo; o script do APK falha se faltar algum dado no pacote. Rodando o workflow à mão (Actions > release > Run workflow) ele só compila, testa e guarda os pacotes como artefato.
 
 ```
-git tag v0.7.0
-git push origin v0.7.0
+git tag v0.8.0
+git push origin v0.8.0
 ```
 
 ## Testes
