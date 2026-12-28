@@ -26,19 +26,6 @@ máx.	máximo
 mín.	mínimo
 nº	número
 n°	número
-km	quilômetros
-kg	quilos
-cm	centímetros
-mm	milímetros
-ml	mililitros
-kb	kilobytes
-mb	megabytes
-gb	gigabytes
-tb	terabytes
-ghz	gigahertz
-mhz	megahertz
-khz	quilohertz
-hz	hertz
 # siglas que se leem como palavra, fora da regra
 usp	úspi
 ong	ôngui

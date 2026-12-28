@@ -521,3 +521,12 @@ MIX
 Schröder
 Zürich
 fornos
+
+# siglas não viram unidade (só depois de número, com a grafia certa)
+CM
+MG
+BH, MG
+vou cm ele
+MB
+10 cm
+5 MB
