@@ -1,6 +1,6 @@
 """Comparação cega dos traços do sotaque americano, um de cada vez.
 
-    python tools/ab_en_features.py [--vozes ambar,jade] [--tracos 3,4] [saida.html]
+    python tools/ab_en_features.py [--vozes ambar,jade] [--tracos 3,4,10+11] [saida.html]
 
 Para cada traço (EN_* em src/internal.h) a mesma frase sai duas vezes: com
 tudo ligado e com só aquele traço desligado (ROSE_EN_OFF), em ordem sorteada
@@ -54,7 +54,19 @@ TRACOS = [
         "I left my keys in the car.",
         "We walked all the way home with the dog.",
     ]),
-    ("123457", "tudo ligado contra tudo desligado", [
+    ("10", "r de fim de sílaba mais sutil (door, car, here)", [
+        "Open the door.",
+        "There are four more cars near the park.",
+    ]),
+    ("11", "r de começo de sílaba e \"er\" mais sutis (red, around, her)", [
+        "The red rose was very bright.",
+        "Her brother ran around the river.",
+    ]),
+    ("10,11", "os dois juntos: r todo mais sutil", [
+        "Her car is parked near the door.",
+        "The farmer worked hard every morning.",
+    ]),
+    ("1,2,3,4,5,7,9,10,11", "tudo ligado contra tudo desligado", [
         "I can't believe the weather turned so cold this week.",
         "Could you water the plants in the garden for me?",
     ]),
@@ -87,7 +99,7 @@ def main():
     rnd = random.Random()
     pares, blocos = [], []
     for num, nome, frases in TRACOS:
-        if so and num not in so:
+        if so and num.replace(",", "+") not in so:
             continue
         blocos.append(f"<h2>{html.escape(nome)}</h2>")
         for fr in frases:
@@ -105,7 +117,7 @@ def main():
                     f'<button data-k={k} data-w=y class=voto>Y soa mais americano</button> '
                     f'<button data-k={k} data-w=i class=voto>Tanto faz</button> '
                     f'<span class=res aria-live=polite></span></div>')
-    nomes = {n: nm for n, nm, _ in TRACOS if not so or n in so}
+    nomes = {n: nm for n, nm, _ in TRACOS if not so or n.replace(",", "+") in so}
     pagina = """<!DOCTYPE html><html lang=pt-BR><head><meta charset=utf-8>
 <title>Rose: comparação do sotaque americano</title>
 <style>body{font-family:system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em;line-height:1.5}

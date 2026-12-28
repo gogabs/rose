@@ -234,15 +234,21 @@ static void en_offsets(rules *r)
         }
         /* vogal antes de r de fim de sílaba (car, more, here): o r entra devagar na vogal */
         if (rho && (seg_is(r, i + 1, "R") || (seg_is(r, i + 1, "r") && !(i + 2 < r->n && is_vowelish(r->cls[i + 2]) && !r->s->v[i + 1].wstart)))) {
-            o[2][1] = 0.25f * (1250 - r->tg[i].F[1]);
-            o[2][2] = 0.4f * (1650 - r->tg[i].F[2]);
+            float sf = EN_ON(d, EN_RSOFT_END) ? 0.45f : 1.f;
+            o[2][1] = sf * 0.25f * (1250 - r->tg[i].F[1]);
+            o[2][2] = sf * 0.4f * (1650 - r->tg[i].F[2]);
         }
     }
     if (rho)
         for (int i = 0; i < r->n; i++) {
             const char *s = r->s->v[i].s;
-            if (!strcmp(s, "r")) { r->tg[i].F[2] = 1350; r->tg[i].F[1] = 1050; if (r->tg[i].L3 > 0) r->tg[i].L3 = 1400; }
-            else if (!strcmp(s, "3")) { r->tg[i].F[2] = 1500; }
+            int soft = EN_ON(d, EN_RSOFT);
+            if (!strcmp(s, "r")) {
+                r->tg[i].F[2] = soft ? 1550 : 1350; r->tg[i].F[1] = soft ? 1150 : 1050;
+                if (r->tg[i].L3 > 0) r->tg[i].L3 = soft ? 1600 : 1400;
+            }
+            else if (!strcmp(s, "3")) { r->tg[i].F[2] = soft ? 1680 : 1500; }
+            else if (!strcmp(s, "R") && EN_ON(d, EN_RSOFT_END)) { r->tg[i].F[0] = 480; r->tg[i].F[1] = 1350; r->tg[i].F[2] = 1850; r->tg[i].AV -= 2; }
         }
 }
 
@@ -390,7 +396,10 @@ static void prepare(rules *r)
         float rnd_n = nv >= 0 && strchr("uoOwUW", r->s->v[nv].s[0]) ? 1.f : 0.f;
         float rnd_p = pv >= 0 && strchr("uoOwUW", r->s->v[pv].s[0]) ? 0.5f : 0.f;
         float lp = rnd_n > rnd_p ? rnd_n : rnd_p;
-        if (EN_ON(r->d, EN_RHOTIC) && !strcmp(ps, "r") && nv == i + 1 && lp < 0.8f) lp = 0.8f;
+        if (EN_ON(r->d, EN_RHOTIC) && !strcmp(ps, "r") && nv == i + 1) {
+            float want = EN_ON(r->d, EN_RSOFT) ? 0.4f : 0.8f;
+            if (lp < want) lp = want;
+        }
         r->lip[i] = lp;
         ktarget *k = &r->tg[i];
         if (k->transp || !strcmp(ps, "J")) continue;
@@ -433,7 +442,7 @@ static void prepare(rules *r)
             if (i > 0 && !strcmp(r->s->v[i - 1].s, "J")) a = 65;
             if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "J")) b = 50;
             if (EN_ON(d, EN_RHOTIC)) {
-                if (i > 0 && !strcmp(r->s->v[i - 1].s, "r")) a = 65;
+                if (i > 0 && !strcmp(r->s->v[i - 1].s, "r")) a = EN_ON(d, EN_RSOFT) ? 45 : 65;
                 if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "r")) b = 80;
                 if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "R")) b = dur * 0.6;
             }

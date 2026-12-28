@@ -327,7 +327,14 @@ int data_load(rose_data *d, const char *dir, char *err, size_t errlen)
     d->en_feat = ~0u;
     {
         const char *off = getenv("ROSE_EN_OFF");
-        for (; off && *off; off++) if (*off >= '1' && *off <= '9') d->en_feat &= ~(1u << (*off - '0'));
+        /* números separados por vírgula: "1,10" */
+        while (off && *off) {
+            if (*off >= '0' && *off <= '9') {
+                unsigned k = 0;
+                while (*off >= '0' && *off <= '9') k = k * 10 + (unsigned)(*off++ - '0');
+                if (k > 0 && k < 32) d->en_feat &= ~(1u << k);
+            } else off++;
+        }
     }
 
     snprintf(path, sizeof path, "%s/phonemes.txt", dir);

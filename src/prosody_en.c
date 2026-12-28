@@ -109,7 +109,7 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                 int k = v ? i : i - 1;
                 int kst = pv->v[k].stress;
                 int fin = EN_ON(d, EN_FINLEN);
-                if (in_final_syl || (!v && final && k == last_v)) pc *= fin ? 1.12 : 1.3;   /* fim de frase */
+                if (in_final_syl || (!v && final && k == last_v)) pc *= fin ? 1.04 : 1.3;   /* fim de frase */
                 else pc *= 0.6;                                            /* meio de frase */
                 if (!word_final_syl) pc *= 0.85;
                 if (wsyl[i] > 1) pc *= 0.8;
@@ -129,13 +129,14 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                         else if (c->cls == PC_NASAL) f = 0.85;
                     } else if (word_final_syl && (q >= n || pv->v[q].wstart)) f = 1.2;   /* sílaba aberta no fim */
                     if (!in_final_syl) f = 1 + (f - 1) * 0.5;
-                    else if (fin) f = 1 + (f - 1) * 0.6;
+                    else if (fin) f = 1 + (f - 1) * 0.4;
                     pc *= f;
                     if (nx && isvow(nx)) pc *= 1.2;
                     /* vogal + r de saída formam um núcleo só (door, car): a vogal cede tempo ao r */
-                    if (i + 1 < n && !pv->v[i + 1].wstart && !strcmp(pv->v[i + 1].s, "R")) pc *= fin ? 0.65 : 0.75;
+                    if (i + 1 < n && !pv->v[i + 1].wstart && !strcmp(pv->v[i + 1].s, "R")) pc *= fin ? 0.6 : 0.75;
                 }
                 if (!wcont[i]) pc *= 0.85;   /* palavra gramatical */
+                if (!v && EN_ON(d, EN_RSOFT_END) && !strcmp(pv->v[i].s, "R")) pc *= 0.7;   /* r de saída curto */
             } else {
                 if (!pv->v[i].wstart) pc *= 0.85;
                 if (st == 0) pc *= 0.7;
@@ -143,7 +144,7 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                 int cp = pr && !isvow(pr) && pr->cls != PC_GLIDE && pr->cls != PC_PAUSE && !pv->v[i].wstart;
                 if (cn && cp) pc *= 0.5;
                 else if (cn || cp) pc *= 0.7;
-                if (in_final_syl && (p->cls == PC_NASAL || p->cls == PC_LIQUID)) pc *= EN_ON(d, EN_FINLEN) ? 1.15 : 1.4;
+                if (in_final_syl && (p->cls == PC_NASAL || p->cls == PC_LIQUID)) pc *= EN_ON(d, EN_FINLEN) ? 1.05 : 1.4;
                 if (!wcont[i]) pc *= 0.9;
             }
             double x = (inh - mn) * pc + mn;
