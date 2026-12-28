@@ -21,6 +21,8 @@ a    vowel      1  170  90
 # semivogais de saída dos ditongos
 Y    glide      1  75   40
 W    glide      1  75   35
+# R: r de fim de sílaba (door, park), semivogal de saída da vogal
+R    glide      1  80   40
 j    glide      1  80   40
 w    glide      1  80   60
 l    liquid     1  80   40

@@ -232,10 +232,10 @@ static void en_offsets(rules *r)
             else if (!strcmp(s, "u")) { s1 = 20; s2 = 300; e2 = -80; }          /* u americano, de frente para trás */
             o[0][0] = s1 * w; o[0][1] = s2 * w; o[1][0] = e1 * w; o[1][1] = e2 * w;
         }
-        /* vogal antes de r de fim de sílaba (car, more, here): o r entra na vogal */
-        if (rho && seg_is(r, i + 1, "r") && !(i + 2 < r->n && is_vowelish(r->cls[i + 2]) && !r->s->v[i + 1].wstart)) {
-            o[2][1] = 0.35f * (1250 - r->tg[i].F[1]);
-            o[2][2] = 0.6f * (1650 - r->tg[i].F[2]);
+        /* vogal antes de r de fim de sílaba (car, more, here): o r entra devagar na vogal */
+        if (rho && (seg_is(r, i + 1, "R") || (seg_is(r, i + 1, "r") && !(i + 2 < r->n && is_vowelish(r->cls[i + 2]) && !r->s->v[i + 1].wstart)))) {
+            o[2][1] = 0.25f * (1250 - r->tg[i].F[1]);
+            o[2][2] = 0.4f * (1650 - r->tg[i].F[2]);
         }
     }
     if (rho)
@@ -435,8 +435,10 @@ static void prepare(rules *r)
             if (EN_ON(d, EN_RHOTIC)) {
                 if (i > 0 && !strcmp(r->s->v[i - 1].s, "r")) a = 65;
                 if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "r")) b = 80;
+                if (i + 1 < n && !strcmp(r->s->v[i + 1].s, "R")) b = dur * 0.6;
             }
         }
+        else if (c == PC_GLIDE && !strcmp(r->s->v[i].s, "R")) { a = dur * 0.7; b = dur * 0.2; }  /* chega devagar ao r */
         else if (c == PC_GLIDE) { a = b = dur * 0.35; }  /* segura o alvo no meio */
         else if (r->tg[i].transp) { a = b = dur / 2; }
         else if (c == PC_PAUSE) { a = b = 0; }

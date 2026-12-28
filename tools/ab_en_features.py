@@ -1,6 +1,6 @@
 """Comparação cega dos traços do sotaque americano, um de cada vez.
 
-    python tools/ab_en_features.py [--vozes ambar,jade] [saida.html]
+    python tools/ab_en_features.py [--vozes ambar,jade] [--tracos 3,4] [saida.html]
 
 Para cada traço (EN_* em src/internal.h) a mesma frase sai duas vezes: com
 tudo ligado e com só aquele traço desligado (ROSE_EN_OFF), em ordem sorteada
@@ -33,6 +33,8 @@ TRACOS = [
     ("3", "r americano mais marcado", [
         "Her car is parked near the door.",
         "The farmer ran around the river for an hour.",
+        "Open the door.",
+        "There are four more cards here in the park.",
     ]),
     ("4", "finais: t de glote, nt, sem soltura", [
         "What time did you get that button?",
@@ -63,15 +65,20 @@ def gerar(voz, off, texto):
 def main():
     args = sys.argv[1:]
     vozes, saida = ["ambar", "jade"], os.path.join(ROOT, "build", "comparacao-sotaque-en.html")
+    so = None
     while args:
         a = args.pop(0)
         if a == "--vozes":
             vozes = args.pop(0).split(",")
+        elif a == "--tracos":
+            so = args.pop(0).split(",")
         else:
             saida = a
     rnd = random.Random()
     pares, blocos = [], []
     for num, nome, frases in TRACOS:
+        if so and num not in so:
+            continue
         blocos.append(f"<h2>{html.escape(nome)}</h2>")
         for fr in frases:
             for voz in vozes:
@@ -88,7 +95,7 @@ def main():
                     f'<button data-k={k} data-w=y class=voto>Y soa mais americano</button> '
                     f'<button data-k={k} data-w=i class=voto>Tanto faz</button> '
                     f'<span class=res aria-live=polite></span></div>')
-    nomes = {n: nm for n, nm, _ in TRACOS}
+    nomes = {n: nm for n, nm, _ in TRACOS if not so or n in so}
     pagina = """<!DOCTYPE html><html lang=pt-BR><head><meta charset=utf-8>
 <title>Rose: comparação do sotaque americano</title>
 <style>body{font-family:system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em;line-height:1.5}

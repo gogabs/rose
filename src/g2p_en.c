@@ -506,7 +506,7 @@ void g2p_en_word(const rose_data *d, const char *word, phvec *out)
 
 static int vowelish_sym(const char *s)
 {
-    return is_vow_sym(s) || !strcmp(s, "Y") || !strcmp(s, "W") || !strcmp(s, "j") || !strcmp(s, "w");
+    return is_vow_sym(s) || !strcmp(s, "Y") || !strcmp(s, "W") || !strcmp(s, "R") || !strcmp(s, "j") || !strcmp(s, "w");
 }
 
 /* depois de i vem n silábico no fim da palavra: @/I átono + n (button, certain) */
@@ -519,6 +519,16 @@ static int syl_n_after(const phvec *p, int i)
 
 void g2p_en_postlex(const rose_data *d, phvec *p)
 {
+    /* r depois de vogal e sem vogal em seguida na palavra (door, park, here):
+       vira semivogal de saída, como o Y de "my" - a vogal desliza para o r,
+       sem um r consoante esperando outra vogal */
+    if (EN_ON(d, EN_RHOTIC))
+        for (int i = 1; i < p->n; i++) {
+            ph_t *a = &p->v[i];
+            if (strcmp(a->s, "r") || a->wstart || !is_vow_sym(p->v[i - 1].s)) continue;
+            if (i + 1 < p->n && !p->v[i + 1].wstart && is_vow_sym(p->v[i + 1].s)) continue;
+            strcpy(a->s, "R");
+        }
     int n = p->n;
     for (int i = 0; i < n; i++) {
         ph_t *a = &p->v[i];

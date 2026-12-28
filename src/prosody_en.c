@@ -130,6 +130,8 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                     if (!in_final_syl) f = 1 + (f - 1) * 0.5;
                     pc *= f;
                     if (nx && isvow(nx)) pc *= 1.2;
+                    /* vogal + r de saída formam um núcleo só (door, car): a vogal cede tempo ao r */
+                    if (i + 1 < n && !pv->v[i + 1].wstart && !strcmp(pv->v[i + 1].s, "R")) pc *= 0.75;
                 }
                 if (!wcont[i]) pc *= 0.85;   /* palavra gramatical */
             } else {

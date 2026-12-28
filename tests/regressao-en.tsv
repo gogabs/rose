@@ -54,9 +54,9 @@ googling	googling[g 'u g l I N]
 Bonagio	bonagio[b @ n 'e Y dZ I o W]
 Wexley	wexley[w 'E k s l i]
 # números
-42	forty[f 'O r 4 i] two[t_h 'u]
+42	forty[f 'O R 4 i] two[t_h 'u]
 1,250	one[w 'V n] thousand[T 'a W z @ n d] two[t_h 'u] hundred[h 'V n d r @ d] fifty[f 'I f t i]
-3.14	three[T r 'i] point[p_h 'O Y n t] one[w 'V n] four[f 'O r]
+3.14	three[T r 'i] point[p_h 'O Y n t] one[w 'V n] four[f 'O R]
 -7	minus[m 'a Y n @ s] seven[s 'E v @ n]
 50%	fifty[f 'I f t i] percent[p_h 3 s 'E n t]
 1st	first[f '3 s t]
@@ -71,7 +71,7 @@ December 22, 2026	december[d I s 'E m b 3] twenty[t_h w 'E n i] second[s 'E k @ 
 at 10:30	at[@ t_?] ten[t_h 'E n] thirty[T '3 d ,i]
 10:30 am	ten[t_h 'E n] thirty[T '3 d ,i] a_['e Y] m_['E m]
 5 pm	five[f 'a Y v] p_[p_h 'i] m_['E m]
-the score was 10:30	the[D @] score[s k 'O r] was[w @ z] ten[t_h 'E n] colon[k_h 'o W l @ n] thirty[T '3 d ,i]
+the score was 10:30	the[D @] score[s k 'O R] was[w @ z] ten[t_h 'E n] colon[k_h 'o W l @ n] thirty[T '3 d ,i]
 # dinheiro
 $5	five[f 'a Y v] dollars[d 'A l 3 z]
 $5.50	five[f 'a Y v] dollars[d 'A l 3 z] and[@ n d] fifty[f 'I f t i] cents[s 'E n t s]
@@ -103,7 +103,7 @@ No. 5	number[n 'V m b 3] five[f 'a Y v]
 Say no.	say[s 'e Y] no[n 'o W] |period
 # frases
 Hello, how are you today?	hello[h @ l 'o W] |comma how[h 'a W] are[3] you[j u] today[t_h @ d 'e Y] |question
-Where did you put my keys?	where[w 'E r] did[d 'I d] you[j u] put[p_h 'U t_?] my[m a Y] keys[k_h 'i z] |question
+Where did you put my keys?	where[w 'E R] did[d 'I d] you[j u] put[p_h 'U t_?] my[m a Y] keys[k_h 'i z] |question
 Are you coming tomorrow?	are[3] you[j u] coming[k_h 'V m I N] tomorrow[t_h @ m 'A r ,o W] |question
 What a beautiful day!	what[w 'V 4] a[@] beautiful[b j 'u 4 @ f @ 5] day[d 'e Y] |exclamation
 The quick brown fox jumps over the lazy dog.	the[D @] quick[k_h w 'I k_}] brown[b r 'a W n] fox[f 'A k s] jumps[dZ 'V m p s] over['o W v 3] the[D @] lazy[l 'e Y z i] dog[d 'O g] |period
