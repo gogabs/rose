@@ -37,7 +37,12 @@ def gerar(exe, dados, voz, vel, texto):
 
 
 def main():
-    *specs, saida = sys.argv[1:]
+    global VOZES
+    args = sys.argv[1:]
+    if args[:1] == ["--vozes"]:
+        VOZES = args[1].split(",")
+        args = args[2:]
+    *specs, saida = args
     vers = []
     for s in specs:
         nome, alvo = s.split("=", 1)

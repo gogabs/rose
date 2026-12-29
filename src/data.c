@@ -441,6 +441,8 @@ void klatt_cfg_default(klatt_cfg *k, prosody_cfg *p)
     k->tilt = 0.30;
     k->breath = 0;
     k->flutter = 0.006;
+    k->rough = 1.0;
+    k->vqvar = 1.0;
     k->bwscale = 1.0;
     k->fscale = 1.0;
     k->gain = 1.0;
@@ -549,6 +551,8 @@ static int voice_line(void *ctx, char *line)
     else if (!strcmp(key, "tilt"))    v->k->tilt = x;
     else if (!strcmp(key, "breath"))  v->k->breath = x;
     else if (!strcmp(key, "flutter")) v->k->flutter = x;
+    else if (!strcmp(key, "rough")) v->k->rough = x;
+    else if (!strcmp(key, "vqvar")) v->k->vqvar = x;
     else if (!strcmp(key, "bwscale")) v->k->bwscale = x;
     else if (!strcmp(key, "fscale"))  v->k->fscale = x;
     else if (!strcmp(key, "gain"))    v->k->gain = x;

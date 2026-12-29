@@ -7,6 +7,8 @@ tilt      0.0
 rd        0.70     # fonte LF: 0,3 tensa .. 2,7 soprosa (0 = fonte antiga)
 breath    0        # sopro misturado à voz (dB)
 flutter   0.006    # oscilação lenta do tom
+rough     0        # sem jitter/shimmer: voz lisa (com eles soava envelhecida)
+vqvar     0        # sem tom alto mais tenso e forte, sem átonas frouxas
 bwscale   1.0      # escala das larguras de banda
 gain      0.88
 f4        3400

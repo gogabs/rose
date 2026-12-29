@@ -227,6 +227,19 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
 
         int whq = wh && brk == BRK_QUESTION;
         int ynq = brk == BRK_QUESTION && !whq;
+
+        /* EN_TUNE: melodia americana. Primeiro acento de cada grupo (fa) e as
+           vogais depois do nuclear (npost, e a ordem de cada uma em pidx) */
+        int tune = EN_ON(d, EN_TUNE) && brk != BRK_NONE && brk != BRK_QUOTE;
+        int *fa = malloc((size_t)ng * sizeof *fa);
+        int *pidx = calloc((size_t)n, sizeof *pidx);
+        int npost = 0;
+        for (int g = 0; g < ng; g++) fa[g] = -1;
+        for (int i = 0; i < n; i++) {
+            if (acc[i] && fa[grp[i]] < 0) fa[grp[i]] = i;
+            if (last_st >= 0 && i > last_st && isvow(ph[i])) pidx[i] = npost++;
+        }
+
         double t = 0;
         int nacc = 0;
         for (int i = 0; i < n; i++) {
@@ -245,7 +258,45 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                 double span = (ng > 1 ? 0.14 : 0.18) * (ynq ? 0.4 : 1.0) * (inton ? 1.3 : 1.0);
                 double decl = B * RG((ynq ? 1.04 : 1.0) * (top - span * frac));
                 int st = pv->v[i].stress;
-                if (i == last_st) {
+                int k = whq ? BRK_PERIOD : brk;
+                if (tune && i == last_st) {
+                    /* nuclear: pico de verdade na tônica (H* L-L%), não só queda */
+                    int post = npost > 0;
+                    switch (k) {
+                    case BRK_QUESTION:   /* L*: tônica baixa, a subida vem depois */
+                        if (post) { pt(&g, 20, decl * RG(0.92)); pt(&g, 85, decl * RG(0.95)); }
+                        else { pt(&g, 30, decl * RG(0.92)); pt(&g, 95, B * RG(1.38)); }
+                        break;
+                    case BRK_COMMA: case BRK_SEMI: case BRK_COLON:   /* fall-rise (L-H%) */
+                        if (post) { pt(&g, 15, decl * RG(1.06)); pt(&g, 55, decl * RG(1.18)); }
+                        else { pt(&g, 35, decl * RG(1.18)); pt(&g, 70, decl * RG(0.95)); pt(&g, 95, decl * RG(1.05)); }
+                        break;
+                    default: {           /* afirmação, wh-, exclamação */
+                        double pk = k == BRK_EXCLAM ? 1.34 : whq ? 1.28 : 1.24;
+                        if (post) { pt(&g, 15, decl * RG(1.10)); pt(&g, 55, decl * RG(pk)); }
+                        else { pt(&g, 10, decl * RG(1.10)); pt(&g, 40, decl * RG(pk)); pt(&g, 95, B * RG(0.74)); }
+                    } break;
+                    }
+                } else if (tune && last_st >= 0 && i > last_st) {
+                    /* depois do nuclear: tudo desacentuado, seguindo o tom de fronteira */
+                    int lastp = pidx[i] == npost - 1;
+                    switch (k) {
+                    case BRK_QUESTION:   /* H-H%: sobe sílaba a sílaba até o fim */
+                        pt(&g, 70, B * RG(1.0 + 0.42 * (pidx[i] + 1) / npost)); break;
+                    case BRK_COMMA: case BRK_SEMI: case BRK_COLON:
+                        if (lastp) { pt(&g, 30, decl * RG(0.94)); pt(&g, 90, decl * RG(1.06)); }
+                        else pt(&g, 50, decl * RG(0.95));
+                        break;
+                    default:
+                        pt(&g, 60, B * RG(lastp ? 0.72 : 0.80)); break;
+                    }
+                } else if (tune && !acc[i] && !(G < ng - 1 && i == gst[G]) && fa[G] >= 0 && i > fa[G]) {
+                    /* chapéu: entre um acento e outro a voz fica no alto, sem vale
+                       (sem ponto próprio, o F0 passa reto de um pico ao outro) */
+                } else if (tune && !acc[i] && !(G < ng - 1 && i == gst[G])) {
+                    /* antes do primeiro acento do grupo: começa baixo e sobe para ele */
+                    pt(&g, 50, decl * RG(0.94));
+                } else if (i == last_st) {
                     int k = whq ? BRK_PERIOD : brk;
                     switch (k) {
                     case BRK_QUESTION:   /* L* H-H% */
@@ -299,7 +350,7 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
             sv_push(out, &g);
             t += dur[i];
         }
-        free(gst); free(g0); free(gT); free(grp); free(acc);
+        free(gst); free(g0); free(gT); free(grp); free(acc); free(fa); free(pidx);
         free(ph); free(wbeg); free(wend); free(sylst); free(wsyl); free(wcont); free(dur);
     }
 

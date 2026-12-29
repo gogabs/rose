@@ -198,6 +198,7 @@ typedef struct {
     double *t0, *tin, *tout;
     double noise_cut;  /* dB a menos nos chiados (fala rápida) */
     double rd_base;    /* Rd do perfil de voz; 0 = fonte antiga */
+    double vqvar;      /* escala da variação de qualidade (klatt_cfg.vqvar) */
     double micro;      /* escala da microentonação */
     float *lip;        /* arredondamento por segmento */
     float (*off)[3][3]; /* inglês: deslocamento de F1-F3 no início, no fim (linear) e no fim (curva lenta, r) */
@@ -759,16 +760,17 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
             double rd = r->rd_base;
             int c = r->cls[si];
             double dur = r->s->v[si].dur;
-            if ((c == PC_VOWEL || c == PC_NVOWEL) && r->s->v[si].stress) rd -= 0.15;
+            double vq = r->vqvar;
+            if ((c == PC_VOWEL || c == PC_NVOWEL) && r->s->v[si].stress) rd -= 0.15 * vq;
             /* átonas mais frouxas: a final (casa, verde) bem mais, a pretônica pouco */
             else if (c == PC_VOWEL || c == PC_NVOWEL) {
                 int fin = 1;
                 for (int j = si + 1; j < n && !r->s->v[j].wstart && fin; j++)
                     if (r->cls[j] == PC_VOWEL || r->cls[j] == PC_NVOWEL) fin = 0;
-                rd += fin ? 0.15 : 0.05;
+                rd += (fin ? 0.15 : 0.05) * vq;
             }
             /* a pressão do ar cai ao longo da frase: a voz vai relaxando */
-            if (ph1[si] - ph0[si] > 500) rd += 0.15 * (t - ph0[si]) / (ph1[si] - ph0[si]);
+            if (ph1[si] - ph0[si] > 500) rd += 0.15 * vq * (t - ph0[si]) / (ph1[si] - ph0[si]);
             if (c != PC_VOWEL && c != PC_NVOWEL && c != PC_GLIDE && c != PC_PAUSE && r->voiced[si]) rd += 0.15;
             if ((c == PC_VOWEL || c == PC_NVOWEL || c == PC_GLIDE) && si + 1 < n && r->cls[si + 1] == PC_PAUSE &&
                 r->s->v[si + 1].dur >= 150 && u > dur * 0.5)
@@ -811,15 +813,15 @@ static kfr *build_frames(rules *r, double fs, int N, int *nfr_out)
     {
         double sf = 0; int cnt = 0;
         for (int f = 0; f < nf; f++) if (F[f].av > 0) { sf += log(F[f].f0); cnt++; }
-        if (cnt) {
+        if (cnt && r->vqvar > 0) {
             double ref = exp(sf / cnt);
             for (int f = 0; f < nf; f++)
                 if (F[f].av > 0) {
-                    F[f].av *= (float)pow(F[f].f0 / ref, 0.6);
+                    F[f].av *= (float)pow(F[f].f0 / ref, 0.6 * r->vqvar);
                     /* tom alto vem com voz mais tensa (mais agudos), tom baixo
                        com voz mais frouxa: ~0,3 de Rd por oitava */
                     if (r->rd_base > 0) {
-                        double dr = -0.3 * log2(F[f].f0 / ref);
+                        double dr = -0.3 * r->vqvar * log2(F[f].f0 / ref);
                         if (dr > 0.25) dr = 0.25;
                         if (dr < -0.25) dr = -0.25;
                         F[f].rd += (float)dr;
@@ -897,6 +899,7 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
     memset(&r, 0, sizeof r);
     r.d = d; r.s = s; r.n = s->n;
     r.rd_base = cfg->rd;
+    r.vqvar = cfg->vqvar;
     r.micro = cfg->micro > 0 ? cfg->micro : 1.0;
     if (cfg->rd > 0 && !lf_ready) lf_build();
     r.noise_cut = cfg->rate > 1 ? 4.0 * log2(cfg->rate) : 0;  /* 200%: -4 dB, 400%: -8 dB */
@@ -991,8 +994,8 @@ int klatt_render(const rose_data *d, const segvec *s, const klatt_cfg *cfg,
                 double fl = (sin(2 * M_PI * 12.7 * tt) + sin(2 * M_PI * 7.1 * tt) + sin(2 * M_PI * 4.7 * tt)) / 3.0;
                 /* jitter (~0,3%) e shimmer (~0,25 dB) por ciclo: voz humana nunca
                    repete o ciclo igual */
-                f0 *= 1.0 + cfg->flutter * fl + 0.003 * gauss(&k);
-                k.shim = 1.0 + 0.03 * gauss(&k);
+                f0 *= 1.0 + cfg->flutter * fl + 0.003 * cfg->rough * gauss(&k);
+                k.shim = 1.0 + 0.03 * cfg->rough * gauss(&k);
                 if (f0 < 40) f0 = 40;
                 k.T0 = fs / f0;
                 k.Te = cfg->oq * k.T0;

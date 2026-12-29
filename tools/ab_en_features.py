@@ -66,7 +66,13 @@ TRACOS = [
         "Her car is parked near the door.",
         "The farmer worked hard every morning.",
     ]),
-    ("1,2,3,4,5,7,9,10,11", "tudo ligado contra tudo desligado", [
+    ("12", "melodia americana (a frase sobe e desce como em inglês)", [
+        "My sister bought a beautiful red dress for the party.",
+        "Are you coming to the movies tonight?",
+        "Where did you leave the keys?",
+        "When we got home, the lights were off.",
+    ]),
+    ("1,2,3,4,5,7,9,10,11,12", "tudo ligado contra tudo desligado", [
         "I can't believe the weather turned so cold this week.",
         "Could you water the plants in the garden for me?",
     ]),
