@@ -128,12 +128,22 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                         else if (c->cls == PC_FRICATIVE || c->cls == PC_AFFRICATE) f = c->voiced ? 1.2 : 0.8;
                         else if (c->cls == PC_NASAL) f = 0.85;
                     } else if (word_final_syl && (q >= n || pv->v[q].wstart)) f = 1.2;   /* sílaba aberta no fim */
+                    /* vogal + nasal + surda na palavra (tent, camp, since): vogal mais curta */
+                    if (EN_ON(d, EN_NTCLUS) && c && c->cls == PC_NASAL && q + 1 < n && !pv->v[q + 1].wstart &&
+                        ph[q + 1] && !ph[q + 1]->voiced &&
+                        (ph[q + 1]->cls == PC_STOP || ph[q + 1]->cls == PC_FRICATIVE || ph[q + 1]->cls == PC_AFFRICATE))
+                        f *= 0.85;
                     if (!in_final_syl) f = 1 + (f - 1) * 0.5;
                     else if (fin) f = 1 + (f - 1) * 0.4;
                     pc *= f;
                     if (nx && isvow(nx)) pc *= 1.2;
                     /* vogal + r de saída formam um núcleo só (door, car): a vogal cede tempo ao r */
                     if (i + 1 < n && !pv->v[i + 1].wstart && !strcmp(pv->v[i + 1].s, "R")) pc *= fin ? 0.6 : 0.75;
+                    /* fim de frase: vogal curta (bit, bet, bat, but, put) alonga mais que a longa */
+                    if (EN_ON(d, EN_FINLAX) && in_final_syl && kst &&
+                        (!strcmp(pv->v[i].s, "I") || !strcmp(pv->v[i].s, "E") || !strcmp(pv->v[i].s, "{") ||
+                         !strcmp(pv->v[i].s, "V") || !strcmp(pv->v[i].s, "U")))
+                        pc *= 1.2;
                 }
                 if (!wcont[i]) pc *= 0.85;   /* palavra gramatical */
                 if (!v && EN_ON(d, EN_RSOFT_END) && !strcmp(pv->v[i].s, "R")) pc *= 0.7;   /* r de saída curto */
@@ -145,6 +155,10 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                 if (cn && cp) pc *= 0.5;
                 else if (cn || cp) pc *= 0.7;
                 if (in_final_syl && (p->cls == PC_NASAL || p->cls == PC_LIQUID)) pc *= EN_ON(d, EN_FINLEN) ? 1.05 : 1.4;
+                /* nasal antes de surda na mesma palavra (tent, camp): curta */
+                if (EN_ON(d, EN_NTCLUS) && p->cls == PC_NASAL && nx && !nx->voiced && !(i + 1 < n && pv->v[i + 1].wstart) &&
+                    (nx->cls == PC_STOP || nx->cls == PC_FRICATIVE || nx->cls == PC_AFFRICATE))
+                    pc *= 0.7;
                 if (!wcont[i]) pc *= 0.9;
             }
             double x = (inh - mn) * pc + mn;
@@ -240,7 +254,7 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
             if (last_st >= 0 && i > last_st && isvow(ph[i])) pidx[i] = npost++;
         }
 
-        double t = 0;
+        double t = 0, lastpk = 0;
         int nacc = 0;
         for (int i = 0; i < n; i++) {
             const phdef *p = ph[i];
@@ -292,7 +306,9 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                     }
                 } else if (tune && !acc[i] && !(G < ng - 1 && i == gst[G]) && fa[G] >= 0 && i > fa[G]) {
                     /* chapéu: entre um acento e outro a voz fica no alto, sem vale
-                       (sem ponto próprio, o F0 passa reto de um pico ao outro) */
+                       (sem ponto próprio, o F0 passa reto de um pico ao outro).
+                       EN_HEADSTEP: as átonas ficam um pouco abaixo do último pico */
+                    if (EN_ON(d, EN_HEADSTEP) && lastpk > 0) pt(&g, 50, lastpk * (st == 2 ? 0.98 : 0.95));
                 } else if (tune && !acc[i] && !(G < ng - 1 && i == gst[G])) {
                     /* antes do primeiro acento do grupo: começa baixo e sobe para ele */
                     pt(&g, 50, decl * RG(0.94));
@@ -333,6 +349,7 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                         if (a < 1.08) a = 1.08;
                         pt(&g, 20, decl * RG(1.0 + 0.4 * (a - 1)));
                         pt(&g, 85, decl * RG(a));
+                        lastpk = decl * RG(a);
                     } else {
                         double a = nacc == 0 ? 1.2 : 1.13;
                         pt(&g, 25, decl * RG(a));

@@ -72,6 +72,22 @@ TRACOS = [
         "Where did you leave the keys?",
         "When we got home, the lights were off.",
     ]),
+    ("13", "r de fim de sílaba com a cor da vogal (here, where na frente; car, door atrás)", [
+        "Where are you? I'm over here.",
+        "The car is near the door.",
+    ]),
+    ("14", "entre os acentos a voz desce um pouco, em vez de ficar reta no alto", [
+        "My sister bought a beautiful red dress for the party.",
+        "The new library downtown opens early every morning.",
+    ]),
+    ("15", "fim de frase: vogal curta alonga mais (bit, bet, but)", [
+        "I think you should sit.",
+        "She put it in the bed.",
+    ]),
+    ("16", "vogal e nasal mais curtas antes de som surdo (tent, camp, since)", [
+        "We went camping in a tent.",
+        "I haven't seen him since the dance.",
+    ]),
     ("1,2,3,4,5,7,9,10,11,12", "tudo ligado contra tudo desligado", [
         "I can't believe the weather turned so cold this week.",
         "Could you water the plants in the garden for me?",

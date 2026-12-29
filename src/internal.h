@@ -82,7 +82,12 @@ enum { EN_DEVOICE = 1, EN_GLIDE = 2, EN_RHOTIC = 3, EN_FINALS = 4, EN_INTON = 5,
        EN_FINLEN = 9,     /* fim de frase menos alongado (Klatt 1979 é fala de laboratório, lenta) */
        EN_RSOFT_END = 10, /* r de fim de sílaba mais sutil (door, car) */
        EN_RSOFT = 11,     /* r de começo de sílaba e "er" mais sutis (red, her) */
-       EN_TUNE = 12 };    /* melodia americana: chapéu sem vales, pico no nuclear, L* H-H%, fall-rise */
+       EN_TUNE = 12,      /* melodia americana: chapéu sem vales, pico no nuclear, L* H-H%, fall-rise */
+       /* ideias tiradas do funcionamento do eSpeak (sem código nem dados dele) */
+       EN_RVOWEL = 13,    /* r de saída com cor da vogal: here/where na frente, car/door atrás */
+       EN_HEADSTEP = 14,  /* átonas entre acentos um pouco abaixo do acento anterior, em vez do chapéu reto */
+       EN_FINLAX = 15,    /* fim de frase alonga mais as vogais curtas (bit, bet, but) que as longas */
+       EN_NTCLUS = 16 };  /* vogal e nasal mais curtas antes de surda (tent, camp, since) */
 /* 6 (r final mais forte) e 8 (r inicial mais grave) foram testados e descartados */
 #define EN_ON(d, k) ((d)->lang == LANG_EN && (((d)->en_feat >> (k)) & 1u))
 

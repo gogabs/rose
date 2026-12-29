@@ -251,6 +251,22 @@ static void en_offsets(rules *r)
             else if (!strcmp(s, "3")) { r->tg[i].F[2] = soft ? 1680 : 1500; }
             else if (!strcmp(s, "R") && EN_ON(d, EN_RSOFT_END)) { r->tg[i].F[0] = 480; r->tg[i].F[1] = 1350; r->tg[i].F[2] = 1850; r->tg[i].AV -= 2; }
         }
+    /* r de saída com a cor da vogal: depois de vogal anterior (here, where) o r
+       fica na frente, depois de posterior (car, door) fica atrás; a altura
+       acompanha a vogal. A vogal desliza para esse r, não para um r único. */
+    if (rho && EN_ON(d, EN_RVOWEL))
+        for (int i = 1; i < r->n; i++) {
+            if (strcmp(r->s->v[i].s, "R") || r->cls[i - 1] != PC_VOWEL) continue;
+            const ktarget *v = &r->tg[i - 1];
+            ktarget *t = &r->tg[i];
+            float f1 = 0.5f * (v->F[0] + t->F[0]), f2 = 0.5f * (v->F[1] + t->F[1]);
+            float (*o)[3] = r->off[i - 1];
+            /* refaz o deslize da vogal na direção do novo alvo */
+            float sf = EN_ON(d, EN_RSOFT_END) ? 0.45f : 1.f;
+            o[2][1] = sf * 0.25f * (f2 - v->F[1]);
+            t->F[0] = f1;
+            t->F[1] = f2;
+        }
 }
 
 /* sonoras do inglês: quase sem voz na oclusão no começo (depois de pausa ou
