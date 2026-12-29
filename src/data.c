@@ -247,6 +247,47 @@ static int sym_line(void *ctx, char *line)
     return 0;
 }
 
+/* ---- emoji.txt: "hex hex ...<TAB>nome" ---- */
+
+typedef struct { emodef *v; int n, cap; } emovec;
+
+static int emo_line(void *ctx, char *line)
+{
+    emovec *t = ctx;
+    char *tab = strchr(line, '\t');
+    if (!tab || line[0] == '#') return 0;
+    *tab = 0;
+    emodef e;
+    memset(&e, 0, sizeof e);
+    char *p = line;
+    while (*p) {
+        char *q;
+        unsigned long v = strtoul(p, &q, 16);
+        if (q == p) break;
+        if (e.len == 16) return 0;
+        e.cp[e.len++] = (uint32_t)v;
+        p = q;
+        while (*p == ' ') p++;
+    }
+    const char *nm = trim(tab + 1);
+    if (!e.len || !*nm) return 0;
+    if (t->n == t->cap) {
+        t->cap = t->cap ? t->cap * 2 : 1024;
+        t->v = realloc(t->v, (size_t)t->cap * sizeof *t->v);
+    }
+    e.text = xstrdup(nm);
+    t->v[t->n++] = e;
+    return 0;
+}
+
+static int emo_cmp(const void *a, const void *b)
+{
+    const emodef *x = a, *y = b;
+    for (int k = 0; k < x->len && k < y->len; k++)
+        if (x->cp[k] != y->cp[k]) return x->cp[k] < y->cp[k] ? -1 : 1;
+    return x->len - y->len;
+}
+
 /* ---- klatt.txt ----
  * sym F1 F2 F3 B1 B2 B3 AV AH AF A2 A3 A4 A5 A6 AB FNZ L2 L3 [flags]
  * L2/L3 "-" = sem locus; flags: v = locus velar, t = formantes transparentes
@@ -366,6 +407,13 @@ int data_load(rose_data *d, const char *dir, char *err, size_t errlen)
     for_lines(path, sym_line, &sv);
     d->sym = sv.v;
     d->nsym = sv.n;
+
+    emovec ev = {0};
+    snprintf(path, sizeof path, "%s/emoji.txt", dir);
+    for_lines(path, emo_line, &ev);
+    if (ev.n) qsort(ev.v, (size_t)ev.n, sizeof *ev.v, emo_cmp);
+    d->emo = ev.v;
+    d->nemo = ev.n;
 
     snprintf(path, sizeof path, "%s/klatt.txt", dir);
     for_lines(path, klatt_line, d);
@@ -632,6 +680,8 @@ void data_free(rose_data *d)
     for (int i = 0; i < d->nlex; i++) { free(d->lex[i].k); free(d->lex[i].v); }
     for (int i = 0; i < d->nabbr; i++) { free(d->abbr[i].k); free(d->abbr[i].v); }
     for (int i = 0; i < d->nsym; i++) free(d->sym[i].text);
+    for (int i = 0; i < d->nemo; i++) free(d->emo[i].text);
+    free(d->emo);
     free(d->lex);
     for (int i = 0; i < d->nvq; i++) { free(d->vq[i].k); free(d->vq[i].v); }
     free(d->vq);

@@ -53,6 +53,10 @@ português ganha o inglês junto (`rose_set_language(r, "en")` na API, `-L en` n
   [formas átonas](data/en-US/fraco.txt) das palavras gramaticais (a, the, of, to...). Palavra fora
   do dicionário: derivada de uma que está nele (-s, -ed, -ing, -er, -ly, un-, re-, compostas como
   *screenreader*) ou regras de letra para som (estilo NRL) com tônica por terminação.
+- **Emojis** nos dois idiomas: todos os do Unicode (uns 4.300, com tom de pele, famílias,
+  profissões, bandeiras e teclas), pelos nomes oficiais do CLDR (`data/*/emoji.txt`, licença
+  Unicode v3, gerado por `tools/gen_emoji.py`). Importa no Android, onde o leitor de tela manda
+  o emoji cru; o NVDA costuma trocá-lo pelo nome antes.
 - **Regras de frase**: t/d batido (*water*, *get it*), p/t/k aspirados no começo de palavra e
   antes de tônica (mas não depois de s: *spin*), l escuro em fim de sílaba, *the* antes de vogal.
 - **Normalização** com o mesmo princípio conservador do português: 1999 só vira ano com pista

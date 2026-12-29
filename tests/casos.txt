@@ -530,3 +530,14 @@ vou cm ele
 MB
 10 cm
 5 MB
+
+# emojis (tabela do CLDR)
+valeu 👍
+valeu 👍🏽
+que legal 😂😂
+eu ❤️ você
+família 👨‍👩‍👧
+viva o 🇧🇷
+mulher 👩🏽‍🔬
+aperte 1️⃣
+☺️

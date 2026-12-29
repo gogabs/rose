@@ -50,6 +50,13 @@ typedef struct {
     int  brk;
 } symdef;
 
+/* emoji.txt (CLDR): sequência sem FE0F/FE0E, ordenada, e o nome falado */
+typedef struct {
+    uint32_t cp[16];
+    int  len;
+    char *text;
+} emodef;
+
 enum brk {
     BRK_NONE, BRK_QUOTE, BRK_COMMA, BRK_SEMI, BRK_COLON,
     BRK_PERIOD, BRK_QUESTION, BRK_EXCLAM, BRK_PARA
@@ -100,6 +107,7 @@ typedef struct {
     char  *dictbuf;
     kv    *weak; int nweak;  /* inglês: fraco.txt, formas átonas de palavras gramaticais */
     symdef *sym; int nsym;
+    emodef *emo; int nemo;
 } rose_data;
 
 int         data_load(rose_data *d, const char *dir, char *err, size_t errlen);
@@ -138,6 +146,9 @@ struct cjkent { uint32_t cp; const char *r; };
 const char *cjk_reading(const struct cjkent *t, int n, uint32_t cp);
 int  translit(const rose_data *d, uint32_t **c, int n);  /* grego/cirílico -> latim; outros alfabetos -> aviso */
 void normalize(const rose_data *d, const char *utf8, int punct_level, itemvec *out);
+/* emoji mais longo que começa em c[i] (FE0F/FE0E no meio são ignorados):
+   devolve quantos caracteres consome (0 = nenhum) e o nome em *name */
+int emoji_match(const rose_data *d, const uint32_t *c, int n, int i, const char **name);
 void items_free(itemvec *v);
 
 /* ---- números ---- */

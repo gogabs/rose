@@ -899,6 +899,52 @@ static int parse_word(const rose_data *d, const uint32_t *c, int n, int i,
     return j;
 }
 
+/* ---- emojis (emoji.txt, do CLDR) ---- */
+
+int emoji_match(const rose_data *d, const uint32_t *c, int n, int i, const char **name)
+{
+    if (!d->nemo || i >= n) return 0;
+    /* chave sem seletores de variação, e onde cada caractere termina no texto */
+    uint32_t key[16];
+    int end[16], kl = 0;
+    for (int j = i; j < n && kl < 16; j++) {
+        if (c[j] == 0xFE0F || c[j] == 0xFE0E) { if (kl) end[kl - 1] = j + 1; continue; }
+        key[kl] = c[j];
+        end[kl] = j + 1;
+        kl++;
+    }
+    if (!kl) return 0;
+    /* primeira entrada que começa com key[0] (busca binária) */
+    int lo = 0, hi = d->nemo;
+    while (lo < hi) {
+        int m = (lo + hi) / 2;
+        if (d->emo[m].cp[0] < key[0]) lo = m + 1; else hi = m;
+    }
+    int best = 0;
+    for (int s = lo; s < d->nemo && d->emo[s].cp[0] == key[0]; s++) {
+        const emodef *e = &d->emo[s];
+        if (e->len > kl || e->len <= best) continue;
+        int ok = 1;
+        for (int k = 1; k < e->len; k++) if (e->cp[k] != key[k]) { ok = 0; break; }
+        if (ok) { best = e->len; *name = e->text; }
+    }
+    return best ? end[best - 1] - i : 0;
+}
+
+/* nome do emoji lido como texto comum: maiúsculas, siglas (EUA, OK, SOS) */
+static void emit_name(const rose_data *d, const char *name, itemvec *o)
+{
+    uint32_t *cc;
+    int m = (int)utf8_to_cps(name, strlen(name), &cc);
+    int pend = CUR_NONE;
+    nctx x = { 0, CTX_NONE };
+    for (int j = 0; j < m;) {
+        if (uc_isalpha(cc[j])) j = parse_word(d, cc, m, j, &pend, o, &x);
+        else j++;
+    }
+    free(cc);
+}
+
 /* ---- laço principal ---- */
 
 void normalize(const rose_data *d, const char *utf8, int level, itemvec *o)
@@ -944,6 +990,12 @@ void normalize(const rose_data *d, const char *utf8, int level, itemvec *o)
             continue;
         }
 
+        /* tecla com número (1️⃣, #️⃣) */
+        if (i + 1 < n && (c[i + 1] == 0xFE0F || c[i + 1] == 0x20E3) && (uc_isdigit(ch) || ch == '#' || ch == '*')) {
+            const char *en = NULL;
+            int el = emoji_match(d, c, n, i, &en);
+            if (el > 1) { if (level >= 1) emit_name(d, en, o); i += el; continue; }
+        }
         if (uc_isdigit(ch)) { i = parse_number(c, n, i, &pending, o, &ctx); continue; }
         if (uc_isalpha(ch)) { i = parse_word(d, c, n, i, &pending, o, &ctx); continue; }
 
@@ -988,6 +1040,17 @@ void normalize(const rose_data *d, const char *utf8, int level, itemvec *o)
             int ok = 1;
             for (int k = 0; k < sd->len; k++) if (c[i + k] != sd->cp[k]) { ok = 0; break; }
             if (ok) best = sd;
+        }
+        /* emoji: vale quando é mais longo que o símbolo (tom de pele, família,
+           bandeira); no empate fica o nome de symbols.txt ("joinha") */
+        if (ch >= 0x2000) {
+            const char *en = NULL;
+            int el = emoji_match(d, c, n, i, &en);
+            if (el > (best ? best->len : 0)) {
+                if (level >= 1) emit_name(d, en, o);
+                i += el;
+                continue;
+            }
         }
         if (best) {
             if (best->level <= level) emit_words(o, best->text);

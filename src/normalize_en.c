@@ -643,6 +643,19 @@ static int parse_word(const rose_data *d, const uint32_t *c, int n, int i, int *
 
 /* ---------------------------------------------------------------- laço */
 
+/* emoji name read as ordinary text: capitals, acronyms (ATM, OK, SOS) */
+static void emit_name(const rose_data *d, const char *name, itemvec *o)
+{
+    uint32_t *cc;
+    int m = (int)utf8_to_cps(name, strlen(name), &cc);
+    int cur = CUR_NONE;
+    for (int j = 0; j < m;) {
+        if (uc_isalpha(cc[j])) j = parse_word(d, cc, m, j, &cur, o);
+        else j++;
+    }
+    free(cc);
+}
+
 void normalize_en(const rose_data *d, const char *utf8, int level, itemvec *o)
 {
     uint32_t *c;
@@ -674,6 +687,12 @@ void normalize_en(const rose_data *d, const char *utf8, int level, itemvec *o)
             while (i < n && uc_isspace(c[i])) { if (c[i] == '\n') nl++; i++; }
             if (nl >= 2) emit_break(o, BRK_PARA);
             continue;
+        }
+        /* keycap (1️⃣, #️⃣) */
+        if (i + 1 < n && (c[i + 1] == 0xFE0F || c[i + 1] == 0x20E3) && (uc_isdigit(ch) || ch == '#' || ch == '*')) {
+            const char *en = NULL;
+            int el = emoji_match(d, c, n, i, &en);
+            if (el > 1) { if (level >= 1) emit_name(d, en, o); i += el; continue; }
         }
         if (uc_isdigit(ch)) { i = parse_number(c, n, i, &cur, o); continue; }
         if (uc_isalpha(ch)) { i = parse_word(d, c, n, i, &cur, o); continue; }
@@ -712,6 +731,16 @@ void normalize_en(const rose_data *d, const char *utf8, int level, itemvec *o)
             int ok = 1;
             for (int k = 0; k < sd->len; k++) if (c[i + k] != sd->cp[k]) { ok = 0; break; }
             if (ok) best = sd;
+        }
+        /* emoji: wins when longer than the symbol (skin tone, family, flag) */
+        if (ch >= 0x2000) {
+            const char *en = NULL;
+            int el = emoji_match(d, c, n, i, &en);
+            if (el > (best ? best->len : 0)) {
+                if (level >= 1) emit_name(d, en, o);
+                i += el;
+                continue;
+            }
         }
         if (best) {
             if (best->level <= level) emit_words(o, best->text);

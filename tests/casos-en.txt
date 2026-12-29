@@ -130,3 +130,10 @@ Read the file, then use it.
 # r americano
 The tree, a dream, pray, cry, red.
 Her mother left the water near the door.
+
+# emoji (CLDR table)
+thanks 👍🏽
+love it ❤️
+go 🇺🇸
+the 👨‍👩‍👧 is here
+press 1️⃣
