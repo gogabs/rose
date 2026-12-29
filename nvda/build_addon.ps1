@@ -11,13 +11,17 @@ Copy-Item -Recurse nvda\addon $stage
 $drv = Join-Path $stage 'synthDrivers\rose'
 Get-ChildItem $drv -Recurse -Include __pycache__ | Remove-Item -Recurse -Force
 
-$src = Get-ChildItem src\*.c | ForEach-Object { $_.FullName }
-$flags = @('-std=c99', '-O2', '-Wall', '-Wno-unused-parameter', '-Iinclude', '-shared', '-DROSE_BUILD_DLL')
-& zig cc -target x86_64-windows-gnu @flags @src -o (Join-Path $drv 'rose.dll')
-if ($LASTEXITCODE) { exit $LASTEXITCODE }
-& zig cc -target x86-windows-gnu @flags @src -o (Join-Path $drv 'rose32.dll')
-if ($LASTEXITCODE) { exit $LASTEXITCODE }
-Get-ChildItem $drv -Include *.pdb, *.lib, *.exp -Recurse | Remove-Item -Force
+function Invoke-Cargo {
+    # o cargo escreve o progresso no stderr: no PowerShell 5.1 com Stop isso vira exceção
+    $ErrorActionPreference = 'Continue'
+    & cargo @args 2>&1 | ForEach-Object { "$_" }
+    if ($LASTEXITCODE) { throw "cargo $($args -join ' ') falhou ($LASTEXITCODE)" }
+}
+# motor em Rust: x86_64 e i686 (rustup target add i686-pc-windows-msvc), CRT estática
+foreach ($t in @(@('x86_64-pc-windows-msvc', 'rose.dll'), @('i686-pc-windows-msvc', 'rose32.dll'))) {
+    Invoke-Cargo build --release -p rose --lib --target $t[0]
+    Copy-Item "target\$($t[0])\release\rose.dll" (Join-Path $drv $t[1])
+}
 
 New-Item -ItemType Directory -Force (Join-Path $drv 'data') | Out-Null
 foreach ($lang in 'pt-BR', 'en-US') {

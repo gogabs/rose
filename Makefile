@@ -1,7 +1,9 @@
+# Linux/macOS: compila o motor e a CLI com o cargo, o módulo do Speech
+# Dispatcher (C) ligado à biblioteca estática do motor, e instala.
+CARGO ?= cargo
 CC ?= cc
 CFLAGS ?= -std=c99 -O2 -Wall -Wextra -Wno-unused-parameter
-CFLAGS += -Iinclude
-SRC = $(wildcard src/*.c)
+REL = target/release
 
 PREFIX ?= /usr/local
 DATADIR ?= $(PREFIX)/share/rose/pt-BR
@@ -13,17 +15,22 @@ SPD_CONFDIR ?= /etc/speech-dispatcher/modules
 
 all: build/rose build/librose.so build/sd_rose
 
-build/rose: $(SRC) cli/rose_cli.c src/internal.h include/rose.h
-	@mkdir -p build
-	$(CC) $(CFLAGS) $(SRC) cli/rose_cli.c -o $@ -lm
+cargo:
+	$(CARGO) build --release -p rose -p rose-cli
 
-build/librose.so: $(SRC) src/internal.h include/rose.h
-	@mkdir -p build
-	$(CC) $(CFLAGS) -fPIC -shared $(SRC) -o $@ -lm
+$(REL)/rose $(REL)/librose.so $(REL)/librose.a: cargo
 
-build/sd_rose: $(SRC) speechd/sd_rose.c src/internal.h include/rose.h
+build/rose: $(REL)/rose
 	@mkdir -p build
-	$(CC) $(CFLAGS) -DROSE_DATADIR='"$(DATADIR)"' $(SRC) speechd/sd_rose.c -o $@ -lm -lpthread
+	cp $< $@
+
+build/librose.so: $(REL)/librose.so
+	@mkdir -p build
+	cp $< $@
+
+build/sd_rose: speechd/sd_rose.c include/rose.h $(REL)/librose.a
+	@mkdir -p build
+	$(CC) $(CFLAGS) -Iinclude -DROSE_DATADIR='"$(DATADIR)"' speechd/sd_rose.c $(REL)/librose.a -o $@ -lpthread -ldl -lm
 
 install: all
 	install -d $(DESTDIR)$(PREFIX)/bin $(DESTDIR)$(DATADIR)/voices $(DESTDIR)$(SPD_MODDIR) $(DESTDIR)$(SPD_CONFDIR)
@@ -41,5 +48,6 @@ test-speechd: build/sd_rose
 
 clean:
 	rm -rf build
+	$(CARGO) clean
 
-.PHONY: all install test-speechd clean
+.PHONY: all cargo install test-speechd clean

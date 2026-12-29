@@ -1,6 +1,6 @@
 # Abreviações do inglês: forma (minúscula, com o ponto quando houver)  leitura
 # Sem ponto, só formas que nunca são palavras. "st." e "no." têm regra própria
-# (saint/street; number só antes de número), em src/normalize_en.c.
+# (saint/street; number só antes de número), em engine/src/normalize_en.rs.
 mr.	mister
 mrs.	missus
 ms.	miz

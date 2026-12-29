@@ -2,14 +2,22 @@
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot)
 $ver = (Select-String nvda\addon\manifest.ini -Pattern '^version\s*=\s*(.+)$').Matches[0].Groups[1].Value.Trim()
-$src = Get-ChildItem src\*.c | ForEach-Object { $_.FullName }
 $out = 'build\sapi'
 if (Test-Path $out) { Remove-Item -Recurse -Force $out }
-foreach ($t in @(@('x86_64-windows-gnu', 'x64'), @('x86-windows-gnu', 'x86'))) {
+
+function Invoke-Cargo {
+    # o cargo escreve o progresso no stderr: no PowerShell 5.1 com Stop isso vira exceção
+    $ErrorActionPreference = 'Continue'
+    & cargo @args 2>&1 | ForEach-Object { "$_" }
+    if ($LASTEXITCODE) { throw "cargo $($args -join ' ') falhou ($LASTEXITCODE)" }
+}
+
+# crate sapi/: rose_sapi.c (servidor COM) + motor em Rust numa DLL só, CRT estática.
+# Precisa do Visual Studio Build Tools (cl.exe) e: rustup target add i686-pc-windows-msvc
+foreach ($t in @(@('x86_64-pc-windows-msvc', 'x64'), @('i686-pc-windows-msvc', 'x86'))) {
     New-Item -ItemType Directory -Force "$out\$($t[1])" | Out-Null
-    & zig cc -target $t[0] -std=c99 -O2 -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Iinclude -shared @src sapi\rose_sapi.c sapi\rose_sapi.def -o "$out\$($t[1])\rose_sapi.dll" -lole32 -ladvapi32 -luuid
-    if ($LASTEXITCODE) { exit $LASTEXITCODE }
-    Remove-Item "$out\$($t[1])\*" -Include *.lib, *.pdb -ErrorAction SilentlyContinue
+    Invoke-Cargo build --release -p rose-sapi --target $t[0]
+    Copy-Item "target\$($t[0])\release\rose_sapi.dll" "$out\$($t[1])\"
 }
 # dados públicos (sem os pulsos tirados de gravações, que ficam só na máquina)
 foreach ($lang in 'pt-BR', 'en-US') {

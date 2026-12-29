@@ -1,25 +1,23 @@
-# Compila o Rose com zig cc (ou outro compilador C via $env:CC).
+# Compila o Rose com o cargo (Rust).
 #   .\build.ps1          -> build\rose.exe e build\rose.dll
+#   .\build.ps1 -Debug   -> sem otimização
 param([switch]$Debug)
 
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 New-Item -ItemType Directory -Force build | Out-Null
 
-$cc = if ($env:CC) { $env:CC } else { 'zig cc' }
-$opt = if ($Debug) { '-O0', '-g' } else { '-O2' }
-$src = Get-ChildItem src\*.c | ForEach-Object { $_.FullName }
-$flags = @('-std=c99', '-Wall', '-Wextra', '-Wno-unused-parameter', '-Iinclude') + $opt
+function Invoke-Cargo {
+    # o cargo escreve o progresso no stderr: no PowerShell 5.1 com Stop isso vira exceção
+    $ErrorActionPreference = 'Continue'
+    & cargo @args 2>&1 | ForEach-Object { "$_" }
+    if ($LASTEXITCODE) { throw "cargo $($args -join ' ') falhou ($LASTEXITCODE)" }
+}
 
-$ccParts = $cc -split ' '
-$exe = $ccParts[0]
-$pre = @($ccParts | Select-Object -Skip 1)
+$prof = if ($Debug) { 'debug' } else { 'release' }
+$cargoArgs = @('build', '-p', 'rose', '-p', 'rose-cli')
+if (-not $Debug) { $cargoArgs += '--release' }
+Invoke-Cargo @cargoArgs
 
-& $exe @pre @flags @src cli\rose_cli.c -o build\rose.exe -lshell32 -lwinmm
-if ($LASTEXITCODE) { exit $LASTEXITCODE }
-
-& $exe @pre @flags -shared -DROSE_BUILD_DLL @src -o build\rose.dll
-if ($LASTEXITCODE) { exit $LASTEXITCODE }
-
+Copy-Item "target\$prof\rose.exe", "target\$prof\rose.dll" build\
 Write-Host 'ok: build\rose.exe, build\rose.dll'
-

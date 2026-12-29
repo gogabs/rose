@@ -14,13 +14,28 @@ Estado atual:
 
 ## Compilar
 
-Windows (com [zig](https://ziglang.org) no PATH):
+O motor é escrito em Rust (sem dependências além do crate `libm`). Precisa do
+[Rust](https://rustup.rs) estável e, no Windows, do Visual Studio Build Tools (C++), que o
+Rust usa para ligar.
+
+Windows:
 
 ```powershell
-.\build.ps1
+.\build.ps1                 # -> build\rose.exe e build\rose.dll
 ```
 
-Linux/macOS: `make`. Núcleo em C99 sem dependências.
+Linux/macOS: `make` (ou `cargo build --release`: `target/release/rose` e `librose.so`).
+
+O workspace tem o crate `rose` (motor; gera `rose.dll`/`librose.so` com a API C de
+[include/rose.h](include/rose.h) e a biblioteca estática `rose.lib`/`librose.a`), o
+`rose-cli` (programa `rose`) e o `rose-sapi`. Os adaptadores continuam em C e ligam a
+biblioteca do motor. Alvos extras, conforme o que for compilar:
+
+```powershell
+rustup target add i686-pc-windows-msvc                       # NVDA 32 bits e SAPI 32 bits
+rustup target add x86_64-unknown-linux-gnu                   # speechd\build_linux.ps1 (com zig no PATH)
+rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android   # APK
+```
 
 ## Usar
 
@@ -75,7 +90,7 @@ Teste de inteligibilidade: `python tools\intelligibility_en.py` gera
 e recebe a porcentagem de palavras certas por voz. `python tools\ab_en_features.py` gera
 `build\comparacao-sotaque-en.html`, comparação cega de cada traço do sotaque americano ligado e
 desligado (b/d/g sem voz, vogais que deslizam, r, finais, entonação); na linha de comando,
-`ROSE_EN_OFF=1,10` desliga traços (números de `EN_*` em `src/internal.h`).
+`ROSE_EN_OFF=1,10` desliga traços (números de `EN_*` em `engine/src/data.rs`).
 
 ## NVDA
 
@@ -116,6 +131,8 @@ make && sudo make install   # rose, dados em /usr/local/share/rose, módulo sd_r
 make test-speechd           # testa o protocolo sem o Speech Dispatcher
 ```
 
+Do Windows, `.\speechd\build_linux.ps1` gera `build\linux\sd_rose` para Linux x86_64 (glibc 2.17 ou mais nova).
+
 O `make install` põe `sd_rose` na pasta de módulos do Speech Dispatcher (pelo `pkg-config`) e
 `rose.conf` em `/etc/speech-dispatcher/modules`. Se o seu `speechd.conf` lista os módulos à
 mão, acrescente `AddModule "rose" "sd_rose" "rose.conf"`. Depois: `spd-say -o rose "Olá"`, ou
@@ -132,7 +149,7 @@ português e em inglês (en-US); o idioma vem de cada pedido, então o TalkBack 
 textos marcados como inglês. O app tem a voz padrão, um ajuste extra de velocidade, a
 entonação e um campo de teste.
 
-Para gerar sem Gradle (motor pelo NDK, Java pelo javac/d8):
+Para gerar sem Gradle (motor pelo cargo, JNI pelo clang do NDK, Java pelo javac/d8):
 
 ```
 $env:ANDROID_HOME = 'C:\caminho\do\sdk'   # com platforms;android-35, build-tools e ndk
@@ -181,7 +198,7 @@ recompilar; uma voz nova é só um par de arquivos. Para ver o que mudou:
 python tools\spectrogram.py t.wav t.png t.pho   # espectrograma + nível de cada fonema
 ```
 
-A fonte glotal, os ganhos e as transições ficam em [src/klatt.c](src/klatt.c).
+A fonte glotal, os ganhos e as transições ficam em [engine/src/klatt.rs](engine/src/klatt.rs).
 
 Chaves extras do perfil: `rd` (qualidade da fonte LF; 0 = fonte antiga), `f3ref`
 (F4/F5 acompanham o F3 a partir daqui), `tempo` (ritmo próprio da voz, multiplica a
@@ -214,10 +231,10 @@ gravação varia ao longo da frase.
 
 ### Outros alfabetos
 
-[src/translit.c](src/translit.c) translitera grego e cirílico para uma grafia que as regras
+[engine/src/translit.rs](engine/src/translit.rs) translitera grego e cirílico para uma grafia que as regras
 do português leem bem (Москва → Moskva, Ελλάδα → Elláda). Alfabetos sem transliteração são
 anunciados ("texto em árabe") em vez de ficarem em silêncio. Letras latinas de outras línguas
-(ñ, ß, ø, ł, š, č...) são convertidas em [src/g2p.c](src/g2p.c).
+(ñ, ß, ø, ł, š, č...) são convertidas em [engine/src/g2p.rs](engine/src/g2p.rs).
 
 ### E/O abertos e fechados
 
@@ -243,11 +260,13 @@ Se a voz usar nomes de fonemas diferentes, ajuste `data/voices/mbrola-br.map` e 
 
 | caminho | o que é |
 |---|---|
-| `src/normalize.c` | números, datas, horas, moeda, %, ordinais, siglas, abreviações, símbolos |
-| `src/g2p.c` | regras de pronúncia do pt-BR: sílabas, tônica, ditongos, nasais, alofones |
-| `src/prosody.c` | duração e entonação (declarativa, pergunta sim/não e com palavra interrogativa, exclamação, listas, grupos em frases longas) |
-| `src/klatt.c` | regras de transição e sintetizador de formantes |
-| `src/normalize_en.c`, `src/g2p_en.c`, `src/prosody_en.c` | o mesmo para o inglês |
+| `engine/src/engine.rs`, `engine/src/ffi.rs` | o motor (texto -> áudio) e a API C de `include/rose.h` |
+| `cli/` | o programa `rose` |
+| `engine/src/normalize.rs` | números, datas, horas, moeda, %, ordinais, siglas, abreviações, símbolos |
+| `engine/src/g2p.rs` | regras de pronúncia do pt-BR: sílabas, tônica, ditongos, nasais, alofones |
+| `engine/src/prosody.rs` | duração e entonação (declarativa, pergunta sim/não e com palavra interrogativa, exclamação, listas, grupos em frases longas) |
+| `engine/src/klatt.rs` | regras de transição e sintetizador de formantes |
+| `engine/src/normalize_en.rs`, `engine/src/g2p_en.rs`, `engine/src/prosody_en.rs` | o mesmo para o inglês |
 | `data/en-US/` | dados do inglês: CMUdict, léxico, formas átonas, abreviações, símbolos, formantes, vozes |
 | `data/pt-BR/klatt.txt` | alvos de formantes e amplitudes de cada fonema |
 | `data/pt-BR/symbols.txt` | **tabela de símbolos editável**, com níveis de pontuação do NVDA |
@@ -255,6 +274,7 @@ Se a voz usar nomes de fonemas diferentes, ajuste `data/voices/mbrola-br.map` e 
 | `data/pt-BR/abbrev.txt` | abreviações e siglas lidas como palavra (USP, ONG) |
 | `data/pt-BR/homografos.txt` | vogal tônica de verbo x nome (eu gosto / o gosto) |
 | `nvda/` | driver do NVDA e script do complemento |
+| `sapi/`, `speechd/`, `android/` | adaptadores (C) para SAPI 5, Speech Dispatcher e Android |
 | `tests/` | bateria de regressão |
 | `data/pt-BR/phonemes.txt` | inventário de fonemas e durações |
 | `tools/gen_corpus.py` | gera o roteiro de gravação dos difones |

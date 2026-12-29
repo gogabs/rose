@@ -302,7 +302,7 @@ def main():
     rat[2] = min(rat[2], 1.05)
 
     # loci medidos: no sintetizador o começo da vogal fica em L + 0,35 (V - L)
-    # (src/klatt.c, onset()); então L = (começo - 0,35 meio) / 0,65, mediana
+    # (engine/src/klatt.rs, onset()); então L = (começo - 0,35 meio) / 0,65, mediana
     # das 7 vogais. Vale para p (lábios) e t (alvéolos); k tem regra própria.
     LAB = ("p", "b", "m", "f", "v")
     ALV = ("t", "d", "n", "s", "z", "l", "r", "tS", "dZ")
@@ -355,7 +355,7 @@ def main():
     # ritmo: quanto a síntese (voz de base, 100%) é mais lenta que a gravação
     tempo = max(0.8, min(1.3, st.median(tempos))) if tempos else 1.0
     # microentonação: tom no começo da tônica depois de p/t/k x meio dela;
-    # o modelo usa +5% (src/klatt.c)
+    # o modelo usa +5% (engine/src/klatt.rs)
     jumps = []
     for k in range(1, 22):
         f0 = files[k][2]

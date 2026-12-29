@@ -33,6 +33,13 @@ jobs:
         with:
           version: 0.17.1
 
+      # motor em Rust; zig só liga o módulo do Speech Dispatcher para Linux
+      - name: Rust
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup target add i686-pc-windows-msvc x86_64-unknown-linux-gnu aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -59,6 +66,9 @@ jobs:
           .\nvda\build_addon.ps1
           .\sapi\build_sapi.ps1
 
+      - name: Speech Dispatcher (Linux)
+        run: .\speechd\build_linux.ps1
+
       - name: Android
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
@@ -83,6 +93,7 @@ jobs:
             build/*.nvda-addon
             build/rose-sapi-*.zip
             build/*.apk
+            build/linux/sd_rose
 
       - name: Publicar release
         if: github.ref_type == 'tag'

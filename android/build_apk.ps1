@@ -39,15 +39,20 @@ function Invoke-Tool($exe) {
 }
 
 # ---- motor nativo ----
+# motor em Rust (biblioteca estática, rustup target add <alvo>) + JNI em C, ligados pelo clang do NDK
 $triples = @{ 'arm64-v8a' = 'aarch64-linux-android'; 'armeabi-v7a' = 'armv7a-linux-androideabi';
               'x86_64' = 'x86_64-linux-android'; 'x86' = 'i686-linux-android' }
-$src = @(Get-ChildItem src\*.c | ForEach-Object FullName) + (Resolve-Path android\jni\rose_jni.c).Path
+$rustTargets = @{ 'arm64-v8a' = 'aarch64-linux-android'; 'armeabi-v7a' = 'armv7-linux-androideabi';
+                  'x86_64' = 'x86_64-linux-android'; 'x86' = 'i686-linux-android' }
+$jni = (Resolve-Path android\jni\rose_jni.c).Path
 foreach ($abi in $Abis) {
     New-Item -ItemType Directory -Force "$out\lib\$abi" | Out-Null
+    $rt = $rustTargets[$abi]
+    Invoke-Tool cargo rustc --release -p rose --lib --crate-type staticlib --target $rt
     $clang = Join-Path $tc "$($triples[$abi])21-clang.cmd"
     Invoke-Tool $clang -std=c99 -O2 -fPIC -shared -Iinclude -Wall -Wno-unused-parameter `
-        @src -o "$out\lib\$abi\librose.so" -lm -llog `
-        '-Wl,-z,max-page-size=16384' '-Wl,--build-id=sha1' -s
+        $jni "target\$rt\release\librose.a" -o "$out\lib\$abi\librose.so" -llog -ldl -lm `
+        '-Wl,--gc-sections' '-Wl,--exclude-libs,ALL' '-Wl,-z,max-page-size=16384' '-Wl,--build-id=sha1' -s
     Write-Host "ok: lib/$abi/librose.so"
 }
 

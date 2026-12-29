@@ -1,7 +1,7 @@
-[workspace]
+﻿[workspace]
 resolver = "2"
-members = ["engine", "cli"]
-# sapi (Windows) e speechd (Linux) só fazem sentido no seu sistema: compile com -p
+members = ["engine", "cli", "sapi"]
+# sapi só faz sentido no Windows: compile com -p rose-sapi
 default-members = ["engine", "cli"]
 
 [workspace.package]

@@ -2,7 +2,7 @@
 
     python tools/ab_en_features.py [--vozes ambar,jade] [--tracos 3,4,10+11] [saida.html]
 
-Para cada traço (EN_* em src/internal.h) a mesma frase sai duas vezes: com
+Para cada traço (EN_* em engine/src/data.rs) a mesma frase sai duas vezes: com
 tudo ligado e com só aquele traço desligado (ROSE_EN_OFF), em ordem sorteada
 como X e Y. Você escolhe a que soa mais americana; no fim a página diz, para
 cada traço, quantas vezes a versão com ele ganhou.
