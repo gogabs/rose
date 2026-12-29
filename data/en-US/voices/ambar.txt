@@ -5,8 +5,8 @@ klatt     klatt.txt
 pitch     110      # F0 de base (Hz)
 range     1.0      # faixa de entonação
 oq        0.58     # fração aberta do ciclo glotal
-tilt      0.0
-rd        0.70     # fonte LF: 0,3 tensa .. 2,7 soprosa (0 = fonte antiga)
+tilt      0.2      # menos agudo na fonte: voz mais macia, grave mais presente
+rd        0.95     # fonte LF: 0,3 tensa .. 2,7 soprosa (0 = fonte antiga)
 breath    0        # sopro misturado à voz (dB)
 flutter   0.006    # oscilação lenta do tom
 rough     0        # sem jitter/shimmer: voz lisa (com eles soava envelhecida)
