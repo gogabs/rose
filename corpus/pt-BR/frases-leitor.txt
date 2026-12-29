@@ -1,0 +1,126 @@
+# O que um leitor de tela mais fala: interface, computador, celular, internet.
+# Números, datas e valores vêm escritos por extenso, para não haver dúvida de como ler.
+# Texto original do projeto Rose, domínio público (CC0).
+Botão Enviar.
+Botão Cancelar, desabilitado.
+Caixa de seleção Lembrar senha, não marcada.
+Caixa de seleção Aceito os termos, marcada.
+Campo de edição Nome de usuário.
+Campo de edição Senha, protegido.
+Link Esqueci minha senha.
+Menu Arquivo, submenu.
+Abrir, Salvar, Salvar como, Imprimir, Sair.
+Botão de opção Masculino, um de três.
+Lista suspensa País, Brasil.
+Guia Configurações, selecionada.
+Caixa de diálogo Deseja salvar as alterações?
+Barra de progresso, cinquenta por cento.
+Título nível dois, Notícias de hoje.
+Tabela com quatro colunas e doze linhas.
+Linha três, coluna dois, valor total.
+Fim da lista.
+Lista com sete itens.
+Imagem sem descrição.
+Gráfico, vendas por mês.
+Área de trabalho.
+Lixeira, vazia.
+Barra de tarefas.
+Bandeja do sistema, rede conectada.
+Volume no máximo.
+Bateria em quinze por cento, conecte o carregador.
+Você tem três notificações novas.
+Mensagem nova de Carolina.
+Chamada perdida de Ricardo.
+Arquivo baixado com sucesso.
+Falha ao conectar ao servidor.
+A senha precisa ter pelo menos oito caracteres.
+Digite o código enviado por mensagem.
+Sua sessão expirou, entre novamente.
+Atualização disponível, deseja instalar agora?
+Reiniciando o computador.
+Copiado para a área de transferência.
+Colar, recortar, desfazer, refazer.
+Selecionar tudo.
+Pressione Enter para continuar.
+Pressione Control mais Alt mais Delete.
+Tecla Shift, tecla Tab, tecla Espaço.
+Seta para cima, seta para baixo.
+Página inicial, fim, página anterior, próxima página.
+Pesquisar na web.
+Nenhum resultado encontrado.
+Carregando, aguarde.
+Documento sem título, editor de texto.
+Planilha de gastos do mês.
+Pasta Documentos, vinte e três itens.
+Arrastar e soltar.
+Configurações de acessibilidade.
+Leitor de tela ativado.
+Velocidade da fala aumentada.
+Modo avião ativado.
+Bluetooth desligado.
+Wi-Fi conectado à rede de casa.
+Tela bloqueada.
+Desbloquear com a impressão digital.
+Toque duas vezes para ativar.
+Deslize para a direita para o próximo item.
+Câmera, galeria, contatos, mensagens.
+Agenda, lembrete às três da tarde.
+Alarme definido para as seis e meia.
+Previsão do tempo, máxima de vinte e oito graus.
+Saldo disponível, mil duzentos e quarenta reais.
+Pagamento aprovado.
+Pedido número quatro mil e dezoito a caminho.
+Seu e-mail foi enviado.
+Caixa de entrada, dezessete mensagens não lidas.
+Responder a todos, encaminhar, excluir.
+Anexo, relatório final em pdf.
+O site não está respondendo.
+Erro quatrocentos e quatro, página não encontrada.
+Fazer o download do aplicativo.
+Instalar, abrir, desinstalar.
+Entrar com a conta do Google.
+Compartilhar o link no grupo da família.
+Vídeo em pausa, dois minutos e dez segundos.
+Reproduzir, pausar, avançar, voltar.
+Legenda em português.
+Ligação encerrada, duração de quatro minutos.
+Conexão lenta, tentando novamente.
+Uso do processador em noventa por cento.
+Memória quase cheia.
+Backup concluído ontem às vinte e duas horas.
+Nova versão do sistema operacional.
+Privacidade e segurança.
+Permitir que o aplicativo acesse o microfone?
+Hoje é segunda-feira, doze de março.
+Agora são nove e quinze da manhã.
+São quatro e meia da tarde.
+O evento será no dia primeiro de dezembro.
+Nasci em mil novecentos e noventa e dois.
+Estamos em dois mil e vinte e seis.
+O pão custa oitenta centavos.
+A conta deu cento e trinta e sete reais e cinquenta centavos.
+O telefone é nove, nove, oito, sete, seis, cinco, quatro, três.
+O apartamento fica no décimo quarto andar.
+Ele chegou em segundo lugar na corrida.
+Faltam três dias para o feriado.
+A distância é de duzentos e cinquenta quilômetros.
+A temperatura caiu para cinco graus negativos.
+Metade da turma faltou à aula.
+Um terço do bolo já foi comido.
+Mais de um milhão de pessoas assistiram ao jogo.
+Zero, um, dois, três, quatro, cinco, seis, sete, oito, nove, dez.
+Onze, doze, treze, quatorze, quinze, dezesseis, dezessete, dezoito, dezenove, vinte.
+Trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa, cem.
+Duzentos, trezentos, quatrocentos, quinhentos, seiscentos.
+Setecentos, oitocentos, novecentos, mil.
+O capítulo sete começa na página cento e doze.
+A senha tem a letra a minúscula e o número cinco.
+A, bê, cê, dê, é, efe, gê, agá, i, jota, cá, ele, eme.
+Ene, ó, pê, quê, erre, esse, tê, u, vê, dáblio, xis, ípsilon, zê.
+Arroba, ponto com, ponto br.
+Barra, hífen, sublinhado, asterisco.
+Abre parênteses, fecha parênteses.
+Aspas, vírgula, ponto e vírgula, dois-pontos.
+Ponto de exclamação, ponto de interrogação.
+O jogo terminou empatado em dois a dois.
+A loja fica na rua Sete de Setembro, número oitocentos.

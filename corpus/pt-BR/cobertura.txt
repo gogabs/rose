@@ -1,0 +1,16 @@
+frases: 489, fala estimada 21 min
+logatomas: 391, fala estimada 9 min
+difones possíveis (frases + logatomas): 811
+cobertos pelas frases: 741 (91%)
+trifones nas frases: 4314
+
+cobertura das frases na ordem do roteiro (difones):
+  primeiras 50: 591 (73%)
+  primeiras 100: 691 (85%)
+  primeiras 200: 739 (91%)
+  primeiras 300: 741 (91%)
+  primeiras 400: 741 (91%)
+  primeiras 489: 741 (91%)
+
+difones que só os logatomas cobrem (70):
+  E-z J-i J-i~ J-o~ L-E L-e~ L-i~ L-o~ L-u~ O-S O-z R-Z R-e~ R-l R-o~ R-u~ S-E S-e~ S-i~ S-o~ S-u~ Z-i~ Z-o~ Z-u~ a-6 a-E a-o~ a-u~ a~-R a~-l a~-v b-u~ d-u~ e-i e~-S e~-l e~-z f-a~ g-E i-E i-O i-e i-i~ i~-R i~-S i~-Z i~-l j-l k-u~ o-i o~-R o~-S o~-l o~-v p-u~ t-u~ u-O u-u~ u~-R u~-S u~-Z u~-f u~-l u~-v u~-z v-o~ v-u~ w-Z z-Z z-z
