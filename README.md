@@ -172,8 +172,8 @@ complemento do NVDA, o pacote SAPI 5 e o APK assinado com a chave de release (se
 `ANDROID_KEYSTORE_B64` e `ANDROID_KEYSTORE_PASS`). A versão do APK vem do mesmo arquivo; o script do APK falha se faltar algum dado no pacote. Rodando o workflow à mão (Actions > release > Run workflow) ele só compila, testa e guarda os pacotes como artefato.
 
 ```
-git tag v0.10.0
-git push origin v0.10.0
+git tag v0.11.0
+git push origin v0.11.0
 ```
 
 ## Testes
