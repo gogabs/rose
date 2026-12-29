@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["engine", "cli"]
+# sapi (Windows) e speechd (Linux) só fazem sentido no seu sistema: compile com -p
+default-members = ["engine", "cli"]
+
+[workspace.package]
+version = "0.10.0"
+edition = "2021"
+repository = "https://github.com/gogabs/rose"
+
+[profile.release]
+opt-level = 3
+panic = "abort"
+codegen-units = 1
+lto = true
+debug = false
+
+[profile.dev]
+panic = "abort"

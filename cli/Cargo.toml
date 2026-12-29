@@ -1,0 +1,13 @@
+[package]
+name = "rose-cli"
+description = "rose: texto -> fala (WAV), .pho do MBROLA ou fonemas por palavra"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "rose"
+path = "src/main.rs"
+
+[dependencies]
+rose = { path = "../engine" }

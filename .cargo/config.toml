@@ -1,0 +1,10 @@
+# Windows: CRT estática, para a rose.dll (NVDA, SAPI) não depender do
+# vcruntime140.dll instalado na máquina.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.i686-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

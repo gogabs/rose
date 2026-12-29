@@ -1,0 +1,22 @@
+[package]
+name = "rose"
+description = "Rose (Really Open Speech Engine): síntese de voz por formantes para português do Brasil e inglês americano"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+
+[lib]
+name = "rose"
+path = "src/lib.rs"
+# rlib: CLI e adaptadores em Rust; cdylib: rose.dll / librose.so (NVDA, ctypes);
+# staticlib: rose.lib / librose.a (SAPI, Android JNI, Speech Dispatcher)
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[dependencies]
+# porte da libm do musl: as mesmas exp/sin/cos/log2/log10f que o zig cc usava
+# na build em C, e iguais em todas as plataformas
+libm = "=0.2.16"
+
+[lints.rust]
+# o link.exe avisa "Criando biblioteca ..." a cada build da DLL
+linker_messages = "allow"
