@@ -128,11 +128,6 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                         else if (c->cls == PC_FRICATIVE || c->cls == PC_AFFRICATE) f = c->voiced ? 1.2 : 0.8;
                         else if (c->cls == PC_NASAL) f = 0.85;
                     } else if (word_final_syl && (q >= n || pv->v[q].wstart)) f = 1.2;   /* sílaba aberta no fim */
-                    /* vogal + nasal + surda na palavra (tent, camp, since): vogal mais curta */
-                    if (EN_ON(d, EN_NTCLUS) && c && c->cls == PC_NASAL && q + 1 < n && !pv->v[q + 1].wstart &&
-                        ph[q + 1] && !ph[q + 1]->voiced &&
-                        (ph[q + 1]->cls == PC_STOP || ph[q + 1]->cls == PC_FRICATIVE || ph[q + 1]->cls == PC_AFFRICATE))
-                        f *= 0.85;
                     if (!in_final_syl) f = 1 + (f - 1) * 0.5;
                     else if (fin) f = 1 + (f - 1) * 0.4;
                     pc *= f;
@@ -155,10 +150,6 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                 if (cn && cp) pc *= 0.5;
                 else if (cn || cp) pc *= 0.7;
                 if (in_final_syl && (p->cls == PC_NASAL || p->cls == PC_LIQUID)) pc *= EN_ON(d, EN_FINLEN) ? 1.05 : 1.4;
-                /* nasal antes de surda na mesma palavra (tent, camp): curta */
-                if (EN_ON(d, EN_NTCLUS) && p->cls == PC_NASAL && nx && !nx->voiced && !(i + 1 < n && pv->v[i + 1].wstart) &&
-                    (nx->cls == PC_STOP || nx->cls == PC_FRICATIVE || nx->cls == PC_AFFRICATE))
-                    pc *= 0.7;
                 if (!wcont[i]) pc *= 0.9;
             }
             double x = (inh - mn) * pc + mn;

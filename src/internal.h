@@ -84,11 +84,10 @@ enum { EN_DEVOICE = 1, EN_GLIDE = 2, EN_RHOTIC = 3, EN_FINALS = 4, EN_INTON = 5,
        EN_RSOFT = 11,     /* r de começo de sílaba e "er" mais sutis (red, her) */
        EN_TUNE = 12,      /* melodia americana: chapéu sem vales, pico no nuclear, L* H-H%, fall-rise */
        /* ideias tiradas do funcionamento do eSpeak (sem código nem dados dele) */
-       EN_RVOWEL = 13,    /* r de saída com cor da vogal: here/where na frente, car/door atrás */
        EN_HEADSTEP = 14,  /* átonas entre acentos um pouco abaixo do acento anterior, em vez do chapéu reto */
-       EN_FINLAX = 15,    /* fim de frase alonga mais as vogais curtas (bit, bet, but) que as longas */
-       EN_NTCLUS = 16 };  /* vogal e nasal mais curtas antes de surda (tent, camp, since) */
-/* 6 (r final mais forte) e 8 (r inicial mais grave) foram testados e descartados */
+       EN_FINLAX = 15 };  /* fim de frase alonga mais as vogais curtas (bit, bet, but) que as longas */
+/* testados e descartados: 6 (r final mais forte), 8 (r inicial mais grave),
+   13 (r com a cor da vogal), 16 (vogal e nasal curtas antes de surda) */
 #define EN_ON(d, k) ((d)->lang == LANG_EN && (((d)->en_feat >> (k)) & 1u))
 
 typedef struct {
