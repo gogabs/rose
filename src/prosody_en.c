@@ -182,6 +182,30 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
             dur[i] = x;
         }
 
+        /* modelos do Flite (flite_en.c): duração por som e F0 por sílaba,
+           treinados em fala americana gravada */
+        int fldur = EN_ON(d, EN_FLDUR) && d->fl, flf0 = EN_ON(d, EN_FLF0) && d->fl;
+        int *fnp = NULL;
+        float (*fpos)[3] = NULL, (*fhz)[3] = NULL;
+        if (fldur || flf0) {
+            double *fdur = calloc((size_t)n, sizeof *fdur);
+            fnp = calloc((size_t)n, sizeof *fnp);
+            fpos = calloc((size_t)n, sizeof *fpos);
+            fhz = calloc((size_t)n, sizeof *fhz);
+            flite_phrase(d->fl, pv, brk, brk == BRK_QUESTION && !wh, B, B * 0.16 * rg, fdur, fnp, fpos, fhz);
+            for (int i = 0; fldur && i < n; i++) {
+                if (!strcmp(pv->v[i].s, "4")) continue;   /* t batido: o Flite não tem; fica o do Rose */
+                if (fdur[i] < -1 && i + 1 < n) {          /* ditongo: total do par, dividido como o Rose dividia */
+                    double tot = -fdur[i] / rate, a = dur[i] / (dur[i] + dur[i + 1]);
+                    dur[i] = tot * a;
+                    dur[i + 1] = tot * (1 - a);
+                    i++;
+                } else if (fdur[i] > 0) dur[i] = fdur[i] / rate;
+                if (dur[i] < 12) dur[i] = 12;
+            }
+            free(fdur);
+        }
+
         /* grupos de entonação: frase longa sem pontuação se divide antes de
            "and", "but", "because", "which"... (TAG_CUE), com 8+ sílabas antes
            e 5+ depois; o grupo que não é o último sobe de leve no fim */
@@ -245,6 +269,9 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
             if (last_st >= 0 && i > last_st && isvow(ph[i])) pidx[i] = npost++;
         }
 
+        /* ROSE_EN_TONE (só para a página de diagnóstico): 0 = tom reto, 2 = dobro */
+        const char *tk = getenv("ROSE_EN_TONE");
+        double tonek = tk && *tk ? atof(tk) : -1;
         double t = 0, lastpk = 0;
         int nacc = 0;
         for (int i = 0; i < n; i++) {
@@ -256,7 +283,9 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
             g.dur = dur[i];
             g.stress = pv->v[i].stress == 1;
             g.wstart = pv->v[i].wstart;
-            if (isvow(p)) {
+            if (flf0) {
+                for (int k = 0; k < fnp[i]; k++) pt(&g, fpos[i][k], fhz[i][k]);
+            } else if (isvow(p)) {
                 int G = grp[i];
                 double frac = gT[G] > 0 ? (t - g0[G] + dur[i] / 2) / gT[G] : 0.5;
                 double top = 1.06 - 0.03 * G;
@@ -355,10 +384,13 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                     pt(&g, 50, decl * RG(0.97));
                 }
             }
+            if (tonek >= 0)   /* diagnóstico: escala o desvio do tom (0 = tom reto) */
+                for (int k = 0; k < g.npt; k++) g.f0[k] = (float)(B + (g.f0[k] - B) * tonek);
             sv_push(out, &g);
             t += dur[i];
         }
         free(gst); free(g0); free(gT); free(grp); free(acc); free(fa); free(pidx);
+        free(fnp); free(fpos); free(fhz);
         free(ph); free(wbeg); free(wend); free(sylst); free(wsyl); free(wcont); free(dur);
     }
 

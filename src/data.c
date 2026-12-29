@@ -400,6 +400,8 @@ int data_load(rose_data *d, const char *dir, char *err, size_t errlen)
         load_dict(d, path);
         snprintf(path, sizeof path, "%s/fraco.txt", dir);
         load_kv(path, &d->weak, &d->nweak);
+        snprintf(path, sizeof path, "%s/flite.txt", dir);
+        d->fl = flite_load(path);
     }
 
     symvec sv = {0};
@@ -682,6 +684,8 @@ void data_free(rose_data *d)
     for (int i = 0; i < d->nsym; i++) free(d->sym[i].text);
     for (int i = 0; i < d->nemo; i++) free(d->emo[i].text);
     free(d->emo);
+    flite_free(d->fl);
+    d->fl = NULL;
     free(d->lex);
     for (int i = 0; i < d->nvq; i++) { free(d->vq[i].k); free(d->vq[i].v); }
     free(d->vq);

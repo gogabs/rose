@@ -53,6 +53,11 @@ português ganha o inglês junto (`rose_set_language(r, "en")` na API, `-L en` n
   [formas átonas](data/en-US/fraco.txt) das palavras gramaticais (a, the, of, to...). Palavra fora
   do dicionário: derivada de uma que está nele (-s, -ed, -ing, -er, -ly, un-, re-, compostas como
   *screenreader*) ou regras de letra para som (estilo NRL) com tônica por terminação.
+- **Ritmo e melodia treinados** (traços 17 e 18): os modelos de prosódia do inglês do
+  [Flite](https://github.com/festvox/flite) (CMU, licença estilo BSD), treinados pela Universidade de
+  Edimburgo no Boston University Radio Corpus: árvore de duração, acentos de tom, tons de fronteira
+  e F0 por sílaba. Só os dados vêm de lá (`data/en-US/flite.txt`, gerado por
+  `tools/import_flite.py`); o código que os usa é do Rose (`src/flite_en.c`).
 - **Emojis** nos dois idiomas: todos os do Unicode (uns 4.300, com tom de pele, famílias,
   profissões, bandeiras e teclas), pelos nomes oficiais do CLDR (`data/*/emoji.txt`, licença
   Unicode v3, gerado por `tools/gen_emoji.py`). Importa no Android, onde o leitor de tela manda

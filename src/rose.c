@@ -234,6 +234,10 @@ static void add_word(rose *f, phvec *ph, const char *w, const char *prev, int wi
     int en = f->d->lang == LANG_EN;
     const char *const *wh1 = en ? WH1_EN : WH1, *const *whp = en ? WH_PRE_EN : WH_PRE, *const *cues = en ? CUES_EN : CUES;
     g2p_word_ctx(f->d, w, prev, ph);
+    if (en && f->d->fl) {
+        int gp = flite_gpos(f->d->fl, w);
+        for (int i = st; i < ph->n; i++) ph->v[i].gp = (unsigned char)gp;
+    }
     if ((widx == 0 && in_words(wh1, w)) ||
         (widx == 1 && prev && in_words(whp, prev) && in_words(wh1, w)))
         tag_range(ph, st, ph->n, TAG_WH);

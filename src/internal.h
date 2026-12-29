@@ -85,7 +85,10 @@ enum { EN_DEVOICE = 1, EN_GLIDE = 2, EN_RHOTIC = 3, EN_FINALS = 4, EN_INTON = 5,
        EN_TUNE = 12,      /* melodia americana: chapéu sem vales, pico no nuclear, L* H-H%, fall-rise */
        /* ideias tiradas do funcionamento do eSpeak (sem código nem dados dele) */
        EN_HEADSTEP = 14,  /* átonas entre acentos um pouco abaixo do acento anterior, em vez do chapéu reto */
-       EN_FINLAX = 15 };  /* fim de frase alonga mais as vogais curtas (bit, bet, but) que as longas */
+       EN_FINLAX = 15,    /* fim de frase alonga mais as vogais curtas (bit, bet, but) que as longas */
+       /* modelos treinados em fala americana gravada (Flite/Festival, flite.txt) */
+       EN_FLDUR = 17,     /* duração de cada som pela árvore de duração */
+       EN_FLF0 = 18 };    /* acentos de tom, tons de fronteira e F0 por sílaba pelos modelos */
 /* testados e descartados: 6 (r final mais forte), 8 (r inicial mais grave),
    13 (r com a cor da vogal), 16 (vogal e nasal curtas antes de surda) */
 #define EN_ON(d, k) ((d)->lang == LANG_EN && (((d)->en_feat >> (k)) & 1u))
@@ -112,6 +115,7 @@ typedef struct {
     kv    *weak; int nweak;  /* inglês: fraco.txt, formas átonas de palavras gramaticais */
     symdef *sym; int nsym;
     emodef *emo; int nemo;
+    struct flite *fl;   /* inglês: modelos de prosódia do Flite (flite.txt), ou NULL */
 } rose_data;
 
 int         data_load(rose_data *d, const char *dir, char *err, size_t errlen);
@@ -126,6 +130,7 @@ typedef struct {
     unsigned char stress;  /* vogal tônica */
     unsigned char wstart;  /* primeiro fonema da palavra */
     unsigned char tag;     /* pistas para a entonação (TAG_*) */
+    unsigned char gp;      /* inglês: classe gramatical da palavra (flite.txt), 0 = conteúdo */
 } ph_t;
 
 /* palavra interrogativa (que, quem, onde...) no começo da frase */
@@ -153,6 +158,16 @@ void normalize(const rose_data *d, const char *utf8, int punct_level, itemvec *o
 /* emoji mais longo que começa em c[i] (FE0F/FE0E no meio são ignorados):
    devolve quantos caracteres consome (0 = nenhum) e o nome em *name */
 int emoji_match(const rose_data *d, const uint32_t *c, int n, int i, const char **name);
+
+/* ---- modelos do Flite (flite_en.c) ---- */
+struct flite *flite_load(const char *path);
+void flite_free(struct flite *f);
+int  flite_gpos(const struct flite *f, const char *word);   /* 0 = palavra de conteúdo */
+/* Para uma frase: dur[i] = duração em ms prevista para o fonema i (0 = sem
+   previsão: fica a do Rose); pos/hz: até 3 pontos de F0 por fonema, em fração
+   0..100 da duração e em unidades do modelo já mapeadas (média mean, desvio sd). */
+void flite_phrase(const struct flite *f, const phvec *pv, int brk, int ynq,
+                  double mean, double sd, double *dur, int *npt, float (*pos)[3], float (*hz)[3]);
 void items_free(itemvec *v);
 
 /* ---- números ---- */
