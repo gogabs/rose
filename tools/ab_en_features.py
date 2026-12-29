@@ -95,7 +95,13 @@ TRACOS = [
         "I can't believe the weather turned so cold this week.",
         "Could you water the plants in the garden for me?",
     ]),
-    ("1,2,3,4,5,7,9,10,11,12,14,15,17,18", "tudo ligado contra tudo desligado", [
+    ("19", "faixa de tom mais larga (a voz sobe e desce mais)", [
+        "My sister bought a beautiful red dress for the party.",
+        "Are you coming to the movies tonight?",
+        "When we got home, the lights were off.",
+        "I can't believe the weather turned so cold this week.",
+    ]),
+    ("1,2,3,4,5,7,9,10,11,12,14,15,17,18,19", "tudo ligado contra tudo desligado", [
         "I can't believe the weather turned so cold this week.",
         "Could you water the plants in the garden for me?",
     ]),

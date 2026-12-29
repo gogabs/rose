@@ -88,7 +88,8 @@ enum { EN_DEVOICE = 1, EN_GLIDE = 2, EN_RHOTIC = 3, EN_FINALS = 4, EN_INTON = 5,
        EN_FINLAX = 15,    /* fim de frase alonga mais as vogais curtas (bit, bet, but) que as longas */
        /* modelos treinados em fala americana gravada (Flite/Festival, flite.txt) */
        EN_FLDUR = 17,     /* duração de cada som pela árvore de duração */
-       EN_FLF0 = 18 };    /* acentos de tom, tons de fronteira e F0 por sílaba pelos modelos */
+       EN_FLF0 = 18,      /* acentos de tom, tons de fronteira e F0 por sílaba pelos modelos */
+       EN_WIDE = 19 };    /* faixa de tom mais larga: o diagnóstico preferiu o tom exagerado */
 /* testados e descartados: 6 (r final mais forte), 8 (r inicial mais grave),
    13 (r com a cor da vogal), 16 (vogal e nasal curtas antes de surda) */
 #define EN_ON(d, k) ((d)->lang == LANG_EN && (((d)->en_feat >> (k)) & 1u))

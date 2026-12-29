@@ -272,6 +272,8 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
         /* ROSE_EN_TONE (só para a página de diagnóstico): 0 = tom reto, 2 = dobro */
         const char *tk = getenv("ROSE_EN_TONE");
         double tonek = tk && *tk ? atof(tk) : -1;
+        /* EN_WIDE: o inglês americano varia o tom bem mais que o português */
+        if (EN_ON(d, EN_WIDE)) tonek = (tonek >= 0 ? tonek : 1.0) * 1.6;
         double t = 0, lastpk = 0;
         int nacc = 0;
         for (int i = 0; i < n; i++) {
@@ -385,7 +387,11 @@ void prosody_phrase_en(const rose_data *d, const phvec *pv, int brk,
                 }
             }
             if (tonek >= 0)   /* diagnóstico: escala o desvio do tom (0 = tom reto) */
-                for (int k = 0; k < g.npt; k++) g.f0[k] = (float)(B + (g.f0[k] - B) * tonek);
+                for (int k = 0; k < g.npt; k++) {
+                    double f = B + (g.f0[k] - B) * tonek;
+                    if (f < B * 0.62) f = B * 0.62;   /* sem afundar abaixo da voz */
+                    g.f0[k] = (float)f;
+                }
             sv_push(out, &g);
             t += dur[i];
         }
