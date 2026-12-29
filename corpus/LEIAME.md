@@ -7,7 +7,7 @@ As gravações **não** vão para o repositório: ficam em `gravacoes/`, que o G
 ## O que ler
 
 - `pt-BR/roteiro-frases.txt`: frases do dia a dia, perguntas, exclamações, listas e o que um leitor de tela fala.
-  Estão em ordem de utilidade: as primeiras 100 já cobrem 85% dos pares de sons. Leia com naturalidade.
+  São 1.922 frases (cerca de 1h40 de fala), em ordem de utilidade: as primeiras 100 já cobrem 88% dos pares de sons e as primeiras 300, 97%. Dá para gravar em várias sessões, sempre seguindo a ordem. Leia com naturalidade.
 - `pt-BR/roteiro-difones.txt`: palavras inventadas numa frase fixa ("Diga tapata de novo.").
   Cobrem todo par de sons do português. Leia **sem expressão**, sempre no mesmo tom e ritmo, com o acento
   na sílaba do meio (ou na que tem acento gráfico).

@@ -1,0 +1,166 @@
+# Tecnologia, notícias, escola, ciência e serviços públicos. Texto original do projeto Rose, domínio público (CC0).
+O computador travou bem na hora de salvar o trabalho.
+Reinicie o roteador e espere as luzes pararem de piscar.
+A internet da operadora caiu no bairro inteiro.
+O técnico vem instalar a fibra óptica na quinta-feira.
+O celular novo tem câmera tripla e bateria que dura dois dias.
+A tela do meu celular trincou quando ele caiu da mesa.
+O aplicativo do banco pede a digital para entrar.
+Ative a verificação em duas etapas para proteger a sua conta.
+Nunca compartilhe a sua senha com ninguém.
+Desconfie de mensagens que pedem dados pessoais.
+O golpe do falso atendente enganou muita gente.
+O antivírus encontrou um arquivo suspeito nos downloads.
+Faça cópias de segurança dos seus arquivos toda semana.
+O pendrive não é reconhecido pelo computador.
+O disco rígido externo guarda todas as minhas fotos.
+Os arquivos foram sincronizados com a nuvem.
+O teclado sem fio parou de funcionar por falta de pilha.
+O mouse está andando sozinho pela tela.
+A impressora diz que está sem tinta, mas o cartucho é novo.
+O monitor pisca quando eu aumento o brilho.
+O fone de ouvido só funciona de um lado.
+A caixa de som bluetooth tem um grave impressionante.
+O notebook esquenta muito quando eu assisto vídeos.
+O sistema pediu para atualizar e demorou quarenta minutos.
+A nova versão do programa mudou todos os menus de lugar.
+O atalho para copiar é control mais cê.
+O atalho para colar é control mais vê.
+Para desfazer, aperte control mais zê.
+Pressione a tecla Windows para abrir o menu iniciar.
+Use a tecla Tab para ir de um campo para o outro.
+O leitor de tela lê em voz alta tudo o que aparece no monitor.
+Com o leitor de tela, pessoas cegas usam o computador com autonomia.
+A linha braille mostra o texto em pontos que se levantam.
+O site novo da prefeitura não é acessível para leitores de tela.
+Os botões sem rótulo são lidos apenas como botão.
+As imagens precisam de texto alternativo para serem descritas.
+O vídeo tem audiodescrição para pessoas com deficiência visual.
+O aplicativo de transporte lê o nome das ruas em voz alta.
+O assistente de voz liga as luzes da sala sozinho.
+O relógio inteligente conta os meus passos e mede os batimentos.
+O carro elétrico carrega a bateria na tomada de casa.
+O drone filmou o casamento do alto.
+A inteligência artificial já escreve textos e traduz conversas.
+O robô aspirador fica preso debaixo do sofá.
+A televisão nova tem aplicativos de filmes e séries.
+O streaming de música tem milhões de canções.
+O podcast de ciência explica assuntos complicados de um jeito simples.
+O canal de receitas tem mais de um milhão de inscritos.
+A videochamada travou na hora mais importante da reunião.
+O microfone estava desligado e ninguém me ouviu.
+A câmera do notebook ficou ligada sem eu perceber.
+O grupo da família tem mensagens de bom-dia todos os dias.
+O áudio de cinco minutos podia ter sido uma frase.
+A mensagem foi apagada para todos.
+O meu perfil foi invadido e eu tive que trocar a senha.
+O e-mail foi parar na caixa de spam.
+O formulário não envia se o campo de CEP estiver vazio.
+O site pede o número do CPF para emitir a segunda via.
+A segunda via do boleto pode ser emitida pela internet.
+O pix caiu na conta na mesma hora.
+A transferência foi agendada para o próximo dia útil.
+O cartão virtual serve para compras na internet.
+A loja online entrega em todo o Brasil.
+O código de rastreio mostra que o pacote saiu para entrega.
+O pacote ficou parado na alfândega por duas semanas.
+O jornal da noite abriu com a notícia das enchentes.
+A previsão do tempo anunciou uma frente fria para o fim de semana.
+O presidente fez um pronunciamento em rede nacional.
+As eleições municipais acontecem em outubro.
+O voto é obrigatório para maiores de dezoito anos.
+A urna eletrônica apura os votos em poucas horas.
+O debate entre os candidatos foi tenso.
+O congresso aprovou a reforma depois de meses de discussão.
+O ministro da saúde anunciou uma nova campanha de vacinação.
+A bolsa de valores fechou em alta.
+O dólar subiu e as viagens internacionais ficaram mais caras.
+A taxa de desemprego caiu pelo terceiro mês seguido.
+O censo mostrou que a população envelheceu.
+O terremoto no Japão não causou grandes estragos.
+O furacão atingiu o Caribe com ventos de duzentos quilômetros por hora.
+A missão espacial pousou um robô na superfície de Marte.
+O telescópio espacial fotografou galáxias muito distantes.
+Os astronautas passaram seis meses na estação espacial.
+Os cientistas descobriram uma nova espécie de sapo na Amazônia.
+A pesquisa mostrou que dormir pouco prejudica a memória.
+A vacina foi desenvolvida em tempo recorde.
+O laboratório da universidade estuda energia solar.
+Os painéis solares no telhado reduziram a conta de luz.
+A usina eólica fica no litoral do Nordeste.
+A água do planeta é quase toda salgada.
+O aquecimento global derrete as geleiras dos polos.
+O buraco na camada de ozônio está diminuindo.
+A Terra leva trezentos e sessenta e cinco dias para dar a volta no Sol.
+A Lua não tem luz própria, ela reflete a luz do Sol.
+Júpiter é o maior planeta do sistema solar.
+O coração bate cerca de cem mil vezes por dia.
+O corpo humano tem duzentos e seis ossos.
+O cérebro consome boa parte da energia do corpo.
+A fotossíntese transforma luz em alimento para as plantas.
+A água ferve a cem graus ao nível do mar.
+O som não se propaga no vácuo.
+A velocidade da luz é a maior do universo.
+Os dinossauros desapareceram há milhões de anos.
+O fóssil encontrado no interior de São Paulo é de um réptil voador.
+Os alunos fizeram uma feira de ciências no ginásio.
+O vulcão de bicarbonato foi o experimento mais popular.
+A prova de matemática teve questões de geometria e frações.
+O professor de história falou sobre a independência do Brasil.
+A aula de geografia foi sobre os rios brasileiros.
+A redação do vestibular pediu um texto dissertativo.
+O resultado do vestibular sai no fim de janeiro.
+A matrícula na faculdade precisa ser feita pessoalmente.
+A bolsa de estudos cobre metade da mensalidade.
+O estágio na empresa pode virar emprego efetivo.
+O curso de inglês tem aulas às terças e quintas.
+A aula de libras foi a mais interessante do semestre.
+O alfabeto braille foi criado por um jovem francês.
+A escola inclusiva recebe alunos com todo tipo de deficiência.
+O intérprete de libras traduziu toda a palestra.
+A biblioteca tem livros em braille e audiolivros.
+O audiolivro é narrado por uma atriz famosa.
+O piso tátil guia as pessoas cegas pelas calçadas.
+O semáforo sonoro avisa quando é seguro atravessar.
+O cão-guia pode entrar em qualquer estabelecimento.
+A bengala branca indica que a pessoa tem deficiência visual.
+O elevador anuncia o andar em voz alta.
+O cardápio em braille foi um pedido dos clientes.
+O caixa eletrônico tem saída de áudio para fone de ouvido.
+O documento de identidade pode ser emitido no poupatempo.
+A carteira de motorista vence daqui a dois meses.
+O passaporte demora cerca de dez dias para ficar pronto.
+O título de eleitor pode ser consultado pelo aplicativo.
+O cadastro no sistema de saúde é gratuito.
+O agendamento da consulta é feito pelo telefone ou pela internet.
+O atendimento ao público funciona das oito às dezessete horas.
+A senha de atendimento preferencial é para idosos, gestantes e pessoas com deficiência.
+O protocolo do pedido foi enviado por e-mail.
+O prazo de resposta é de até trinta dias.
+A ouvidoria recebe reclamações e sugestões.
+O serviço de emergência atende pelo número cento e noventa e dois.
+Os bombeiros atendem pelo número cento e noventa e três.
+A polícia militar atende pelo número cento e noventa.
+O aplicativo de mapas sugeriu um caminho mais curto.
+O GPS mandou entrar numa rua sem saída.
+O sinal do celular some quando entro no túnel.
+A antena da operadora foi instalada no alto do morro.
+A rede móvel de quinta geração chegou à cidade.
+A conta do celular veio com cobranças que eu não reconheço.
+O plano de internet tem franquia de trinta gigas.
+O carregador original carrega mais rápido.
+A bateria do celular estufou e precisou ser trocada.
+O celular antigo foi doado para reciclagem.
+O lixo eletrônico deve ser levado a pontos de coleta.
+A programação é ensinada nas escolas desde cedo.
+O jogo educativo ensina matemática para as crianças.
+O tablet da escola tem livros digitais.
+A senha do Wi-Fi da escola fica com a secretaria.
+A planilha calcula sozinha o total das despesas.
+O editor de texto corrige os erros de ortografia.
+O corretor automático trocou a palavra e mudou o sentido da frase.
+O tradutor automático ainda erra muitas expressões.
+A legenda automática do vídeo escreveu tudo errado.
+A sintetizadora de voz leu o texto com um sotaque estranho.
+A voz do computador melhorou muito nos últimos anos.
+A gravação ficou com chiado por causa do ventilador.

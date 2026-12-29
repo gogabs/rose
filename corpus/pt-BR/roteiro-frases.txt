@@ -1,489 +1,1922 @@
-f0001	Primeiro lave as mãos, depois corte os legumes e, por fim, acenda o fogo.
-f0002	Quando cheguei em casa, percebi que tinha esquecido a carteira no restaurante.
-f0003	O arco-íris tem vermelho, laranja, amarelo, verde, azul, anil e violeta.
-f0004	O mecânico trocou o óleo e os pneus do carro.
-f0005	O rapaz que mora no apartamento de cima toca bateria todas as noites.
+f0001	Para fazer um bom arroz, é preciso lavar os grãos, refogar no alho e não mexer depois que a água ferve.
+f0002	A biblioteca é silenciosa, tem mesas compridas e uma janela enorme que dá para o jardim.
+f0003	Um dia, encontrou um gatinho molhado e tremendo de frio na beira da estrada.
+f0004	O gosto era exatamente o mesmo, e ele sorriu sem perceber.
+f0005	O show foi incrível, a banda tocou todos os sucessos e a plateia cantou junto do começo ao fim.
 f0006	No zoológico vimos leões, zebras, macacos e um hipopótamo.
-f0007	A casa onde eu cresci tinha um quintal enorme com uma jabuticabeira.
-f0008	Na verdade, eu achava que a festa era só no sábado.
-f0009	A estrada de terra fica cheia de lama no inverno.
-f0010	Muito obrigado pela ajuda.
-f0011	Apesar do frio, as crianças insistiram em tomar banho de piscina.
-f0012	Ela fala português, inglês, espanhol e um pouco de alemão.
-f0013	O palhaço fez a plateia rir até chorar.
-f0014	Anexo, relatório final em pdf.
-f0015	A, bê, cê, dê, é, efe, gê, agá, i, jota, cá, ele, eme.
-f0016	O zumbido do mosquito não me deixou dormir.
-f0017	A explosão de fogos iluminou o céu.
-f0018	O homem do tempo previu chuva para amanhã.
-f0019	O jornal de hoje trouxe uma notícia surpreendente.
-f0020	O sorvete de chocolate acabou rapidinho.
-f0021	A blusa de tricô encolheu na lavagem.
-f0022	A menina desenhou um dragão verde no caderno.
-f0023	O telefone é nove, nove, oito, sete, seis, cinco, quatro, três.
-f0024	Backup concluído ontem às vinte e duas horas.
-f0025	A ventania levou as roupas do varal.
-f0026	Minha prima mora em Belo Horizonte há dois anos.
-f0027	Digite o código enviado por mensagem.
-f0028	Fazer o download do aplicativo.
-f0029	Configurações de acessibilidade.
-f0030	O barulho da obra começa às oito.
-f0031	A garrafa de vinho quebrou no chão da adega.
-f0032	Ene, ó, pê, quê, erre, esse, tê, u, vê, dáblio, xis, ípsilon, zê.
-f0033	Não sei se vou conseguir chegar a tempo, porque o trânsito está horrível.
-f0034	Meu pai gosta de ouvir rádio enquanto cozinha.
-f0035	O ourives fez um anel de prata sob medida.
-f0036	O livro que você me emprestou é ótimo.
-f0037	Conexão lenta, tentando novamente.
-f0038	Vamos ao cinema hoje à noite?
-f0039	A cachoeira tem uma queda de quarenta metros.
-f0040	O jantar de ontem foi arroz, feijão e salada.
-f0041	Aquele prédio antigo vai virar um centro cultural.
-f0042	Olha, sinceramente, eu não gostei.
-f0043	A floresta amazônica abriga milhares de espécies.
-f0044	Infelizmente, o voo foi cancelado por causa da neblina.
-f0045	Cuidado com o degrau!
-f0046	De quem é essa mochila azul?
-f0047	Tecla Shift, tecla Tab, tecla Espaço.
-f0048	O gato dorme o dia inteiro no sofá da sala.
-f0049	O exército montou um hospital de campanha.
-f0050	Alguém viu meus óculos por aí?
-f0051	O piso do banheiro é escorregadio.
-f0052	Que vergonha!
-f0053	O fogão a lenha deixa a comida com outro sabor.
-f0054	O assunto da reunião era o orçamento do ano.
-f0055	O peixe assado veio com batatas e brócolis.
-f0056	Nossa equipe entregou o projeto dentro do prazo.
-f0057	O relógio da igreja bate de hora em hora.
-f0058	A janela emperrou e não quer fechar.
-f0059	A ponte velha foi interditada para obras.
-f0060	O carrinho de compras tem uma roda bamba.
-f0061	O hotel fica a duas quadras da praia.
-f0062	A mangueira do jardim tem um furo.
-f0063	O pintor escolheu um tom de azul bem claro.
-f0064	Onze, doze, treze, quatorze, quinze, dezesseis, dezessete, dezoito, dezenove, vinte.
-f0065	A água do rio está gelada nesta época.
-f0066	A estrela mais brilhante do céu é um planeta.
-f0067	O pão francês saiu do forno agora.
-f0068	Eles abriram uma lanchonete no bairro vizinho.
-f0069	A vassoura nova varre melhor.
-f0070	A loja fica na rua Sete de Setembro, número oitocentos.
-f0071	Vai querer o troco em moedas?
-f0072	O xarope para tosse tem gosto de hortelã.
-f0073	A trilha até o mirante leva duas horas.
-f0074	A porta rangeu quando o vento soprou.
-f0075	Barra, hífen, sublinhado, asterisco.
-f0076	Leia o texto em voz alta.
-f0077	Página inicial, fim, página anterior, próxima página.
-f0078	Nenhum resultado encontrado.
-f0079	O secador de cabelo parou de funcionar.
-f0080	Campo de edição Nome de usuário.
-f0081	O tijolo de barro é feito na olaria.
-f0082	Se o tempo melhorar, vamos fazer um piquenique perto do lago.
-f0083	O café da manhã ficou pronto antes das sete.
-f0084	Compartilhar o link no grupo da família.
-f0085	A coruja piava no alto do eucalipto.
-f0086	O ralo da pia entupiu com restos de comida.
-f0087	O jipe atravessou o riacho sem dificuldade.
-f0088	Os bombeiros controlaram o incêndio em uma hora.
-f0089	A tinta da parede ainda está fresca.
-f0090	A moça da recepção pediu um documento com foto.
-f0091	O muro foi pichado de madrugada.
-f0092	O guia mostrou as ruínas da antiga fortaleza.
-f0093	Embora estivesse cansado, ele terminou o trabalho antes de dormir.
-f0094	A geada queimou a plantação de alface.
-f0095	A colcha de retalhos foi feita à mão.
-f0096	O guindaste ergueu a viga de aço.
-f0097	O professor de química usa óculos redondos.
-f0098	Linha três, coluna dois, valor total.
-f0099	Hum, deixa eu pensar um pouco.
-f0100	Quer café com açúcar ou adoçante?
-f0101	A lagoa congelou durante a noite.
-f0102	O chuveiro elétrico deu choque.
-f0103	O pêssego em calda é a sobremesa do domingo.
-f0104	Se você precisar de ajuda, é só me ligar a qualquer hora.
-f0105	A enfermeira mediu a pressão do paciente.
-f0106	Permitir que o aplicativo acesse o microfone?
-f0107	A pipa enroscou nos fios do poste.
-f0108	A distância é de duzentos e cinquenta quilômetros.
-f0109	A loja de ferragens vende parafusos avulsos.
-f0110	O queijo minas combina com goiabada.
-f0111	Ela guardou as fotos antigas numa caixa de sapatos.
-f0112	Tchau, a gente se fala depois.
-f0113	O lixo reciclável é recolhido às quintas-feiras.
-f0114	A rodoviária estava cheia na véspera do feriado.
-f0115	O caminhão de mudança chegou cedinho.
-f0116	O advogado leu o contrato com atenção.
-f0117	O garçom trouxe a conta sem que ninguém pedisse.
-f0118	Quem vai buscar as crianças hoje?
-f0119	Desligue o fogão antes de sair.
-f0120	A chuva de granizo assustou os moradores.
-f0121	O vulcão entrou em erupção na semana passada.
-f0122	O cobertor de lã é quentinho.
-f0123	O engenheiro revisou a planta do edifício.
-f0124	Pressione Control mais Alt mais Delete.
-f0125	O museu ganhou uma coleção de fósseis.
-f0126	Na mala levei camisas, calças, meias e um casaco.
-f0127	A festa junina teve quentão, pipoca e quadrilha.
-f0128	É mesmo? Eu não sabia.
-f0129	Meu irmão aprendeu a tocar violão sozinho.
-f0130	A grama do campo está muito alta.
-f0131	Reiniciando o computador.
-f0132	O vinho tinto manchou a toalha branca.
-f0133	Nós vamos viajar para o litoral no fim do ano.
-f0134	Vídeo em pausa, dois minutos e dez segundos.
-f0135	Depois de muito procurar, encontrei a foto que minha mãe tanto queria.
-f0136	Metade da turma faltou à aula.
-f0137	A geladeira faz um barulho estranho à noite.
-f0138	A farmácia vinte e quatro horas fica na praça.
-f0139	Traga um guarda-chuva, porque vai chover.
-f0140	Pesquisar na web.
-f0141	O táxi esperou na frente do aeroporto.
-f0142	Uso do processador em noventa por cento.
-f0143	A cegonha fez ninho na chaminé.
-f0144	A cobra se escondeu debaixo da pedra.
-f0145	Posso abrir a janela?
-f0146	O vento derrubou os galhos da mangueira.
-f0147	O bebê acordou chorando no meio da madrugada.
-f0148	O telhado precisa de reparos antes das chuvas.
-f0149	A senha tem a letra a minúscula e o número cinco.
-f0150	A gaivota roubou o sanduíche do turista.
-f0151	O inverno chegou mais cedo este ano.
-f0152	A ilha só é acessível de barco.
-f0153	Bluetooth desligado.
-f0154	A raposa fugiu para dentro do mato.
-f0155	Lista suspensa País, Brasil.
-f0156	Desbloquear com a impressão digital.
-f0157	O vendedor ofereceu um desconto generoso.
-f0158	Deslize para a direita para o próximo item.
-f0159	Minha avó conta histórias da roça com saudade.
-f0160	A vitrine da loja exibia sapatos coloridos.
-f0161	Você prefere praia ou montanha?
-f0162	A agulha caiu e sumiu no carpete.
-f0163	Falha ao conectar ao servidor.
-f0164	Os alunos fizeram uma horta no pátio da escola.
-f0165	O remédio já fez efeito?
-f0166	O ferro de passar roupa esquentou demais.
-f0167	A marcha lenta do motor estava irregular.
-f0168	Câmera, galeria, contatos, mensagens.
-f0169	Viva os noivos!
-f0170	O pipoqueiro da praça já conhece meu pedido.
-f0171	O balão subiu devagar sobre o vale.
-f0172	A borracha apagou o rabisco sem deixar marca.
-f0173	O frio da serra exige casaco e cachecol.
-f0174	Feche a porta, por favor.
-f0175	O moinho de vento fica no alto da colina.
-f0176	Botão de opção Masculino, um de três.
-f0177	O ônibus atrasou por causa da chuva forte.
-f0178	Como se chama aquela música?
-f0179	A orquestra tocou uma valsa no encerramento.
-f0180	A rampa de acesso foi construída na entrada.
-f0181	Modo avião ativado.
-f0182	A boneca de pano perdeu um dos olhos.
-f0183	Claro, sem problema nenhum.
-f0184	Título nível dois, Notícias de hoje.
-f0185	Ele chegou bem em casa?
-f0186	A professora explicou a lição com muita calma.
-f0187	Caixa de diálogo Deseja salvar as alterações?
-f0188	A fazenda tem vacas, cavalos e galinhas.
-f0189	A fila do banco dava volta no quarteirão.
-f0190	A tia Lúcia faz o melhor pudim da família.
-f0191	Responder a todos, encaminhar, excluir.
-f0192	O livro, que ganhei de presente, conta a história de uma família de imigrantes.
-f0193	O cofre estava trancado com senha.
-f0194	O helicóptero sobrevoou a praia.
-f0195	O jogador chutou a bola no travessão.
-f0196	Bom dia, tudo bem com você?
-f0197	A abelha pousou na flor de laranjeira.
-f0198	Copiado para a área de transferência.
-f0199	A torneira do banheiro está pingando.
-f0200	Entrar com a conta do Google.
-f0201	Duzentos, trezentos, quatrocentos, quinhentos, seiscentos.
-f0202	Seu e-mail foi enviado.
-f0203	O cachorro late sempre que o carteiro passa.
-f0204	O parque fica lotado nos domingos de sol.
-f0205	Minha vizinha planta tomates e manjericão na varanda.
-f0206	O médico pediu exames de sangue e de vista.
-f0207	A rolha da garrafa não queria sair.
-f0208	A vacina chegou ao posto de saúde.
-f0209	A senhora do terceiro andar cria passarinhos.
-f0210	Por incrível que pareça, o gato voltou sozinho para casa.
-f0211	A uva verde estava azeda.
-f0212	Você já almoçou?
-f0213	Sério que você nunca andou de avião?
-f0214	Hoje é segunda-feira, doze de março.
-f0215	Visitamos Recife, Olinda, Natal e Fortaleza.
-f0216	Meu tio conserta relógios há mais de trinta anos.
-f0217	Que horas são agora?
-f0218	Atualização disponível, deseja instalar agora?
-f0219	O supermercado fecha às dez da noite.
-f0220	O feirante gritava o preço das frutas.
-f0221	O balde de água fria acordou todo mundo.
-f0222	Documento sem título, editor de texto.
-f0223	Toque duas vezes para ativar.
-f0224	Memória quase cheia.
-f0225	A lanterna ficou sem pilha no meio da trilha.
-f0226	O açougueiro cortou a carne em bifes finos.
-f0227	O ninho tinha três ovinhos azuis.
-f0228	O rouxinol cantou a noite toda.
-f0229	Arroba, ponto com, ponto br.
-f0230	A bicicleta ficou presa na grade do portão.
-f0231	O ensaio fotográfico foi feito na cachoeira.
-f0232	Finalmente chegamos!
-f0233	Até amanhã, durma bem.
-f0234	O relâmpago clareou o quarto por um segundo.
-f0235	A goteira molhou o tapete da sala.
-f0236	A biblioteca da cidade abre cedo aos sábados.
-f0237	Como a estrada estava interditada, tivemos que voltar pelo outro lado da serra.
-f0238	A padaria da esquina vende pão de queijo quentinho.
-f0239	Qual ônibus eu pego para o hospital?
-f0240	O jacaré tomava sol na beira do rio.
-f0241	A temperatura caiu para cinco graus negativos.
-f0242	A vela derreteu até o fim.
-f0243	Vire à direita no segundo semáforo.
-f0244	A professora de inglês é de Portugal.
-f0245	O zelador pintou as linhas da quadra.
-f0246	A neblina cobriu a rodovia logo cedo.
-f0247	A brisa do mar refresca o fim de tarde.
-f0248	Sua sessão expirou, entre novamente.
-f0249	Agenda, lembrete às três da tarde.
-f0250	A torta de limão foi um sucesso na festa.
-f0251	Bandeja do sistema, rede conectada.
-f0252	Reproduzir, pausar, avançar, voltar.
-f0253	Quer mais um pedaço de bolo?
-f0254	Barra de tarefas.
-f0255	Tabela com quatro colunas e doze linhas.
-f0256	Nasci em mil novecentos e noventa e dois.
-f0257	O bambu cresce muito rápido.
-f0258	A escada rolante do shopping está quebrada.
-f0259	O caderno de receitas era da minha bisavó.
-f0260	Coloque o leite na geladeira.
-f0261	O rapaz do caixa foi muito gentil comigo.
-f0262	A luz da lua entrava pela janela do quarto.
-f0263	Mais de um milhão de pessoas assistiram ao jogo.
-f0264	O lençol secou rapidinho no sol.
-f0265	Ei, espere por mim!
-f0266	A girafa esticou o pescoço para comer as folhas.
-f0267	Aspas, vírgula, ponto e vírgula, dois-pontos.
-f0268	A tesoura não corta mais o papel.
-f0269	Olha só quem apareceu!
-f0270	A senha precisa ter pelo menos oito caracteres.
-f0271	Previsão do tempo, máxima de vinte e oito graus.
-f0272	A lâmpada da cozinha queimou de novo.
-f0273	Sim, eu vou.
-f0274	Os pássaros fizeram um ninho no beiral.
-f0275	O canil adotou mais quatro filhotes.
-f0276	Você tem três notificações novas.
-f0277	Para onde vai esse trem?
-f0278	Legenda em português.
-f0279	Ele disse que viria, mas até agora não deu sinal de vida.
-f0280	Você lembra o nome dela?
-f0281	É para hoje ou para amanhã?
-f0282	Socorro, alguém me ajuda!
-f0283	Que pena que você não veio!
-f0284	Com licença, posso passar?
-f0285	Menu Arquivo, submenu.
-f0286	A greve dos bancários terminou ontem.
-f0287	Colar, recortar, desfazer, refazer.
-f0288	O porteiro avisou que a encomenda chegou.
-f0289	O velho marinheiro contava lendas do mar.
-f0290	Assim que o sinal abriu, os carros arrancaram fazendo barulho.
-f0291	Ele guardou as chaves na gaveta da cozinha.
-f0292	O sabiá canta na palmeira todas as manhãs.
-f0293	Planilha de gastos do mês.
-f0294	Ela ganhou uma bolsa de estudos no exterior.
-f0295	O evento será no dia primeiro de dezembro.
-f0296	Puxa, que azar!
-f0297	Segunda, terça e quarta eu trabalho de manhã.
-f0298	O apartamento fica no décimo quarto andar.
-f0299	Comprei arroz, feijão, macarrão, óleo e sal.
-f0300	Tela bloqueada.
-f0301	O trânsito na avenida principal estava parado.
-f0302	Abrir, Salvar, Salvar como, Imprimir, Sair.
-f0303	Seu irmão vai à festa também?
-f0304	Quanto tempo leva até a praia?
-f0305	O pão custa oitenta centavos.
-f0306	Lixeira, vazia.
-f0307	O silêncio da madrugada foi quebrado por um trovão.
-f0308	Já terminou de ler aquele livro?
-f0309	Velocidade da fala aumentada.
-f0310	Não mexa nos fios do computador.
-f0311	A colheita de café começa em maio.
-f0312	Ela prefere chá de camomila a café.
-f0313	A frigideira nova não gruda nada.
-f0314	O chiclete grudou na sola do sapato.
-f0315	Tem pão fresco hoje?
-f0316	O filme começa daqui a vinte minutos.
-f0317	O jardim ficou lindo depois da poda.
-f0318	O trigo dourado balançava com o vento.
-f0319	A lixeira do escritório transbordou.
-f0320	Está chovendo lá fora?
-f0321	Ele é seu primo, não é?
-f0322	A mochila pesava mais do que eu imaginava.
-f0323	A orquídea floresceu depois de dois anos.
-f0324	O jogo terminou empatado em dois a dois.
-f0325	Ninguém sabia onde estava a chave do portão.
-f0326	A cidade inteira parou para ver o desfile.
-f0327	O jogo de xadrez durou quase três horas.
-f0328	A feijoada de sábado reuniu a família toda.
-f0329	O caju maduro caiu do pé.
-f0330	O pescador voltou com o barco cheio de peixes.
-f0331	Quando começam as aulas?
-f0332	Pois é, aconteceu de novo.
-f0333	Bem, vamos começar então.
-f0334	Gráfico, vendas por mês.
-f0335	Chamada perdida de Ricardo.
-f0336	Erro quatrocentos e quatro, página não encontrada.
-f0337	Agora são nove e quinze da manhã.
-f0338	Onde você comprou esse sapato?
-f0339	Tudo bem, pode deixar comigo.
-f0340	Como você descobriu o segredo?
-f0341	Esqueci o guarda-chuva no táxi.
-f0342	A bússola apontava para o norte.
-f0343	A academia abre às seis da manhã.
-f0344	Seta para cima, seta para baixo.
-f0345	Campo de edição Senha, protegido.
-f0346	A minhoca saiu da terra depois da chuva.
-f0347	Alarme definido para as seis e meia.
-f0348	Não, obrigado.
-f0349	Desculpe, não entendi o que você disse.
-f0350	O cometa só volta daqui a setenta anos.
-f0351	Nova versão do sistema operacional.
-f0352	Ele chegou em segundo lugar na corrida.
-f0353	O funileiro desamassou a porta do carro.
-f0354	O fiscal multou o motorista apressado.
-f0355	Bonito, não acha?
-f0356	O dentista recomendou usar fio dental.
-f0357	Ela trabalha num hospital perto da estação.
-f0358	O motorista desviou de um buraco enorme.
-f0359	Oi, quanto tempo!
-f0360	O cheiro de bolo de fubá tomou conta da casa.
-f0361	Volume no máximo.
-f0362	Arrastar e soltar.
-f0363	Deixei o celular carregando em cima da mesa.
-f0364	A arquibancada estava lotada de torcedores.
-f0365	Pedido número quatro mil e dezoito a caminho.
-f0366	A cozinheira temperou o frango com alho e limão.
-f0367	A notícia se espalhou rapidamente pela vizinhança.
-f0368	Caixa de entrada, dezessete mensagens não lidas.
-f0369	As crianças brincavam de esconde-esconde no quintal.
-f0370	Bateria em quinze por cento, conecte o carregador.
-f0371	Saldo disponível, mil duzentos e quarenta reais.
-f0372	Link Esqueci minha senha.
-f0373	Imagem sem descrição.
-f0374	A plateia aplaudiu de pé.
-f0375	Privacidade e segurança.
-f0376	Dá para ouvir o barulho daí?
-f0377	Por onde vocês entraram?
-f0378	Então, vamos ou não vamos?
-f0379	Parabéns pela formatura!
-f0380	Não acredito que deu certo!
-f0381	Feliz ano-novo para todos!
-f0382	São quatro e meia da tarde.
-f0383	Enquanto a água fervia, ela picou a cebola e separou os temperos.
-f0384	Qual é o seu prato preferido?
-f0385	O que você quer de aniversário?
-f0386	O gelo derreteu dentro do copo.
-f0387	Instalar, abrir, desinstalar.
-f0388	Um terço do bolo já foi comido.
-f0389	Por que você não me avisou antes?
-f0390	A banda tocou até de madrugada.
-f0391	O pavão abriu a cauda colorida.
-f0392	Ué, a porta não estava trancada?
-f0393	O sol nasceu atrás das montanhas.
-f0394	O pneu furou no meio da estrada.
-f0395	Quantas pessoas vêm para o jantar?
-f0396	Vai pagar no dinheiro ou no cartão?
-f0397	As folhas secas cobriam a calçada.
-f0398	A sopa de legumes estava salgada.
-f0399	O pianista tocou de olhos fechados.
-f0400	Guia Configurações, selecionada.
-f0401	Faltam três dias para o feriado.
-f0402	O ventilador de teto gira devagar.
-f0403	O azeite de oliva veio de Portugal.
-f0404	Comprei um guarda-chuva novo na feira.
-f0405	A costureira ajustou a barra da calça.
-f0406	O sino da escola tocou para o recreio.
-f0407	A empada de palmito acabou primeiro.
-f0408	A gente se encontra na porta do cinema.
-f0409	O sapateiro trocou a sola da minha bota.
-f0410	O vizinho do lado está reformando a casa.
-f0411	A vila de pescadores fica no fim da praia.
-f0412	Onde fica a estação de metrô mais próxima?
-f0413	A tartaruga atravessou a estrada devagar.
-f0414	Ponto de exclamação, ponto de interrogação.
-f0415	O canteiro de flores amarelas atrai abelhas.
-f0416	O vaso de cristal era presente de casamento.
-f0417	O time ganhou o campeonato depois de dez anos.
-f0418	O pedreiro terminou o muro antes do previsto.
-f0419	Ligação encerrada, duração de quatro minutos.
-f0420	Que dia lindo!
-f0421	Botão Enviar.
-f0422	Talvez amanhã.
-f0423	Zero, um, dois, três, quatro, cinco, seis, sete, oito, nove, dez.
-f0424	Área de trabalho.
-f0425	Como foi a viagem?
-f0426	Ah, agora entendi!
-f0427	Lista com sete itens.
-f0428	A loja aceita cartão?
-f0429	Pagamento aprovado.
-f0430	Quem deixou a luz acesa?
-f0431	Quanto custa esse casaco?
-f0432	Esse caminho leva ao centro?
-f0433	Calma, vai dar tudo certo.
-f0434	A chaleira apitou no fogão.
-f0435	Mensagem nova de Carolina.
-f0436	Aperte o cinto de segurança.
-f0437	Arquivo baixado com sucesso.
-f0438	A bateria do relógio acabou.
-f0439	Me espere na entrada do prédio.
-f0440	O site não está respondendo.
-f0441	O galo cantou antes de clarear.
-f0442	Botão Cancelar, desabilitado.
-f0443	O que aconteceu com o computador?
-f0444	O sinal de trânsito ficou amarelo.
-f0445	Estamos em dois mil e vinte e seis.
-f0446	O quadro torto na parede me incomoda.
-f0447	O jornaleiro abre a banca às cinco.
-f0448	Abre parênteses, fecha parênteses.
-f0449	O coral ensaia todas as terças à noite.
-f0450	A gripe deixou metade da turma em casa.
-f0451	O anel escorregou do dedo e caiu no ralo.
-f0452	A rua ficou alagada depois do temporal.
-f0453	O aquecedor deixou o quarto confortável.
-f0454	Os turistas tiraram fotos do pôr do sol.
-f0455	Barra de progresso, cinquenta por cento.
-f0456	Pasta Documentos, vinte e três itens.
-f0457	A carta chegou com três semanas de atraso.
-f0458	A turma do segundo ano visitou o zoológico.
-f0459	A chave inglesa sumiu da caixa de ferramentas.
-f0460	A cantora esqueceu a letra no meio da música.
-f0461	Caixa de seleção Aceito os termos, marcada.
-f0462	Setecentos, oitocentos, novecentos, mil.
-f0463	O capítulo sete começa na página cento e doze.
-f0464	O avião pousou com quarenta minutos de atraso.
-f0465	A tempestade derrubou a rede elétrica do bairro.
-f0466	A conta deu cento e trinta e sete reais e cinquenta centavos.
-f0467	Trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa, cem.
-f0468	O ônibus para nesta esquina?
-f0469	Você gostou do presente?
-f0470	A reunião ainda está de pé?
-f0471	Você trancou a porta da frente?
-f0472	Você não esqueceu as chaves, esqueceu?
-f0473	Que susto você me deu!
-f0474	Nossa, como você cresceu!
-f0475	Que delícia de comida!
-f0476	Fale mais devagar, por favor.
-f0477	A reunião foi adiada para a semana que vem.
-f0478	O trem parte da plataforma quatro.
-f0479	A conta de luz veio mais alta este mês.
-f0480	Meu sobrinho perdeu o primeiro dente de leite.
-f0481	O ônibus escolar passa às seis e meia.
-f0482	O lagarto se esconde nas frestas do muro.
-f0483	Caixa de seleção Lembrar senha, não marcada.
-f0484	Fim da lista.
-f0485	Selecionar tudo.
-f0486	Pressione Enter para continuar.
-f0487	Carregando, aguarde.
-f0488	Leitor de tela ativado.
-f0489	Wi-Fi conectado à rede de casa.
+f0007	O hotel era antigo, mas muito bem conservado, com móveis de madeira e um jardim florido.
+f0008	Viajou de navio, de ônibus e de carroça até chegar à pequena cidade.
+f0009	O professor fala baixo, explica com paciência e nunca deixa uma pergunta sem resposta.
+f0010	Foi num desses bailes que ela conheceu meu avô, que pisou no pé dela três vezes.
+f0011	O fóssil encontrado no interior de São Paulo é de um réptil voador.
+f0012	O trem atravessava o sertão devagar, levantando poeira vermelha.
+f0013	O queijo quente com orégano é um lanche rápido.
+f0014	A Lua não tem luz própria, ela reflete a luz do Sol.
+f0015	Se o céu estiver limpo à noite, a manhã seguinte costuma ser fria.
+f0016	O tórax e o abdômen fazem parte do tronco.
+f0017	A minha mãe deixa bilhetes na geladeira lembrando as tarefas.
+f0018	Ene, ó, pê, quê, erre, esse, tê, u, vê, dáblio, xis, ípsilon, zê.
+f0019	A jaqueta jeans combina com qualquer roupa.
+f0020	Os jovens do bairro montaram uma banda de rock.
+f0021	A senhora ganhou um carinho e um sorriso do neto.
+f0022	O menino sonhava em ser jogador de futebol desde os cinco anos.
+f0023	Ah, então foi você que comeu o último pedaço de bolo!
+f0024	A prefeitura instalou banheiros químicos ao longo do percurso.
+f0025	Hoje ele joga na seleção e mandou construir uma casa nova para ela.
+f0026	O riacho corre entre as pedras fazendo barulho.
+f0027	A Amazônia tem o maior rio do mundo em volume de água.
+f0028	O jejum antes do exame é de oito horas.
+f0029	Para trocar um pneu, primeiro afrouxe os parafusos e só depois levante o carro com o macaco.
+f0030	O shopping fica cheio nos dias de chuva.
+f0031	O ourives fez um anel de prata sob medida.
+f0032	Digite o código enviado por mensagem.
+f0033	Backup concluído ontem às vinte e duas horas.
+f0034	O carro é econômico, confortável e tem espaço de sobra no porta-malas.
+f0035	A vizinhança é tranquila, as crianças brincam na rua e os vizinhos se ajudam.
+f0036	O software novo é mais rápido que o anterior.
+f0037	O elevador anuncia o andar em voz alta.
+f0038	Os dois irmãos não se falavam havia dez anos por causa de uma briga boba.
+f0039	Não sei se vou conseguir chegar a tempo, porque o trânsito está horrível.
+f0040	O tchê é uma expressão bem gaúcha.
+f0041	O acarajé é frito no dendê e recheado com vatapá.
+f0042	O meu chefe é exigente, mas é justo.
+f0043	A horta orgânica não usa nenhum agrotóxico.
+f0044	A psicóloga me ensinou a respirar fundo nas crises de ansiedade.
+f0045	A, bê, cê, dê, é, efe, gê, agá, i, jota, cá, ele, eme.
+f0046	As lojas abrem em horário especial no Natal.
+f0047	O pão de queijo da lanchonete da estação é famoso.
+f0048	O frio de julho é o melhor para comer fondue.
+f0049	O meu cunhado vem jantar aqui no sábado.
+f0050	A velha toalha de linho foi bordada pela minha bisavó.
+f0051	A coxinha de frango com catupiry é a mais pedida.
+f0052	O pot-pourri de músicas antigas animou a festa.
+f0053	Infelizmente, o voo foi cancelado por causa da neblina.
+f0054	A impressora diz que está sem tinta, mas o cartucho é novo.
+f0055	O quindim é feito com gema, açúcar e coco.
+f0056	Os Lençóis Maranhenses têm lagoas no meio das dunas.
+f0057	Os botões sem rótulo são lidos apenas como botão.
+f0058	Onze, doze, treze, quatorze, quinze, dezesseis, dezessete, dezoito, dezenove, vinte.
+f0059	A enfermeira tirou sangue do meu braço esquerdo.
+f0060	O xadrez também é considerado um esporte.
+f0061	Como a estrada estava interditada, tivemos que voltar pelo outro lado da serra.
+f0062	Olha, sinceramente, eu não gostei.
+f0063	Bata as claras em neve até ficarem firmes.
+f0064	Os golfinhos acompanharam o barco por alguns minutos.
+f0065	O livro que você me emprestou é ótimo.
+f0066	Os bombeiros controlaram o incêndio em uma hora.
+f0067	O genro do vizinho é engenheiro.
+f0068	O granizo amassou o capô de vários carros.
+f0069	Semanas depois, a descoberta foi publicada numa revista importante.
+f0070	As vitórias-régias podem chegar a dois metros de diâmetro.
+f0071	O sorveteiro passa na praia empurrando o carrinho.
+f0072	O sushiman cortou o salmão em fatias finíssimas.
+f0073	A minha família é grande e barulhenta, do jeito que eu gosto.
+f0074	O inverno chegou mais cedo este ano.
+f0075	A escola inclusiva recebe alunos com todo tipo de deficiência.
+f0076	O jornal da noite abriu com a notícia das enchentes.
+f0077	O advogado e o técnico assinaram o pacto.
+f0078	O trabalho é cansativo, mas a equipe é tão boa que o dia passa rápido.
+f0079	O chiclete de hortelã refresca o hálito.
+f0080	Lavar as mãos com sabão evita muitas doenças.
+f0081	O jiló é amargo, mas tem quem adore.
+f0082	O sofá da sala já está velho, mas ninguém tem coragem de jogar fora.
+f0083	Para economizar energia, desligue os aparelhos da tomada quando não estiver usando.
+f0084	A canjica com amendoim esquenta as noites de junho.
+f0085	Vai querer o troco em moedas?
+f0086	O circo armou a lona no terreno da antiga fábrica.
+f0087	Hã? Não ouvi direito.
+f0088	Ela fala português, inglês, espanhol e um pouco de alemão.
+f0089	O xampu anticaspa deixou o meu cabelo ressecado.
+f0090	O streaming de música tem milhões de canções.
+f0091	A praça tinha encolhido, ou talvez ele é que tivesse crescido.
+f0092	O metrô estava tão cheio que eu precisei esperar o próximo trem.
+f0093	A associação de moradores se reúne na igreja.
+f0094	A dengue costuma aumentar na época das chuvas.
+f0095	O pneumologista cuida dos pulmões.
+f0096	A loja online entrega em todo o Brasil.
+f0097	O beija-flor bate as asas muito rápido.
+f0098	O lixo eletrônico deve ser levado a pontos de coleta.
+f0099	Minha prima mora em Belo Horizonte há dois anos.
+f0100	Se o leite ferver demais, ele derrama e suja o fogão inteiro.
+f0101	A desvantagem é que o aluguel nessa região é muito alto.
+f0102	O ketchup e a mostarda ficam na porta da geladeira.
+f0103	O honrado senhor recebeu uma homenagem da cidade.
+f0104	A minha avó materna veio do Líbano ainda menina.
+f0105	A festa junina teve quentão, pipoca e quadrilha.
+f0106	Você conhece algum bom restaurante por aqui?
+f0107	O ensaio fotográfico foi feito na cachoeira.
+f0108	A onça-pintada é o maior felino das Américas.
+f0109	O nhoque da sorte é servido no dia vinte e nove.
+f0110	O posto de gasolina da avenida tem uma loja de conveniência.
+f0111	À noite, houve leilão de prendas, quermesse e queima de fogos.
+f0112	O problema não era o computador, e sim o cabo de energia mal encaixado.
+f0113	O meu avô era um homem alto, de voz grave e mãos calejadas de tanto trabalhar na roça.
+f0114	O exército montou um hospital de campanha.
+f0115	O alecrim e a hortelã crescem fácil no vaso.
+f0116	Guia Configurações, selecionada.
+f0117	O time da casa venceu por três a um.
+f0118	Na minha infância, a gente brincava na rua até escurecer.
+f0119	O bezerro mamava com o rabo abanando.
+f0120	O bloco saiu às oito da manhã e só parou à noite.
+f0121	Vamos combinar assim: eu levo o bolo e você leva o refrigerante.
+f0122	O furacão atingiu o Caribe com ventos de duzentos quilômetros por hora.
+f0123	O meu filho dorme abraçado com um urso de pelúcia.
+f0124	O assunto da reunião era o orçamento do ano.
+f0125	A cegonha fez ninho na chaminé.
+f0126	O pinguim vive em regiões muito frias.
+f0127	A usina eólica fica no litoral do Nordeste.
+f0128	Meu pai gosta de ouvir rádio enquanto cozinha.
+f0129	O dragão do desenho cuspia fogo pelas narinas.
+f0130	Que horas a farmácia fecha hoje?
+f0131	No outono, as folhas do plátano ficam vermelhas.
+f0132	O meu irmão e eu dividíamos o mesmo quarto até a adolescência.
+f0133	O mecânico trocou o óleo e os pneus do carro.
+f0134	O notebook do trabalho tem um teclado iluminado.
+f0135	Para plantar uma muda, cave um buraco duas vezes maior que o torrão e regue bem.
+f0136	O site pede o número do CPF para emitir a segunda via.
+f0137	O motivo do atraso foi um acidente na rodovia, que bloqueou as duas pistas.
+f0138	A cirurgia correu bem e ele já está no quarto.
+f0139	O robô aspirador fica preso debaixo do sofá.
+f0140	A lasanha à bolonhesa é o almoço de domingo lá de casa.
+f0141	A minha mãe chora em todo filme romântico.
+f0142	Para beber, um suco de laranja sem açúcar, por favor.
+f0143	A caixa de som bluetooth tem um grave impressionante.
+f0144	Tecla Shift, tecla Tab, tecla Espaço.
+f0145	Os meus pais dormem cedo e acordam antes do sol.
+f0146	A minha avó faz crochê enquanto assiste à novela.
+f0147	Eu guardo as fotos de família num álbum de capa vermelha.
+f0148	A rolha da garrafa não queria sair.
+f0149	O sino da catedral pode ser ouvido de longe.
+f0150	A avó, sentada ao lado, dormia com o chapéu sobre os olhos.
+f0151	O trânsito da hora do rush é insuportável.
+f0152	As sandálias de couro foram feitas por um artesão.
+f0153	O peixe ensopado levava coentro e pimentão.
+f0154	O tchau dele foi rápido e sem graça.
+f0155	O meu avô controla o diabetes com dieta e caminhada.
+f0156	O gerente do banco me ofereceu um empréstimo.
+f0157	Oi, sou eu, me liga quando ouvir essa mensagem.
+f0158	O relâmpago caiu numa árvore no alto do morro.
+f0159	Imagina, não precisa agradecer.
+f0160	Nunca compartilhe a sua senha com ninguém.
+f0161	O natal no hemisfério sul é em pleno verão.
+f0162	Os alemães e os japoneses chegaram ao Brasil no século passado.
+f0163	A gaveta dos talheres emperra toda vez que eu abro.
+f0164	O golpe do falso atendente enganou muita gente.
+f0165	A frota de caminhões atravessa o país levando grãos.
+f0166	Desci um ponto antes e fui andando até a praça.
+f0167	O yakisoba tem macarrão, legumes e molho shoyu.
+f0168	O xarope de mel com limão alivia a tosse.
+f0169	O menino que o perdeu chorou, mas o vendedor lhe deu outro de presente.
+f0170	O vulcão entrou em erupção na semana passada.
+f0171	Além disso, o café da manhã era farto e delicioso.
+f0172	O abacaxi maduro tem um cheiro doce e forte.
+f0173	O marketing da empresa investe muito nas redes sociais.
+f0174	Barra, hífen, sublinhado, asterisco.
+f0175	A barraca molhou toda com a chuva da noite.
+f0176	A mudança para a capital foi difícil no começo.
+f0177	O globo terrestre gira devagar em cima da mesa.
+f0178	O buraco na camada de ozônio está diminuindo.
+f0179	Você acha que vai chover mais tarde?
+f0180	A livraria sobreviveu e hoje tem até um café nos fundos.
+f0181	Faça cópias de segurança dos seus arquivos toda semana.
+f0182	A gaivota roubou o sanduíche do turista.
+f0183	A orquestra sinfônica apresentou um concerto ao ar livre.
+f0184	O hambúrguer veio com bacon, queijo cheddar e picles.
+f0185	O cavalo relinchou quando viu o dono.
+f0186	Eu arrumo a cama logo que acordo, senão passo o dia sem arrumar.
+f0187	O mel do apiário ganhou um prêmio regional.
+f0188	Com o leitor de tela, pessoas cegas usam o computador com autonomia.
+f0189	A flauta e o clarinete tocaram juntos na abertura.
+f0190	Nós temos um pé de limão no quintal que dá fruta o ano inteiro.
+f0191	O escritório fica no vigésimo andar de um prédio espelhado.
+f0192	A blusa de tricô encolheu na lavagem.
+f0193	O cartão foi recusado e eu paguei no dinheiro.
+f0194	O mico-leão-dourado vive na Mata Atlântica.
+f0195	O relógio da igreja bate de hora em hora.
+f0196	A minha avó benze as crianças quando estão com mau-olhado.
+f0197	O hospital municipal está com o pronto-socorro lotado.
+f0198	O nosso cachorro se chama Bolinha e é enorme.
+f0199	Na verdade, eu achava que a festa era só no sábado.
+f0200	O velho farol já não funcionava havia trinta anos.
+f0201	A plantação de soja vai até onde a vista alcança.
+f0202	O croissant de chocolate saiu quentinho do forno.
+f0203	O censo mostrou que a população envelheceu.
+f0204	O canal de receitas tem mais de um milhão de inscritos.
+f0205	O terremoto no Japão não causou grandes estragos.
+f0206	O semáforo sonoro avisa quando é seguro atravessar.
+f0207	Lá em casa, ninguém come sem antes agradecer.
+f0208	Por que você está tão quieto hoje?
+f0209	O jogo de basquete foi decidido na prorrogação.
+f0210	O banheiro da casa da montanha não tinha chuveiro.
+f0211	Oxe, e quem foi que disse isso?
+f0212	A garrafa de vinho quebrou no chão da adega.
+f0213	O ortopedista pediu uma radiografia do joelho.
+f0214	O futsal revelou muitos craques brasileiros.
+f0215	O cérebro consome boa parte da energia do corpo.
+f0216	O designer criou um logotipo novo para a marca.
+f0217	A aranha marrom gosta de lugares escuros.
+f0218	Para desfazer, aperte control mais zê.
+f0219	Alguém trouxe um violão e começou a tocar músicas antigas.
+f0220	O quebra-cabeça de mil peças ocupou a mesa da sala por um mês.
+f0221	As opções do cardápio eram poucas, mas todas gostosas.
+f0222	Qual é a senha do Wi-Fi daqui?
+f0223	A pipa enroscou nos fios do poste.
+f0224	O mangue é o berçário de muitos peixes e caranguejos.
+f0225	Pressione a tecla Windows para abrir o menu iniciar.
+f0226	O jogo educativo ensina matemática para as crianças.
+f0227	Para fazer a inscrição, é preciso apresentar um documento com foto e um comprovante de residência.
+f0228	Aquele lá não larga o celular nem para comer.
+f0229	Eu deixo um copo de água do lado da cama todas as noites.
+f0230	Fica à vontade, a casa é sua.
+f0231	A abóbora gigante ganhou o concurso da feira agrícola.
+f0232	O técnico vem instalar a fibra óptica na quinta-feira.
+f0233	A casa onde eu cresci tinha um quintal enorme com uma jabuticabeira.
+f0234	A língua portuguesa tem muitas palavras de origem tupi.
+f0235	O bolo solou porque eu abri o forno antes da hora.
+f0236	O jeans rasgado voltou à moda.
+f0237	Para usar o caixa eletrônico, insira o cartão, digite a senha e escolha a operação.
+f0238	Um dia, um balão vermelho escapou e subiu até sumir no céu.
+f0239	A professora aposentada recebeu uma carta de um ex-aluno.
+f0240	O guindaste ergueu a viga de aço.
+f0241	A ambulância passou com a sirene ligada.
+f0242	Boa noite e bons sonhos.
+f0243	A pior parte da viagem foi a espera no aeroporto.
+f0244	No acampamento, a gente fez uma fogueira e assou marshmallow.
+f0245	A campainha tocou bem na hora em que eu entrei no banho.
+f0246	Atualização disponível, deseja instalar agora?
+f0247	Eu vou ali na padaria e já volto.
+f0248	De quem é essa mochila azul?
+f0249	O museu de arte tem entrada gratuita aos domingos.
+f0250	A promoção de Black Friday derrubou o site da loja.
+f0251	Tomara que amanhã faça sol.
+f0252	O agendamento da consulta é feito pelo telefone ou pela internet.
+f0253	Faz tempo que a gente não se vê, hein?
+f0254	O hamster corre na rodinha a noite toda.
+f0255	O chuchu é sem graça, mas faz bem para a saúde.
+f0256	A vassoura nova varre melhor.
+f0257	O ritmo da música é acelerado e contagiante.
+f0258	O palhaço fez a plateia rir até chorar.
+f0259	O hotel ofereceu café da manhã incluído na diária.
+f0260	A seleção feminina conquistou o título invicta.
+f0261	Peguei dois ônibus e um trem para chegar ao trabalho.
+f0262	Em compensação, a vista do quarto era maravilhosa.
+f0263	Bateria em quinze por cento, conecte o carregador.
+f0264	Ative a verificação em duas etapas para proteger a sua conta.
+f0265	Os moradores fizeram um abaixo-assinado pela reforma da quadra.
+f0266	Treinava com uma bola de meia no campinho de terra atrás de casa.
+f0267	Me explica de novo como chega lá.
+f0268	O almoço de hoje é bife acebolado com arroz e feijão.
+f0269	Também quero ir, mas ainda não sei como.
+f0270	Os dois juízes deram notas diferentes.
+f0271	Desde então, o menino guarda o barbante do balão como lembrança.
+f0272	Me vê meio quilo de presunto fatiado fino.
+f0273	Os meus pais estão planejando uma viagem para comemorar as bodas.
+f0274	O esgoto da rua transbordou depois da chuva.
+f0275	Os correios entregaram a encomenda no endereço errado.
+f0276	A janela emperrou e não quer fechar.
+f0277	Os cães latiram para os ladrões.
+f0278	O bonsai do meu tio tem mais de quarenta anos.
+f0279	A loja fica na rua Sete de Setembro, número oitocentos.
+f0280	A capa era de couro e o fecho estava enferrujado.
+f0281	A torta salgada leva frango desfiado e milho.
+f0282	O mergulho com cilindro exige um curso antes.
+f0283	O Israel e o Henrique são primos de segundo grau.
+f0284	O meu cachorro é preto, tem as orelhas caídas e um rabo que não para de abanar.
+f0285	Até hoje mandamos um cartão de Natal para ele todos os anos.
+f0286	Quem vai lavar a louça hoje?
+f0287	Nas noites de inverno, a gente toma sopa e vai cedo para a cama.
+f0288	Nossa, eu nem tinha percebido que já era tão tarde.
+f0289	A pelada dos amigos termina sempre em churrasco.
+f0290	A planilha calcula sozinha o total das despesas.
+f0291	A ventania levou as roupas do varal.
+f0292	O tereré é a versão gelada do chimarrão.
+f0293	Se você misturar azul e amarelo, vai obter verde.
+f0294	A receita pede duas xícaras de farinha e três ovos.
+f0295	O aquecimento global derrete as geleiras dos polos.
+f0296	O carro de corrida passou zunindo na reta.
+f0297	O casal de idosos dança forró todo sábado.
+f0298	A inteligência artificial já escreve textos e traduz conversas.
+f0299	O atum em lata é prático, mas o fresco é mais gostoso.
+f0300	A estrada é cheia de curvas, então é melhor dirigir devagar, principalmente à noite.
+f0301	O bolo ficou fofinho por dentro e com uma casquinha crocante por cima.
+f0302	A casa dele ainda tem o cheiro do cachimbo.
+f0303	A mulher do prefeito inaugurou o jardim.
+f0304	A chuva chata da manhã não parou até a noite.
+f0305	Entrar com a conta do Google.
+f0306	Compartilhar o link no grupo da família.
+f0307	Salvador tem a maior festa de rua do país.
+f0308	O sorvete de açaí com granola virou moda.
+f0309	Ué, cadê todo mundo?
+f0310	O professor de química usa óculos redondos.
+f0311	O peixe assado veio com batatas e brócolis.
+f0312	O pênalti foi marcado com a ajuda do vídeo.
+f0313	Todas as manhãs, ela descia o morro para buscar água no poço.
+f0314	O antivírus encontrou um arquivo suspeito nos downloads.
+f0315	O muro foi pichado de madrugada.
+f0316	Mais vale um pássaro na mão do que dois voando.
+f0317	Cuidado com o degrau!
+f0318	O que eu menos gosto no trabalho são as reuniões que poderiam ter sido um e-mail.
+f0319	A bengala branca indica que a pessoa tem deficiência visual.
+f0320	Valeu pela ajuda, você é demais.
+f0321	Até já.
+f0322	A colheita de café começa em maio.
+f0323	A ouvidoria recebe reclamações e sugestões.
+f0324	Quando a poeira baixou, o céu estava limpo e cheio de estrelas.
+f0325	Por gentileza, pode me passar o sal?
+f0326	Melhoras, fica bem logo.
+f0327	Uai, você não ia viajar?
+f0328	Paguei a compra parcelada em dez vezes sem juros.
+f0329	O estágio na empresa pode virar emprego efetivo.
+f0330	O intérprete de libras traduziu toda a palestra.
+f0331	Como você conseguiu chegar tão rápido?
+f0332	A porta rangeu quando o vento soprou.
+f0333	O remédio já fez efeito?
+f0334	Desculpe, não entendi o que você disse.
+f0335	A coruja piava no alto do eucalipto.
+f0336	A escola de samba ensaia o ano inteiro para o desfile.
+f0337	A escova de dentes nova é macia demais.
+f0338	Bandeja do sistema, rede conectada.
+f0339	O cafezinho depois do almoço é sagrado.
+f0340	A geladeira está cheia de ímãs de lugares que visitamos.
+f0341	A minha mãe reaproveita tudo, até o papel de presente.
+f0342	Os funcionários ganharam uma folga extra no fim do ano.
+f0343	O cobertor de lã é quentinho.
+f0344	Você já almoçou?
+f0345	O restaurante é pequeno e simples, mas a comida é caseira e o atendimento é muito atencioso.
+f0346	Deixa comigo, eu resolvo isso rapidinho.
+f0347	O café daquela fazenda tem um sabor achocolatado e um aroma muito marcante.
+f0348	O meu avô planta milho e mandioca no sítio.
+f0349	Quando eu era pequeno, tinha medo do sótão.
+f0350	A casa estava uma bagunça depois da festa.
+f0351	Enfim, chegamos em casa cansados e felizes.
+f0352	O pintor escolheu um tom de azul bem claro.
+f0353	Meus pais se casaram numa igrejinha do interior de Minas.
+f0354	Página inicial, fim, página anterior, próxima página.
+f0355	Na minha opinião, todo mundo deveria aprender a cozinhar pelo menos o básico.
+f0356	Alguém viu meus óculos por aí?
+f0357	Lista suspensa País, Brasil.
+f0358	A árvore centenária da praça foi tombada como patrimônio.
+f0359	Segunda, terça e quarta eu trabalho de manhã.
+f0360	O resultado do exame sai em dois dias úteis.
+f0361	O hobby do meu tio é montar aviões de plástico.
+f0362	Júpiter é o maior planeta do sistema solar.
+f0363	Será? Não tenho tanta certeza.
+f0364	A loja de ferragens vende parafusos avulsos.
+f0365	O café é plantado nas encostas das montanhas.
+f0366	O subsolo do prédio virou estacionamento.
+f0367	O coelho branco fugiu da gaiola.
+f0368	A família da minha mãe é do sul, de origem alemã.
+f0369	O camelô vende capinhas de celular na calçada.
+f0370	O caranguejo andou de lado e se escondeu na toca.
+f0371	O jardim da frente tem roseiras e um pé de hibisco.
+f0372	A câmara de vereadores votou o novo orçamento.
+f0373	Nossa equipe entregou o projeto dentro do prazo.
+f0374	O cravo e a rosa brigaram debaixo de uma sacada.
+f0375	A urna eletrônica apura os votos em poucas horas.
+f0376	Ela prefere chá de camomila a café.
+f0377	O tijolo de barro é feito na olaria.
+f0378	O celular é rápido, mas a bateria não aguenta um dia inteiro de uso.
+f0379	Por baixo das raízes, os operários encontraram um cofre enterrado.
+f0380	Ainda bem que você chegou, eu já estava preocupado.
+f0381	Tempere a carne com sal, pimenta e alho na véspera.
+f0382	A carroça puxada por bois subia a ladeira devagar.
+f0383	Zero, um, dois, três, quatro, cinco, seis, sete, oito, nove, dez.
+f0384	A casa tinha paredes brancas, janelas azuis e um telhado de telhas antigas cobertas de musgo.
+f0385	O alfabeto braille foi criado por um jovem francês.
+f0386	A mãe e as irmãs foram juntas à missa.
+f0387	A minha avó ainda escreve cartas à mão para as amigas.
+f0388	A primavera enche os ipês de flores amarelas e roxas.
+f0389	O happy hour da empresa foi num bar perto do escritório.
+f0390	O canal do Panamá liga dois oceanos.
+f0391	O inverno aqui é úmido e cinzento, e o sol quase não aparece durante semanas.
+f0392	Se você precisar de ajuda, é só me ligar a qualquer hora.
+f0393	Fernando de Noronha controla o número de visitantes.
+f0394	No Rio Grande do Sul, muita gente usa tu em vez de você.
+f0395	Uma estudante curiosa levou o livro a um restaurador.
+f0396	A arara-azul está ameaçada de extinção.
+f0397	O bacalhau da Páscoa veio de Portugal.
+f0398	O fone de ouvido só funciona de um lado.
+f0399	O sapo coaxava na lagoa a noite inteira.
+f0400	O joelho do meu avô dói quando vai chover.
+f0401	Reinicie o roteador e espere as luzes pararem de piscar.
+f0402	O aplicativo de transporte lê o nome das ruas em voz alta.
+f0403	A marcha lenta do motor estava irregular.
+f0404	O forró pé de serra lotou o salão da cidade.
+f0405	O karaokê do bar fica aberto até as duas.
+f0406	Se o tempo melhorar, vamos fazer um piquenique perto do lago.
+f0407	A mãe disse que não podiam ficar com ele, mas acabou cedendo.
+f0408	A criança teve febre alta durante a noite.
+f0409	O tablet da escola tem livros digitais.
+f0410	A iluminação pública foi trocada por lâmpadas mais fortes.
+f0411	O velho pescador acordava antes do sol para preparar a canoa.
+f0412	O jipe atravessou o riacho sem dificuldade.
+f0413	O joão-de-barro constrói a casa com barro e palha.
+f0414	O urubu fica rodando no céu sobre a estrada.
+f0415	O GPS mandou entrar numa rua sem saída.
+f0416	Vamos ao cinema hoje à noite?
+f0417	A ilha só é acessível de barco.
+f0418	Florianópolis tem mais de quarenta praias.
+f0419	O filme tem uma fotografia bonita, mas a história se perde no meio.
+f0420	A clínica do bairro atende pelo plano de saúde.
+f0421	Água mole em pedra dura tanto bate até que fura.
+f0422	A abelha rainha vive muito mais que as operárias.
+f0423	O bairro ganhou uma creche nova.
+f0424	Quem não tem cão caça com gato.
+f0425	O som não se propaga no vácuo.
+f0426	A erosão abriu uma cratera na beira da estrada.
+f0427	O agricultor vende a produção na cooperativa.
+f0428	O goleiro defendeu um pênalti no último minuto.
+f0429	Ufa, finalmente terminamos.
+f0430	Não sei se ele vem hoje ou amanhã.
+f0431	A cortina do quarto não deixa passar nenhuma luz.
+f0432	Minha avó guarda os botões numa lata de biscoito.
+f0433	O céu ficou alaranjado logo depois que o sol se pôs.
+f0434	O parque de diversões tem uma roda-gigante enorme.
+f0435	O meu perfil foi invadido e eu tive que trocar a senha.
+f0436	Botão Cancelar, desabilitado.
+f0437	A folha de papel voou com o vento.
+f0438	O cartão virtual serve para compras na internet.
+f0439	Você pode repetir mais devagar?
+f0440	Ai, bati o dedinho na quina da mesa.
+f0441	Campo de edição Nome de usuário.
+f0442	A cobra-coral tem anéis vermelhos, pretos e brancos.
+f0443	O fax já foi um aparelho muito comum nos escritórios.
+f0444	O disco rígido externo guarda todas as minhas fotos.
+f0445	Alô, é da pizzaria?
+f0446	O meu bisavô chegou ao Brasil num navio vindo da Itália.
+f0447	A moqueca de peixe leva leite de coco e azeite de dendê.
+f0448	Ela é uma pessoa de coração enorme.
+f0449	O mouse sem fio usa uma pilha pequena.
+f0450	O rato roeu a rolha da garrafa do rei.
+f0451	A casa da fazenda tinha um fogão a lenha e um pomar enorme.
+f0452	A minha avó tinha uma galinha de estimação chamada Pintada.
+f0453	Você vem comigo ou vai esperar aqui?
+f0454	O jogador chutou a bola no travessão.
+f0455	O meu pai guarda parafusos em potes de vidro na garagem.
+f0456	O mais engraçado foi ver o meu pai tentando dançar funk.
+f0457	Tem pão fresco hoje?
+f0458	Título nível dois, Notícias de hoje.
+f0459	Desbloquear com a impressão digital.
+f0460	Olha só quem apareceu!
+f0461	Modo avião ativado.
+f0462	Toda manhã minha mãe abre as janelas para o sol entrar na casa.
+f0463	O novo terminal de ônibus tem lanchonetes e banheiros limpos.
+f0464	Comprei um guarda-chuva novo na feira.
+f0465	O frio da serra exige casaco e cachecol.
+f0466	Agenda, lembrete às três da tarde.
+f0467	O pesque e pague estava cheio de famílias.
+f0468	A melhor época para visitar o pantanal é entre julho e outubro.
+f0469	A cidade tem um centro histórico preservado, com igrejas barrocas e casarões coloniais.
+f0470	Anexo, relatório final em pdf.
+f0471	O chá gelado de pêssego é bom para o calor.
+f0472	A ioga ajuda a relaxar e a dormir melhor.
+f0473	A delegacia registrou o boletim de ocorrência pela internet.
+f0474	Tá bom, tá bom, eu vou.
+f0475	Seu e-mail foi enviado.
+f0476	Eu queria uma pizza grande, metade calabresa e metade muçarela.
+f0477	O dólar subiu e as viagens internacionais ficaram mais caras.
+f0478	O que os olhos não veem o coração não sente.
+f0479	O psicólogo explicou o que é a ansiedade.
+f0480	Me manda uma mensagem quando sair de casa.
+f0481	A máquina de lavar roupa faz um barulho enorme quando centrifuga.
+f0482	Os primeiros clientes chegavam antes das cinco, ainda de pijama.
+f0483	Tome o remédio de oito em oito horas, sempre depois das refeições.
+f0484	Para onde vai esse trem?
+f0485	Tchau, tchau.
+f0486	Mesmo assim, eu não voltaria ao mesmo hotel.
+f0487	O rapaz do caixa foi muito gentil comigo.
+f0488	O açougueiro cortou a carne em bifes finos.
+f0489	O ralo da pia entupiu com restos de comida.
+f0490	O cupinzeiro tinha mais de um metro de altura.
+f0491	O Pão de Açúcar tem uma vista linda da baía.
+f0492	Depois de muito procurar, encontrei a foto que minha mãe tanto queria.
+f0493	A propósito, o seu irmão já arrumou emprego?
+f0494	É isso aí, continua assim.
+f0495	Oba, hoje tem sobremesa!
+f0496	A vela derreteu até o fim.
+f0497	A uva verde estava azeda.
+f0498	O caju maduro caiu do pé.
+f0499	A minha tia mais velha mora num asilo perto daqui.
+f0500	O reencontro foi cheio de abraços e lágrimas.
+f0501	A borracharia fica aberta vinte e quatro horas.
+f0502	Por outro lado, a hospedagem era longe de tudo.
+f0503	O sertão é seco, mas o povo é muito acolhedor.
+f0504	A pescaria rendeu só dois lambaris pequenos.
+f0505	O celular antigo foi doado para reciclagem.
+f0506	O meu tio é caminhoneiro e viaja o país inteiro.
+f0507	Desculpa a demora, o trânsito estava terrível.
+f0508	Para falar a verdade, eu nunca gostei de jiló.
+f0509	Eu gostaria de falar com o gerente, por favor.
+f0510	Beber água ao longo do dia faz bem para a pele.
+f0511	O suco de maracujá acalma, segundo a minha mãe.
+f0512	A torcida cantou o hino do clube o jogo inteiro.
+f0513	O personal trainer montou um treino de força.
+f0514	O barro vermelho grudou nas botas de todo mundo.
+f0515	Desconfie de mensagens que pedem dados pessoais.
+f0516	O último disco vendido foi um samba antigo, gravado nos anos cinquenta.
+f0517	O podcast de ciência explica assuntos complicados de um jeito simples.
+f0518	Pode ser, mas eu ainda prefiro a outra opção.
+f0519	Aspas, vírgula, ponto e vírgula, dois-pontos.
+f0520	O médico receitou um antibiótico por sete dias.
+f0521	Os capitães dos dois times trocaram flâmulas.
+f0522	A atmosfera da Terra protege a vida no planeta.
+f0523	O perfume da flor de laranjeira é inconfundível.
+f0524	Me liga quando você puder.
+f0525	Sobrou um parafuso e ninguém sabe de onde ele era.
+f0526	A minha amiga é enfermeira num hospital particular.
+f0527	O comércio do centro fecha mais cedo aos sábados.
+f0528	A temperatura caiu para cinco graus negativos.
+f0529	As capivaras tomam sol na beira do lago do parque.
+f0530	A explosão foi ouvida a quilômetros de distância.
+f0531	A gengiva sangrou depois da limpeza no dentista.
+f0532	O piso tátil guia as pessoas cegas pelas calçadas.
+f0533	A maré baixa deixa aparecer as piscinas naturais.
+f0534	O feijão tropeiro tem farinha, bacon, ovo e couve.
+f0535	Os balões coloridos enfeitaram o salão de festas.
+f0536	A grande área verde da cidade é o jardim botânico.
+f0537	Claro, sem problema nenhum.
+f0538	O imposto de renda precisa ser declarado até maio.
+f0539	O rio transbordou e alagou as plantações da várzea.
+f0540	A seriema corre pelo campo com as pernas compridas.
+f0541	O baião de dois leva arroz, feijão-de-corda e queijo.
+f0542	O chuveiro elétrico deu choque.
+f0543	A gente almoça junto todo domingo na casa da minha avó.
+f0544	O surfista esperou a onda perfeita por quase uma hora.
+f0545	A salada de frutas tem manga, mamão, banana e laranja.
+f0546	O instrumento de sopro mais grave da orquestra é a tuba.
+f0547	O pacote ficou parado na alfândega por duas semanas.
+f0548	O pinheiro-do-paraná dá o pinhão que a gente come no inverno.
+f0549	Bah, que frio que está fazendo hoje.
+f0550	Posso experimentar essa blusa?
+f0551	Quem vai buscar as crianças hoje?
+f0552	Tudo bem, pode deixar comigo.
+f0553	Metade da turma faltou à aula.
+f0554	Quanto mais cedo a gente sair, menos trânsito vai pegar.
+f0555	O brigadeiro é o doce obrigatório nas festas de criança.
+f0556	O formulário não envia se o campo de CEP estiver vazio.
+f0557	A pesquisa mostrou que dormir pouco prejudica a memória.
+f0558	A videochamada travou na hora mais importante da reunião.
+f0559	O ninho tinha três ovinhos azuis.
+f0560	O meu pai lê a mesma notícia três vezes antes de comentar.
+f0561	Assim que o sinal abriu, os carros arrancaram fazendo barulho.
+f0562	O parque nacional proíbe a entrada de animais domésticos.
+f0563	Hum, que cheiro bom vindo da cozinha.
+f0564	Quer café com açúcar ou adoçante?
+f0565	Pressione Enter para continuar.
+f0566	De manhã, o orvalho cobria a grama.
+f0567	A rua de terra virou um rio de lama.
+f0568	A prova de matemática teve questões de geometria e frações.
+f0569	A conta de água chega todo dia quinze.
+f0570	A rapadura é doce, mas não é mole.
+f0571	Duzentos, trezentos, quatrocentos, quinhentos, seiscentos.
+f0572	A praça de alimentação tem comida japonesa, árabe e italiana.
+f0573	O meu avô adora palavras cruzadas.
+f0574	Qual ônibus eu pego para o hospital?
+f0575	A raposa fugiu para dentro do mato.
+f0576	A alergia a poeira piora no inverno.
+f0577	O mágico tirou um coelho da cartola.
+f0578	Depois do jantar, cada um lava o seu prato e guarda na prateleira.
+f0579	Embora estivesse cansado, ele terminou o trabalho antes de dormir.
+f0580	O telefone é nove, nove, oito, sete, seis, cinco, quatro, três.
+f0581	Os pássaros fizeram um ninho no beiral.
+f0582	O canil adotou mais quatro filhotes.
+f0583	Copiado para a área de transferência.
+f0584	O frio desta manhã chegou a dois graus.
+f0585	A lavanda deixa o quintal perfumado.
+f0586	A sopa de ervilha ficou grossa demais.
+f0587	Aceitam pix?
+f0588	Vem cá, deixa eu te mostrar uma coisa.
+f0589	A geada queimou a plantação de alface.
+f0590	Sua sessão expirou, entre novamente.
+f0591	A jangada voltou carregada de peixes.
+f0592	Ninguém tem tempo para nada hoje em dia.
+f0593	O atleta treina três vezes por dia.
+f0594	O menino comprou uma cocada e dividiu com a avó, que acordou sorrindo.
+f0595	Dentro dele, encontraram mapas desenhados à mão e uma carta de amor.
+f0596	O xarope para tosse tem gosto de hortelã.
+f0597	A greve dos bancários terminou ontem.
+f0598	A empresa abriu uma filial em Curitiba.
+f0599	É verdade que vai ter feriado na segunda?
+f0600	Nasci em mil novecentos e noventa e dois.
+f0601	A rede de dormir é o melhor lugar no barco.
+f0602	A lareira do chalé deixou a sala quentinha.
+f0603	O boxe e o xadrez exigem estratégia.
+f0604	O guerreiro da lenda enfrentou um gigante.
+f0605	O prazo de resposta é de até trinta dias.
+f0606	Para tirar mancha de café da roupa, use água fria e um pouco de sabão neutro.
+f0607	O engenheiro aprovou a fundação do prédio.
+f0608	A obra do metrô atrasou mais de dois anos.
+f0609	Pressione Control mais Alt mais Delete.
+f0610	A represa da cidade está com o nível baixo.
+f0611	O meu tio fazia cachaça num alambique pequeno.
+f0612	O pintor deixou respingos de tinta no chão.
+f0613	Fui contratado e começo na segunda-feira.
+f0614	A inflação subiu e o preço da comida também.
+f0615	Psiu, fala baixo que o bebê está dormindo.
+f0616	Eita, que confusão!
+f0617	A lanterna ficou sem pilha no meio da trilha.
+f0618	A técnica de enfermagem aplicou a injeção.
+f0619	A abstração é importante na matemática.
+f0620	O desmaio foi causado pela queda da pressão.
+f0621	O monitor pisca quando eu aumento o brilho.
+f0622	O mestre de obras confere tudo com uma trena.
+f0623	O inverno no cerrado é seco e tem noites frias.
+f0624	A trilha era íngreme e cheia de pedras soltas.
+f0625	O repelente é indispensável na beira do rio.
+f0626	Minha avó contava que, na juventude, dançava a noite inteira nos bailes da cidade.
+f0627	O fórum estava cheio de advogados apressados.
+f0628	Comprei arroz, feijão, macarrão, óleo e sal.
+f0629	Torci o tornozelo descendo a escada do metrô.
+f0630	O furto do carro foi registrado na delegacia.
+f0631	O meu vizinho é motorista de ônibus há quinze anos.
+f0632	Abrir, Salvar, Salvar como, Imprimir, Sair.
+f0633	O quiosque da praia vende água de coco geladinha.
+f0634	A família do meu pai é toda do sertão da Paraíba.
+f0635	A ciclovia nova liga o centro até a beira do rio.
+f0636	Guardou o papel dentro do seu livro preferido.
+f0637	A reciclagem ajuda a reduzir o lixo nos aterros.
+f0638	Paraty tem ruas de pedra que alagam na maré alta.
+f0639	A moça da recepção pediu um documento com foto.
+f0640	O gavião sobrevoava o pasto à procura de presas.
+f0641	O vinho da região ganhou um prêmio internacional.
+f0642	A estrela cadente riscou o céu e eu fiz um pedido.
+f0643	A programação é ensinada nas escolas desde cedo.
+f0644	Para evitar o mofo, deixe os armários abertos de vez em quando e use saquinhos de sílica.
+f0645	A janela do banheiro não fecha direito quando chove.
+f0646	A minha filha perdeu a chupeta e chorou a noite inteira.
+f0647	A praça principal tem uma fonte e um coreto antigo.
+f0648	Ela embrulhou o bichinho no casaco e levou para casa.
+f0649	Cada um comprou um livro por semana durante um ano.
+f0650	A biblioteca tem livros em braille e audiolivros.
+f0651	A livraria do shopping fechou e virou loja de roupas.
+f0652	Os operários começam a trabalhar às sete em ponto.
+f0653	Se a água congelar dentro do cano, ele pode estourar.
+f0654	A gente maratonou a série inteira num fim de semana.
+f0655	O voto é obrigatório para maiores de dezoito anos.
+f0656	O tradutor automático ainda erra muitas expressões.
+f0657	A empregada antiga da família ainda vem nos visitar.
+f0658	O ônibus da linha oitocentos e dez vai até o terminal.
+f0659	Égua, que calor danado!
+f0660	As ruas foram enfeitadas com bandeirinhas coloridas.
+f0661	Bluetooth desligado.
+f0662	O caldo de mocotó do restaurante da estrada é famoso.
+f0663	A minha sogra traz doce de leite sempre que vem visitar.
+f0664	O meu pai roncava tão alto que dava para ouvir da cozinha.
+f0665	O guarda-roupa novo chegou desmontado em vinte caixas.
+f0666	Riu sozinho, tomou um café forte e começou tudo de novo.
+f0667	As eleições de outubro decidem os novos governantes.
+f0668	A missão espacial pousou um robô na superfície de Marte.
+f0669	Eu te disse que ia dar errado.
+f0670	Bom apetite para todos.
+f0671	Feche a porta, por favor.
+f0672	O vizinho de baixo reclama quando a gente arrasta os móveis.
+f0673	A minha mãe faz bolo de cenoura com cobertura de chocolate.
+f0674	Os números não batiam, por mais que ele refizesse as contas.
+f0675	A previsão é de sol entre nuvens e pancadas de chuva à tarde.
+f0676	O serviço está incluído?
+f0677	A minha mãe sempre deixa um prato de comida guardado para mim.
+f0678	Esse caminho leva ao centro?
+f0679	Então, vamos ou não vamos?
+f0680	Pois é, aconteceu de novo.
+f0681	Bem, vamos começar então.
+f0682	Aos poucos, a cidade foi voltando ao normal depois da enchente.
+f0683	O dono, um senhor de bigode, conhecia cada disco das prateleiras.
+f0684	Os moradores se juntaram e organizaram uma campanha de leitura.
+f0685	As imagens precisam de texto alternativo para serem descritas.
+f0686	Nas férias, meus primos vêm do interior e a casa fica cheia de gente.
+f0687	Xi, acho que perdemos o ônibus.
+f0688	Boa viagem, e manda notícias.
+f0689	Um terço do bolo já foi comido.
+f0690	Senta aí que eu vou passar um café.
+f0691	Qual é o endereço para entrega?
+f0692	Por que você não me avisou antes?
+f0693	O pavão abriu a cauda colorida.
+f0694	O rouxinol cantou a noite toda.
+f0695	A agulha caiu e sumiu no carpete.
+f0696	Falha ao conectar ao servidor.
+f0697	Arroba, ponto com, ponto br.
+f0698	O freezer está cheio de sorvete.
+f0699	No começo, eu achei o trabalho difícil, mas hoje faço tudo de olhos fechados.
+f0700	Quanto você pagou nesse celular?
+f0701	Foi mal, eu não queria te assustar.
+f0702	Não mexa nos fios do computador.
+f0703	O piso do banheiro é escorregadio.
+f0704	Fazer o download do aplicativo.
+f0705	O número que você ligou não existe.
+f0706	O sotaque do interior de Minas é cantado e cheio de palavras comidas pela metade.
+f0707	A minha avó era baixinha, falava rápido e sempre tinha um doce escondido no avental.
+f0708	Sério que você nunca andou de avião?
+f0709	O açúcar mascavo é menos refinado.
+f0710	O apartamento é bem iluminado, tem dois quartos espaçosos e fica perto do metrô.
+f0711	Para chegar à estação, siga em frente por duas quadras e vire à esquerda na padaria.
+f0712	Eu prefiro viajar de ônibus, porque dá para ver a paisagem e conversar com as pessoas.
+f0713	Quanto tempo você ficou esperando?
+f0714	Em casa de ferreiro, o espeto é de pau.
+f0715	O jardim ficou lindo depois da poda.
+f0716	O queijo minas combina com goiabada.
+f0717	A minhoca saiu da terra depois da chuva.
+f0718	A capivara é o maior roedor do mundo.
+f0719	A estrada de chão leva até a cachoeira.
+f0720	A orquídea rara floresceu no viveiro.
+f0721	A paçoca de amendoim derrete na boca.
+f0722	Sem dúvida, foi o melhor show que eu já vi.
+f0723	O vento derrubou os galhos da mangueira.
+f0724	A torneira do banheiro está pingando.
+f0725	O cometa só volta daqui a setenta anos.
+f0726	A borboleta azul pousou no meu ombro.
+f0727	O açaí é colhido no alto das palmeiras.
+f0728	O monstro do filme assustou as crianças.
+f0729	O mouse está andando sozinho pela tela.
+f0730	A reunião foi produtiva, porque cada um chegou sabendo exatamente o que precisava dizer.
+f0731	Eu bem que avisei, mas ninguém me ouviu.
+f0732	Traga um guarda-chuva, porque vai chover.
+f0733	O moinho de vento fica no alto da colina.
+f0734	Colar, recortar, desfazer, refazer.
+f0735	A colheitadeira trabalhou até de noite.
+f0736	A minha avó jura que chá de boldo cura tudo.
+f0737	O gesso do braço vai ser tirado na sexta.
+f0738	Pimenta nos olhos dos outros é refresco.
+f0739	Ninguém lembrava mais o motivo da briga.
+f0740	Documento sem título, editor de texto.
+f0741	Câmera, galeria, contatos, mensagens.
+f0742	O pão e o feijão não podem faltar na mesa.
+f0743	A gente doou as roupas que não servem mais.
+f0744	O caixa eletrônico engoliu o meu cartão.
+f0745	O preço da gasolina aumentou outra vez.
+f0746	A xepa da feira tem frutas boas e baratas.
+f0747	Ninguém sabia onde estava a chave do portão.
+f0748	A fila do banco dava volta no quarteirão.
+f0749	O sabiá canta na palmeira todas as manhãs.
+f0750	Espirrei o dia inteiro por causa do pólen.
+f0751	O filme de terror deu medo até nos adultos.
+f0752	O show do festival foi transmitido ao vivo.
+f0753	O calor de dezembro é insuportável no Rio.
+f0754	A velocidade da luz é a maior do universo.
+f0755	A lanchonete serve o melhor pastel da cidade.
+f0756	Quem sabe?
+f0757	Até logo.
+f0758	A cadeira é bonita, mas tão desconfortável que ninguém consegue ficar sentado mais de dez minutos.
+f0759	Ela ganhou uma bolsa de estudos no exterior.
+f0760	A baleia jubarte apareceu perto da costa.
+f0761	O encontro das águas fica perto de Manaus.
+f0762	O clube do livro se reúne uma vez por mês.
+f0763	O ruído do motor indicava algum problema.
+f0764	O sol forte queimou as folhas do pé de alface.
+f0765	O meu padrinho mora em Portugal há vinte anos.
+f0766	Se Deus quiser, a gente consegue terminar hoje.
+f0767	A geladeira faz um barulho estranho à noite.
+f0768	O vendedor ofereceu um desconto generoso.
+f0769	A chave inglesa sumiu da caixa de ferramentas.
+f0770	Deslize para a direita para o próximo item.
+f0771	A palha do milho serve para embrulhar a pamonha.
+f0772	O enredo da escola de samba homenageou a Bahia.
+f0773	A vacina foi desenvolvida em tempo recorde.
+f0774	O audiolivro é narrado por uma atriz famosa.
+f0775	Hoje eu já me acostumei com o barulho da cidade.
+f0776	Qual foi o último filme que você viu no cinema?
+f0777	O bebê acordou chorando no meio da madrugada.
+f0778	O guia mostrou as ruínas da antiga fortaleza.
+f0779	Permitir que o aplicativo acesse o microfone?
+f0780	O carro atolou na lama e precisou de um trator.
+f0781	O caldo verde leva batata, couve e linguiça.
+f0782	Refogue a cebola no azeite até ficar dourada.
+f0783	O perspicaz detetive resolveu o mistério.
+f0784	O cenário do filme foi construído num galpão.
+f0785	O verde da mata contrastava com o azul do céu.
+f0786	Os arquivos foram sincronizados com a nuvem.
+f0787	A rede móvel de quinta geração chegou à cidade.
+f0788	O caldo de cana com pastel é tradição na feira.
+f0789	Os colegas de trabalho me receberam muito bem.
+f0790	Será que vai dar tempo de pegar o último ônibus?
+f0791	Você prefere sair ou ficar em casa hoje à noite?
+f0792	Preciso marcar um horário para cortar o cabelo.
+f0793	Os alunos fizeram uma horta no pátio da escola.
+f0794	A cozinheira temperou o frango com alho e limão.
+f0795	A mãe vendeu a televisão para pagar a passagem.
+f0796	O peru estufou as penas para assustar o cachorro.
+f0797	Em Belém, o mercado do Ver-o-Peso vende de tudo.
+f0798	Brasília foi planejada no formato de um avião.
+f0799	O pudim de leite condensado ficou com furinhos.
+f0800	A obturação do dente caiu enquanto eu comia.
+f0801	A guerra terminou depois de quatro longos anos.
+f0802	O sinal do celular some quando entro no túnel.
+f0803	O meu irmão esqueceu o aniversário da namorada.
+f0804	A oficina mecânica prometeu o carro para sexta.
+f0805	O barbeiro conversa sobre futebol o tempo todo.
+f0806	Estou pensando em mudar de emprego no ano que vem.
+f0807	As plantas carnívoras crescem em solos pobres.
+f0808	A rosquinha de nata é a especialidade da padaria.
+f0809	O algarismo das unidades é o último da direita.
+f0810	Use a tecla Tab para ir de um campo para o outro.
+f0811	Os dinossauros desapareceram há milhões de anos.
+f0812	A gente sempre esquece de comprar papel higiênico.
+f0813	A minha irmã passa horas no telefone com as amigas.
+f0814	As crianças corriam para escolher a cor preferida.
+f0815	Na viagem de ônibus, eu vi o sol nascer na estrada.
+f0816	O cuscuz nordestino é feito com flocos de milho.
+f0817	O treinador mudou o esquema tático no intervalo.
+f0818	O jogador machucou a coxa e ficará fora por um mês.
+f0819	O mármore do balcão é branco com veios cinzentos.
+f0820	O meu pai demorou o dia todo para montar a estante.
+f0821	A igreja matriz fica no ponto mais alto da cidade.
+f0822	A minha prima é dentista e tem consultório próprio.
+f0823	O oftalmologista trocou o grau dos meus óculos.
+f0824	A montanha estava coberta de neblina de manhãzinha.
+f0825	Algum dia eu ainda vou aprender a tocar trombone.
+f0826	A caixa-d'água precisa ser limpa a cada seis meses.
+f0827	O tecido é leve, não amassa e seca rapidinho no varal.
+f0828	Aquele prédio antigo vai virar um centro cultural.
+f0829	O quibe frito é crocante por fora e macio por dentro.
+f0830	O transporte público precisa de mais investimento.
+f0831	A aula de geografia foi sobre os rios brasileiros.
+f0832	O cão-guia pode entrar em qualquer estabelecimento.
+f0833	A gente faz churrasco no quintal quando o tempo ajuda.
+f0834	A cidade pequena onde nasci tem uma rua só de comércio.
+f0835	O mais difícil foi convencer as crianças a dormir cedo.
+f0836	Que vergonha!
+f0837	O motorista parou o ônibus e acendeu o pisca-alerta.
+f0838	Erro quatrocentos e quatro, página não encontrada.
+f0839	A umidade do ar está baixíssima, beba bastante água.
+f0840	A caatinga fica verde em poucos dias depois da chuva.
+f0841	O sushi chegou ao Brasil com os imigrantes japoneses.
+f0842	O campeonato brasileiro tem trinta e oito rodadas.
+f0843	O trabalho voluntário melhorou a vida da comunidade.
+f0844	A gravação ficou com chiado por causa do ventilador.
+f0845	O restaurante por quilo da esquina está sempre lotado.
+f0846	De repente, o céu escureceu e começou a cair granizo.
+f0847	O cheiro do pão saindo do forno acordava a rua inteira.
+f0848	Na parede, há uma placa com o nome de todos que ajudaram.
+f0849	A montanha-russa deu três voltas de cabeça para baixo.
+f0850	Puxa vida, esqueci completamente do seu aniversário.
+f0851	O que eu mais gosto no domingo é não ter hora para acordar.
+f0852	Ele disse que viria, mas até agora não deu sinal de vida.
+f0853	O jiu-jítsu brasileiro é praticado no mundo inteiro.
+f0854	O meu avô contava que andava quilômetros para ir à escola.
+f0855	A cidade inteira se preparava para a festa do padroeiro.
+f0856	A Chapada Diamantina tem cachoeiras e grutas incríveis.
+f0857	O fisioterapeuta passou exercícios para fazer em casa.
+f0858	O exército fez um exercício de treinamento no litoral.
+f0859	Minha avó paterna era costureira e meu avô era sapateiro.
+f0860	Mesmo assim, ela aceitou dançar de novo no sábado seguinte.
+f0861	A minha avó diz que quando a formiga sobe a parede, vem chuva.
+f0862	O xerife do faroeste usava uma estrela de metal no peito.
+f0863	O título de eleitor pode ser consultado pelo aplicativo.
+f0864	Com certeza vou lembrar desta viagem para o resto da vida.
+f0865	O marinheiro guardava numa caixa as cartas que nunca enviou.
+f0866	O elevador do prédio quebrou e eu subi oito andares de escada.
+f0867	Os aposentados jogam dominó debaixo das árvores da praça.
+f0868	O teatro municipal foi restaurado e reabriu com uma ópera.
+f0869	Ela leu a carta várias vezes, com os olhos cheios de lágrimas.
+f0870	As Cataratas do Iguaçu ficam na fronteira com a Argentina.
+f0871	A hidroginástica é ótima para quem tem dor nas articulações.
+f0872	Minha mãe guarda os documentos importantes numa pasta azul.
+f0873	Era uma vez uma menina que morava numa casinha no alto da serra.
+f0874	Durante quinze dias, subiram o rio em direção às cabeceiras.
+f0875	A padeira acordava às três da madrugada para sovar a massa.
+f0876	O celular novo tem câmera tripla e bateria que dura dois dias.
+f0877	A fila do caixa eletrônico estava enorme no dia do pagamento.
+f0878	Todos aplaudiram o motorista quando o ônibus voltou a andar.
+f0879	Os trovões assustaram o cachorro, que se escondeu debaixo da cama.
+f0880	Subimos a montanha durante a madrugada para ver o nascer do sol.
+f0881	O ciclone extratropical trouxe ventos fortes para o litoral.
+f0882	O atendimento ao público funciona das oito às dezessete horas.
+f0883	No aniversário do meu pai, a família inteira cantou parabéns.
+f0884	A porta-bandeira e o mestre-sala dançaram em perfeita sintonia.
+f0885	Casaram-se um ano depois, numa manhã de sol, na capela da fazenda.
+f0886	O vídeo tem audiodescrição para pessoas com deficiência visual.
+f0887	De jeito nenhum.
+f0888	A diferença entre os dois modelos está no tamanho da tela e na câmera.
+f0889	Viva os noivos!
+f0890	Quando saiu o resultado, ela tinha sido aprovada em primeiro lugar.
+f0891	Para ligar o aparelho, mantenha o botão pressionado por três segundos.
+f0892	Os passageiros ficaram em silêncio, ouvindo o vento bater nas janelas.
+f0893	Fique com o troco.
+f0894	O arco-íris tem vermelho, laranja, amarelo, verde, azul, anil e violeta.
+f0895	Barra de tarefas.
+f0896	Primeiro lave as mãos, depois corte os legumes e, por fim, acenda o fogo.
+f0897	No fim da festa, estavam rindo das mesmas piadas de quando eram crianças.
+f0898	A moça, já de cabelos brancos, abriu a porta e reconheceu o rosto dele na hora.
+f0899	Oi, quanto tempo!
+f0900	Ah, agora entendi!
+f0901	Pesquisar na web.
+f0902	Ei, espere por mim!
+f0903	Memória quase cheia.
+f0904	Que legal, conta mais!
+f0905	Onde fica o provador?
+f0906	Está chovendo lá fora?
+f0907	A loja aceita cartão?
+f0908	Ele é seu primo, não é?
+f0909	Finalmente chegamos!
+f0910	Até amanhã, durma bem.
+f0911	É mesmo? Eu não sabia.
+f0912	Devagar se vai ao longe.
+f0913	O senhor vai pagar como?
+f0914	Link Esqueci minha senha.
+f0915	Legenda em português.
+f0916	Quem deixou a luz acesa?
+f0917	É para hoje ou para amanhã?
+f0918	Que pena que você não veio!
+f0919	E aí, tudo certo com você?
+f0920	Quanto é o quilo do tomate?
+f0921	Leia o texto em voz alta.
+f0922	Ele fala pelos cotovelos.
+f0923	Não foi isso que eu quis dizer.
+f0924	Opa, quase derrubei o copo.
+f0925	Quer mais um pedaço de bolo?
+f0926	Mensagem nova de Carolina.
+f0927	Planilha de gastos do mês.
+f0928	São quatro e meia da tarde.
+f0929	Não fala assim com a sua irmã.
+f0930	Pois não, em que posso ajudar?
+f0931	O ônibus para nesta esquina?
+f0932	O bambu cresce muito rápido.
+f0933	Chamada perdida de Ricardo.
+f0934	Arquivo baixado com sucesso.
+f0935	Como é que se liga esse aparelho?
+f0936	Olha, eu acho que você tem razão.
+f0937	Qual é o seu prato preferido?
+f0938	O que você quer de aniversário?
+f0939	Coloque o leite na geladeira.
+f0940	A bateria do relógio acabou.
+f0941	Toque duas vezes para ativar.
+f0942	Não sei, preciso pensar melhor.
+f0943	O lençol secou rapidinho no sol.
+f0944	Nenhum resultado encontrado.
+f0945	Instalar, abrir, desinstalar.
+f0946	O pão custa oitenta centavos.
+f0947	O site da loja está fora do ar.
+f0948	O meu irmão é policial militar.
+f0949	O troco veio a mais e eu devolvi.
+f0950	Odeio acordar cedo no domingo.
+f0951	Já terminou de ler aquele livro?
+f0952	Como você descobriu o segredo?
+f0953	Você prefere praia ou montanha?
+f0954	A cidade nunca dorme de verdade.
+f0955	Espera um minutinho que eu já volto.
+f0956	O cardápio do dia está no quadro.
+f0957	Qual é o horário de funcionamento?
+f0958	Deixe o seu recado após o sinal.
+f0959	A grama do campo está muito alta.
+f0960	A mangueira do jardim tem um furo.
+f0961	O pneu furou no meio da estrada.
+f0962	A vacina chegou ao posto de saúde.
+f0963	A tesoura não corta mais o papel.
+f0964	Seta para cima, seta para baixo.
+f0965	A lenha molhada não quis pegar fogo.
+f0966	O mar estava calmo como um espelho.
+f0967	Quantos anos o seu filho tem agora?
+f0968	Você sabe fazer arroz sem queimar?
+f0969	Poxa, que chato que você não pôde vir.
+f0970	Caramba, como esse menino cresceu!
+f0971	O caminhão de mudança chegou cedinho.
+f0972	As folhas secas cobriam a calçada.
+f0973	O vinho tinto manchou a toalha branca.
+f0974	A colcha de retalhos foi feita à mão.
+f0975	Configurações de acessibilidade.
+f0976	O pix caiu na conta na mesma hora.
+f0977	O voo para São Paulo saiu no horário.
+f0978	Será que ela recebeu a minha mensagem?
+f0979	Vixe, esqueci a chave dentro de casa.
+f0980	A ligação caiu, vou tentar de novo.
+f0981	O jacaré tomava sol na beira do rio.
+f0982	O azeite de oliva veio de Portugal.
+f0983	O mel de laranjeira é clarinho e doce.
+f0984	O caçula da família é o mais mimado.
+f0985	O fuzil do soldado era de brinquedo.
+f0986	O drone filmou o casamento do alto.
+f0987	A minha prima está grávida de gêmeos.
+f0988	A faxineira vem às terças e sextas.
+f0989	A fila do pão na padaria anda rápido.
+f0990	Você não esqueceu as chaves, esqueceu?
+f0991	O museu ganhou uma coleção de fósseis.
+f0992	A professora de inglês é de Portugal.
+f0993	O zelador pintou as linhas da quadra.
+f0994	A tinta da parede ainda está fresca.
+f0995	O quadro torto na parede me incomoda.
+f0996	O bode subiu no telhado do galinheiro.
+f0997	O gato do vizinho caça ratos no paiol.
+f0998	O barulho da chuva no telhado me dá sono.
+f0999	O girassol vira para acompanhar o sol.
+f1000	O atalho para colar é control mais vê.
+f1001	A balsa atravessa o rio a cada meia hora.
+f1002	Me avisa se precisar de alguma coisa.
+f1003	A cerração da manhã cobria todo o vale.
+f1004	O sexto colocado não recebeu medalha.
+f1005	O trem bem que poderia passar mais cedo.
+f1006	O anel de noivado tinha uma pedra azul.
+f1007	O corpo humano tem duzentos e seis ossos.
+f1008	O meu pai assobia enquanto faz a barba.
+f1009	O carvão acabou bem no meio do churrasco.
+f1010	A gente se encontra na porta do cinema.
+f1011	O ferro de passar roupa esquentou demais.
+f1012	O funileiro desamassou a porta do carro.
+f1013	A gripe deixou metade da turma em casa.
+f1014	O fiscal multou o motorista apressado.
+f1015	O homem do tempo previu chuva para amanhã.
+f1016	Reproduzir, pausar, avançar, voltar.
+f1017	O tucano tem um bico enorme e colorido.
+f1018	Os vaga-lumes piscavam no meio do mato.
+f1019	O pampa gaúcho é plano e cheio de cavalos.
+f1020	A lua cheia iluminava a estrada de terra.
+f1021	A cozinha nova ganhou um armário de canto.
+f1022	Amanhã de manhã, vamos passear no campo.
+f1023	A construção da ponte durou cinco anos.
+f1024	A água do planeta é quase toda salgada.
+f1025	O batizado do bebê vai ser no mês que vem.
+f1026	Os juros do cheque especial são altíssimos.
+f1027	O parque fica lotado nos domingos de sol.
+f1028	A rua ficou alagada depois do temporal.
+f1029	Os turistas tiraram fotos do pôr do sol.
+f1030	Pediu o mesmo sorvete de coco da infância.
+f1031	Botão de opção Masculino, um de três.
+f1032	Conexão lenta, tentando novamente.
+f1033	Uso do processador em noventa por cento.
+f1034	O jogo terminou empatado em dois a dois.
+f1035	A coruja-buraqueira vive em tocas no chão.
+f1036	A neve no alto da montanha brilhava ao sol.
+f1037	O jornal chegou molhado por causa da chuva.
+f1038	O berço do bebê já está montado no quarto.
+f1039	O condomínio aumentou de novo este mês.
+f1040	O padeiro tira fornadas de pão a cada hora.
+f1041	Por que o ônibus está demorando tanto hoje?
+f1042	Pode ficar tranquilo, ninguém vai saber.
+f1043	O médico pediu exames de sangue e de vista.
+f1044	A ponte velha foi interditada para obras.
+f1045	A escada rolante do shopping está quebrada.
+f1046	O engenheiro revisou a planta do edifício.
+f1047	Responder a todos, encaminhar, excluir.
+f1048	O verão no Nordeste é quente o ano inteiro.
+f1049	O arroz-doce com canela é sobremesa de vó.
+f1050	A aula de pilates melhorou a minha postura.
+f1051	O samba de roda começou na calçada do bar.
+f1052	O cimento secou antes de alisarem o piso.
+f1053	Os mesmos músicos tocam nas duas bandas.
+f1054	Na nossa rua todo mundo se conhece pelo nome.
+f1055	O meu filho aprendeu a amarrar o tênis ontem.
+f1056	Meus pêsames, sinto muito pela sua perda.
+f1057	O café da manhã ficou pronto antes das sete.
+f1058	A carta chegou com três semanas de atraso.
+f1059	O cheiro de bolo de fubá tomou conta da casa.
+f1060	O zumbido do mosquito não me deixou dormir.
+f1061	O evento será no dia primeiro de dezembro.
+f1062	O escorpião se escondeu debaixo do tijolo.
+f1063	O eclipse da lua deixou o céu avermelhado.
+f1064	O nadador quebrou o recorde sul-americano.
+f1065	O inspetor examinou a instalação elétrica.
+f1066	O cadastro no sistema de saúde é gratuito.
+f1067	O carregador original carrega mais rápido.
+f1068	A luz da lua entrava pela janela do quarto.
+f1069	Eles abriram uma lanchonete no bairro vizinho.
+f1070	A senhora do terceiro andar cria passarinhos.
+f1071	A estrela mais brilhante do céu é um planeta.
+f1072	A feijoada de sábado reuniu a família toda.
+f1073	A cachoeira tem uma queda de quarenta metros.
+f1074	Quando se aposentou, resolveu procurá-la.
+f1075	O temporal derrubou a velha figueira da praça.
+f1076	Mais de um milhão de pessoas assistiram ao jogo.
+f1077	O peixinho dourado vive num aquário redondo.
+f1078	Depois da tempestade, o rio ficou barrento.
+f1079	O vôlei de praia é muito popular no litoral.
+f1080	A roda de choro acontece toda sexta na praça.
+f1081	As mãos do padeiro estavam cheias de farinha.
+f1082	O carnaval é a festa mais popular do Brasil.
+f1083	O protocolo do pedido foi enviado por e-mail.
+f1084	A tomada do quarto está solta e solta faísca.
+f1085	O meu sobrinho passa o fim de semana aqui em casa.
+f1086	O meu vizinho lava o carro todo domingo de manhã.
+f1087	O bebê deu os primeiros passos na sala de casa.
+f1088	O meu pai prefere café sem açúcar e bem forte.
+f1089	Minha mãe diz que família é quem está do seu lado.
+f1090	A cidade foi fundada há quase trezentos anos.
+f1091	A arquiteta desenhou uma casa cheia de janelas.
+f1092	A carne está cara, então a gente come mais ovo.
+f1093	A vida no interior é mais calma que na capital.
+f1094	Ficou um pouco apertado, tem um número maior?
+f1095	A estrada de terra fica cheia de lama no inverno.
+f1096	O pescador voltou com o barco cheio de peixes.
+f1097	O relâmpago clareou o quarto por um segundo.
+f1098	Setecentos, oitocentos, novecentos, mil.
+f1099	O vento sul trouxe frio e garoa para a cidade.
+f1100	O tamanduá come milhares de formigas por dia.
+f1101	A plantação de uva fica no alto da serra gaúcha.
+f1102	O chimarrão é amargo, mas a gente se acostuma.
+f1103	A Via Láctea pode ser vista no céu do sertão.
+f1104	A picanha mal passada é a carne mais disputada.
+f1105	O sorvete derreteu antes de chegarmos em casa.
+f1106	A gente pintou a parede da sala de verde-claro.
+f1107	A academia da esquina tem aulas de dança à noite.
+f1108	A reunião de equipe durou mais do que o previsto.
+f1109	O livro agora está exposto no museu da cidade.
+f1110	De manhã, saiu de casa com o coração acelerado.
+f1111	Ligação encerrada, duração de quatro minutos.
+f1112	A senha tem a letra a minúscula e o número cinco.
+f1113	Fez quarenta graus à sombra no último sábado.
+f1114	O apicultor tirou o mel com roupa de proteção.
+f1115	Passe protetor solar mesmo nos dias nublados.
+f1116	O panetone de chocolate esgotou antes do Natal.
+f1117	O juiz expulsou o zagueiro por falta violenta.
+f1118	O fim de semana foi de praia, sol e água de coco.
+f1119	A gente soltou pipa na praia até o vento parar.
+f1120	O tribunal decidiu a favor dos trabalhadores.
+f1121	O bloco de carnaval passou cantando marchinhas.
+f1122	O obstáculo foi superado com muito esforço.
+f1123	O pendrive não é reconhecido pelo computador.
+f1124	O relógio da sala está adiantado dez minutos.
+f1125	A chave reserva fica escondida debaixo do vaso.
+f1126	O meu pai pede pizza toda vez que a minha mãe viaja.
+f1127	A minha chefe pediu o relatório até o fim da tarde.
+f1128	A corrida de táxi até o aeroporto custou caro.
+f1129	O vidraceiro trocou o vidro da janela quebrada.
+f1130	A minha tia é cozinheira num restaurante famoso.
+f1131	Eu vesti a minha melhor camisa para a entrevista.
+f1132	Um momento, por favor, vou transferir a ligação.
+f1133	Visitamos Recife, Olinda, Natal e Fortaleza.
+f1134	A girafa esticou o pescoço para comer as folhas.
+f1135	O ciclista subiu a serra sem descer da bicicleta.
+f1136	O tênis de mesa exige reflexos rapidíssimos.
+f1137	O auxílio emergencial ajudou muitas famílias.
+f1138	O espelho do banheiro ficou embaçado com o vapor.
+f1139	Os filhos do vizinho brincavam de bolinha de gude.
+f1140	As eleições municipais acontecem em outubro.
+f1141	O curso de inglês tem aulas às terças e quintas.
+f1142	A gente mudou de cidade quando eu tinha sete anos.
+f1143	A minha mãe passa café coado no pano todas as manhãs.
+f1144	A estação de trem ganhou elevadores e piso tátil.
+f1145	A cabeleireira cortou meu cabelo curto demais.
+f1146	A atendente pediu desculpas e trocou o produto.
+f1147	Numa noite, uma tempestade quase virou o barco.
+f1148	A senha precisa ter pelo menos oito caracteres.
+f1149	Previsão do tempo, máxima de vinte e oito graus.
+f1150	O jacaré do pantanal pode passar de três metros.
+f1151	O mandacaru floresce quando a chuva está chegando.
+f1152	As estrelas aparecem muito mais longe da cidade.
+f1153	A rabanada é frita e passada no açúcar com canela.
+f1154	A gente passou a tarde jogando baralho na varanda.
+f1155	A internet da operadora caiu no bairro inteiro.
+f1156	O áudio de cinco minutos podia ter sido uma frase.
+f1157	A geladeira velha foi doada para a igreja do bairro.
+f1158	Os garis limparam as ruas logo depois do desfile.
+f1159	O sindicato negociou um aumento de seis por cento.
+f1160	O pato e os patinhos atravessaram a estrada em fila.
+f1161	As abelhas são essenciais para polinizar as flores.
+f1162	A viagem de carro até o Nordeste levou quatro dias.
+f1163	Caminhar trinta minutos por dia já faz diferença.
+f1164	O desfile das escolas de samba passa na televisão.
+f1165	A pizza de muçarela é a mais simples e a mais pedida.
+f1166	A torre da igreja é a construção mais alta da cidade.
+f1167	Meu pai conserta tudo com fita isolante e paciência.
+f1168	A cozinha da minha avó tem um cheiro que eu nunca esqueço.
+f1169	Voltar para a casa dos pais nas férias é sempre bom.
+f1170	A minha avó ficou morando com a minha tia depois disso.
+f1171	Os pedestres atravessam fora da faixa o tempo todo.
+f1172	Eu adoro dias de chuva, desde que eu não precise sair.
+f1173	O que mais me impressionou foi a gentileza das pessoas.
+f1174	Talvez a gente viaje para o sul nas férias de julho.
+f1175	Provavelmente vai chover no fim de semana inteiro.
+f1176	O jornal de hoje trouxe uma notícia surpreendente.
+f1177	A pequena livraria do bairro estava prestes a fechar.
+f1178	O papagaio da minha avó fala o nome de todos os netos.
+f1179	O canário cantava na gaiola pendurada na varanda.
+f1180	No inverno, a gente toma quentão nas festas juninas.
+f1181	O hospital proíbe visitas depois das oito da noite.
+f1182	A cidade de Sorocaba fica no interior de São Paulo.
+f1183	O carro elétrico carrega a bateria na tomada de casa.
+f1184	A antena da operadora foi instalada no alto do morro.
+f1185	O meu pai ensinou todos os filhos a andar de bicicleta.
+f1186	A minha mãe chamava a gente pela janela na hora da janta.
+f1187	A loja de departamentos está em liquidação de verão.
+f1188	A lavanderia lavou o meu terno a tempo do casamento.
+f1189	O chefe elogiou o trabalho da equipe na frente de todos.
+f1190	Minha vizinha planta tomates e manjericão na varanda.
+f1191	Não havia sinal de celular nem nenhuma casa por perto.
+f1192	A levantadora da seleção é uma das melhores do mundo.
+f1193	A câmera do notebook ficou ligada sem eu perceber.
+f1194	A transferência foi agendada para o próximo dia útil.
+f1195	A gente faz pipoca e assiste filme toda sexta à noite.
+f1196	A lâmpada da varanda acende sozinha quando escurece.
+f1197	A universidade federal fica do outro lado da cidade.
+f1198	No dia em que se aposentou, a fila dobrou o quarteirão.
+f1199	Primeiro trocaram olhares, depois um sorriso tímido.
+f1200	A gente parou num posto de beira de estrada para comer.
+f1201	O Rio de Janeiro é conhecido pelo samba e pelas praias.
+f1202	O documentário sobre o oceano ganhou vários prêmios.
+f1203	A bateria da escola tem mais de duzentos ritmistas.
+f1204	A televisão nova tem aplicativos de filmes e séries.
+f1205	O laboratório da universidade estuda energia solar.
+f1206	No fim do ano, já eram trinta alunos lendo em voz alta.
+f1207	O campinho de terra do bairro virou uma quadra sintética.
+f1208	A bruxa do conto de fadas morava numa floresta escura.
+f1209	O presidente fez um pronunciamento em rede nacional.
+f1210	A polícia militar atende pelo número cento e noventa.
+f1211	O meu avô faleceu no ano passado, aos noventa e dois anos.
+f1212	A feira livre acontece toda quarta-feira na rua de cima.
+f1213	Na janela, o menino contava os mandacarus que passavam.
+f1214	Os vizinhos saíram para a calçada com velas e lanternas.
+f1215	Em pouco tempo, a rua virou uma grande roda de cantoria.
+f1216	Mesmo assim, o faroleiro subia a escada todas as noites.
+f1217	O grupo da família tem mensagens de bom-dia todos os dias.
+f1218	Os painéis solares no telhado reduziram a conta de luz.
+f1219	A nossa gata trouxe um passarinho morto para dentro de casa.
+f1220	Os clientes iam lá mais para conversar do que para comprar.
+f1221	Dizia que o mar precisava saber que alguém ainda estava ali.
+f1222	A chuva de verão chega forte e vai embora em poucos minutos.
+f1223	As tartarugas marinhas desovam nesta praia em dezembro.
+f1224	A mangueira do quintal dá manga demais para uma família só.
+f1225	As samambaias penduradas deixam a varanda mais fresca.
+f1226	O ovo de Páscoa caseiro ficou mais gostoso que o comprado.
+f1227	A nova versão do programa mudou todos os menus de lugar.
+f1228	O vulcão de bicarbonato foi o experimento mais popular.
+f1229	O meu avô passa as tardes lendo jornal na cadeira de balanço.
+f1230	A gente divide as tarefas da casa num quadro na geladeira.
+f1231	Às cinco da manhã, percebeu que tinha trocado dois frascos.
+f1232	O congresso aprovou a reforma depois de meses de discussão.
+f1233	A banca de jornal agora vende mais salgadinho do que revista.
+f1234	De vez em quando, eu gosto de passar o dia sem olhar o celular.
+f1235	Viram botos cor-de-rosa, araras e um bando de macacos-aranha.
+f1236	Quando ele morreu, a prefeitura decidiu restaurar o farol.
+f1237	O rapel na cachoeira foi a parte mais emocionante da viagem.
+f1238	O leitor de tela lê em voz alta tudo o que aparece no monitor.
+f1239	A fotossíntese transforma luz em alimento para as plantas.
+f1240	A casa de praia dos meus tios fica fechada quase o ano inteiro.
+f1241	A gente guarda as sacolas plásticas dentro de outra sacola.
+f1242	A papelaria vende material escolar mais barato em janeiro.
+f1243	Gosto de caminhar pelo centro no domingo, quando está vazio.
+f1244	As câmeras de segurança foram instaladas em todas as esquinas.
+f1245	Na estação seguinte, subiu um vendedor de rapadura e cocada.
+f1246	Eu comecei a correr cinco quilômetros três vezes por semana.
+f1247	O meu pai é aposentado, mas ainda faz bicos de eletricista.
+f1248	Se você deixar o pão fora do saco, ele fica duro em poucas horas.
+f1249	Aos quinze, foi chamado para fazer um teste num clube da capital.
+f1250	A partida de futebol de várzea acontece todo domingo de manhã.
+f1251	Minha irmã mais nova ainda tem medo de dormir com a luz apagada.
+f1252	O mercado municipal vende temperos de todos os cantos do país.
+f1253	O aeroporto internacional fica a quarenta minutos do centro.
+f1254	O vinho tinto da região é encorpado, com notas de frutas vermelhas.
+f1255	O serviço de emergência atende pelo número cento e noventa e dois.
+f1256	Ele rebocou o carro até a cidade mais próxima e não quis receber nada.
+f1257	O vendedor de balões chegava à praça todo domingo às três da tarde.
+f1258	O clima da serra é agradável no verão, com dias frescos e noites frias.
+f1259	O parque tem uma pista de caminhada, um lago com patos e uma área para cachorros.
+f1260	Quando cheguei em casa, percebi que tinha esquecido a carteira no restaurante.
+f1261	O livro, que ganhei de presente, conta a história de uma família de imigrantes.
+f1262	A praia é linda, mas no fim de semana fica tão cheia que mal dá para estender a toalha.
+f1263	O meu quarto fica no fundo do corredor, ao lado do banheiro.
+f1264	Meu pai acorda cedo para regar as plantas antes de ir trabalhar.
+f1265	Eu sempre esqueço de tirar o lixo na noite de terça-feira.
+f1266	O nosso apartamento é pequeno, mas tem uma varanda bem gostosa.
+f1267	Minha tia costura vestidos de festa para as vizinhas do prédio.
+f1268	No fim do mês, a gente senta na mesa e faz as contas da casa.
+f1269	O cheiro de feijão cozinhando lembra a minha infância.
+f1270	A porta da cozinha dá direto para o quintal.
+f1271	Quando chove, as crianças ficam em casa assistindo desenho.
+f1272	O meu irmão do meio vive pegando as minhas roupas emprestadas.
+f1273	A casa dos meus avós tem um porão cheio de coisas antigas.
+f1274	O cachorro da família dorme num tapete perto da porta.
+f1275	A minha filha quer ser veterinária quando crescer.
+f1276	Meu marido faz o melhor macarrão do mundo, segundo as crianças.
+f1277	Minha esposa trabalha de casa às segundas e sextas.
+f1278	O armário do banheiro está lotado de remédios vencidos.
+f1279	O fogão tem quatro bocas, mas uma não acende mais.
+f1280	A casa fica silenciosa depois que as crianças dormem.
+f1281	O controle remoto sumiu de novo entre as almofadas.
+f1282	Meu irmão mais velho mora sozinho desde os dezoito anos.
+f1283	Sempre que viajo, minha vizinha cuida das minhas plantas.
+f1284	O chão da cozinha precisa ser encerado.
+f1285	A mesa da sala tem uma perna mais curta que as outras.
+f1286	O meu quarto de criança tinha papel de parede com estrelas.
+f1287	O banheiro de visitas fica perto da entrada.
+f1288	O ar-condicionado da sala pinga água no tapete.
+f1289	A casa nova tem três quartos e um quintal grande.
+f1290	A gente comprou um sofá-cama para receber visitas.
+f1291	O ferro de passar ficou ligado a tarde inteira.
+f1292	O meu primo casou e mudou para o Rio Grande do Sul.
+f1293	Meus avós comemoraram cinquenta anos de casados.
+f1294	O porta-retratos da estante tem uma foto do meu casamento.
+f1295	A vizinha do lado faz aula de piano às quartas.
+f1296	O meu filho mais novo desenha em todas as paredes.
+f1297	Quando a luz acaba, a gente acende velas e conta histórias.
+f1298	O tapete da entrada tem escrito bem-vindo.
+f1299	A gente reformou a cozinha no ano passado.
+f1300	A casa ficou com cheiro de tinta por uma semana.
+f1301	Eu ligo para a minha mãe todos os dias depois do almoço.
+f1302	O meu irmão gêmeo é bem diferente de mim.
+f1303	A vizinha trouxe um prato de canjica para a gente.
+f1304	O meu quarto tem uma estante cheia de livros e discos.
+f1305	A família toda se reúne no Natal na casa da minha tia.
+f1306	O peru de Natal ficou no forno mais tempo do que devia.
+f1307	A gente adotou um cachorro vira-lata no abrigo.
+f1308	A minha casa fica no alto do morro, com vista para o mar.
+f1309	A síndica marcou uma reunião de condomínio para quinta.
+f1310	O porteiro da noite é amigo do meu pai.
+f1311	A garagem do prédio é apertada para dois carros.
+f1312	Eu cresci ouvindo as músicas que meu pai tocava no violão.
+f1313	A minha primeira casa própria foi um apartamento de dois quartos.
+f1314	O meu cunhado sempre queima a linguiça.
+f1315	A minha sobrinha toca flauta doce muito bem.
+f1316	A casa da minha tia tem uma escada em caracol.
+f1317	A minha vizinha cuida de doze gatos.
+f1318	Passamos o domingo inteiro arrumando os armários.
+f1319	A gente toma café da tarde com bolo e queijo.
+f1320	O pote de margarina lá de casa nunca tem margarina dentro.
+f1321	A casa ficou vazia quando os filhos saíram para estudar fora.
+f1322	A minha mãe transformou o meu quarto em escritório.
+f1323	A comida de mãe tem um tempero especial.
+f1324	Na casa da minha tia o almoço sai sempre às duas da tarde.
+f1325	O meu tio conta as mesmas piadas em todos os aniversários.
+f1326	A gente ri das piadas dele mesmo assim.
+f1327	Minha madrinha me deu uma correntinha de ouro no batizado.
+f1328	A família toda foi ao aeroporto buscar meu irmão.
+f1329	Toda a família ajudou a cuidar dela.
+f1330	A prefeitura vai trocar o asfalto da avenida no mês que vem.
+f1331	O semáforo da esquina está quebrado desde segunda-feira.
+f1332	O porteiro do prédio comercial conhece todo mundo pelo nome.
+f1333	O estacionamento do centro cobra quinze reais por hora.
+f1334	O vendedor de frutas me deu uma laranja para provar.
+f1335	O banco abre às dez e fecha às quatro da tarde.
+f1336	O carteiro deixou um aviso de entrega na caixa de correio.
+f1337	O cartório estava fechado para almoço.
+f1338	A agência de empregos tem vagas para atendente e cozinheiro.
+f1339	O motorista do aplicativo chegou em três minutos.
+f1340	O guarda de trânsito apitou para o motorista parar.
+f1341	O viaduto foi fechado para manutenção durante a madrugada.
+f1342	A padaria abre às cinco e meia para os trabalhadores.
+f1343	O garçom anotou o pedido sem usar papel.
+f1344	A sorveteria fecha mais cedo no inverno.
+f1345	A farmácia faz entrega em casa sem cobrar taxa.
+f1346	O frentista calibrou os pneus e limpou o para-brisa.
+f1347	O lava-rápido estava com fila de carros.
+f1348	O salão de beleza estava lotado na véspera do feriado.
+f1349	O chaveiro fez uma cópia da chave em cinco minutos.
+f1350	O sapateiro do centro trabalha no mesmo lugar há quarenta anos.
+f1351	O cinema do centro passa filmes antigos às quartas.
+f1352	A exposição de fotografia vai até o fim do mês.
+f1353	O show na praça reuniu milhares de pessoas.
+f1354	O carnaval de rua cresce a cada ano.
+f1355	O caminhão do lixo passa às segundas, quartas e sextas.
+f1356	A coleta seletiva ainda não chegou ao meu bairro.
+f1357	A escola pública da esquina tem uma biblioteca excelente.
+f1358	O corpo de bombeiros fica a duas ruas daqui.
+f1359	O prefeito inaugurou a praça com uma banda de música.
+f1360	O centro histórico tem casarões coloridos e ruas de pedra.
+f1361	O porto recebe navios de carga do mundo inteiro.
+f1362	A rodovia que liga as duas cidades foi duplicada.
+f1363	O pedágio subiu de novo no começo do ano.
+f1364	A mala chegou com uma roda quebrada.
+f1365	A recepcionista do hotel falava três línguas.
+f1366	O apartamento alugado tinha vista para a lagoa.
+f1367	O corretor mostrou quatro apartamentos numa tarde.
+f1368	O aluguel no centro está cada vez mais caro.
+f1369	A construtora prometeu entregar o prédio em dois anos.
+f1370	O guindaste da obra pode ser visto do meu quarto.
+f1371	O eletricista trocou a fiação de todo o apartamento.
+f1372	O encanador desentupiu a pia em dez minutos.
+f1373	O marceneiro fez uma mesa de madeira maciça.
+f1374	O jardineiro do condomínio poda as árvores uma vez por mês.
+f1375	O zelador cuida da piscina e do salão de festas.
+f1376	Eu trabalho como professor numa escola estadual.
+f1377	O meu cunhado é programador e trabalha de casa.
+f1378	A minha mãe é contadora e adora números.
+f1379	A entrevista de emprego foi marcada para as dez.
+f1380	O gerente fez perguntas sobre a minha experiência.
+f1381	O primeiro dia de trabalho foi cheio de novidades.
+f1382	O cafezinho do escritório é fraco demais.
+f1383	A impressora do escritório vive sem papel.
+f1384	O ar-condicionado da sala de reunião está congelando.
+f1385	O salário caiu na conta antes do dia combinado.
+f1386	As férias coletivas começam no dia vinte.
+f1387	A fábrica de tecidos emprega metade da cidade.
+f1388	O cliente reclamou do atendimento no balcão.
+f1389	A nota fiscal veio com o valor errado.
+f1390	O contador organizou todos os recibos do ano.
+f1391	O supermercado do bairro tem preços melhores que o do centro.
+f1392	O feirante faz desconto no fim da feira.
+f1393	O vendedor ambulante grita para chamar os clientes.
+f1394	O vendedor de milho cozido chegou na porta da escola.
+f1395	O ônibus da madrugada passa de hora em hora.
+f1396	O último metrô sai da estação à meia-noite.
+f1397	Muita gente sai da capital para morar no litoral.
+f1398	Lá, a farmácia fecha ao meio-dia para o almoço.
+f1399	Na cidade grande, ninguém tem tempo para conversar.
+f1400	As ruas do centro ficam desertas depois das sete da noite.
+f1401	O ônibus elétrico é bem mais silencioso que o antigo.
+f1402	A linha de metrô nova vai até o aeroporto.
+f1403	A cidade comemorou o aniversário com fogos e música.
+f1404	Você vai estar em casa no sábado à tarde?
+f1405	Quem foi que deixou a porta da geladeira aberta?
+f1406	Dá para você me emprestar um carregador?
+f1407	Onde é que eu deixei a minha carteira?
+f1408	Você já foi ao Nordeste alguma vez?
+f1409	O que você achou da nova vizinha?
+f1410	Você tem alguma coisa para dor de cabeça?
+f1411	Você não acha que está frio demais para tomar sorvete?
+f1412	Sinceramente, eu não esperava por essa.
+f1413	Que bom que deu tudo certo no final.
+f1414	Não se preocupe, eu te ligo assim que chegar.
+f1415	Peraí, deixa eu ver se entendi direito.
+f1416	Não acredito que você fez isso sozinho!
+f1417	Fazer o quê, acontece.
+f1418	Paciência, a gente tenta de novo amanhã.
+f1419	De nada, foi um prazer.
+f1420	Com licença, essa cadeira está ocupada?
+f1421	Feliz aniversário, muitos anos de vida!
+f1422	Boa sorte na prova de amanhã.
+f1423	Parabéns, você mereceu essa promoção.
+f1424	Sério? Eu jamais imaginaria.
+f1425	Eu concordo em parte com você.
+f1426	Na minha opinião, a gente deveria esperar mais um pouco.
+f1427	Eu morro de medo de barata.
+f1428	O professor de matemática explica muito bem.
+f1429	A minha vizinha sabe da vida de todo mundo.
+f1430	De grão em grão a galinha enche o papo.
+f1431	Quem espera sempre alcança.
+f1432	Cada macaco no seu galho.
+f1433	A gente se vê na festa, então.
+f1434	Me dá só mais cinco minutos.
+f1435	Não esquece de trazer o guarda-chuva.
+f1436	Não deixa a comida esfriar.
+f1437	Não faço a menor ideia.
+f1438	Não tem problema, a gente remarca.
+f1439	Não tenho nada contra, mas também não tenho nada a favor.
+f1440	Acho que sim.
+f1441	Acho que não.
+f1442	Com certeza.
+f1443	Pode deixar.
+f1444	Tanto faz.
+f1445	Sei lá.
+f1446	Já volto.
+f1447	Até a próxima.
+f1448	Uau, que vista maravilhosa!
+f1449	Ah, não, começou a chover de novo.
+f1450	Alô? Quem fala?
+f1451	O pedido chega em quarenta minutos.
+f1452	A senhora prefere mesa perto da janela?
+f1453	A conta, por favor.
+f1454	Tem desse sapato no número trinta e oito?
+f1455	Vocês fazem entrega?
+f1456	Tem estacionamento aqui perto?
+f1457	Quero fazer uma reclamação sobre o produto.
+f1458	O produto veio com defeito e eu quero trocar.
+f1459	Vou ver o que posso fazer pelo senhor.
+f1460	Eu acho que as cidades deveriam ter mais parques e menos estacionamentos.
+f1461	O livro começa devagar, mas a partir do terceiro capítulo fica impossível de largar.
+f1462	O mercado estava cheio de barracas coloridas vendendo frutas, flores e artesanato.
+f1463	O queijo da serra é curado por meses e tem um sabor forte e levemente picante.
+f1464	O caminho até a cachoeira é fácil no começo e fica bem mais difícil no final.
+f1465	O português do Brasil é falado de maneiras muito diferentes de norte a sul.
+f1466	No Nordeste, o jeito de falar varia muito de um estado para o outro.
+f1467	Para não esquecer os compromissos, eu anoto tudo numa agenda de papel.
+f1468	Quanto mais eu estudo, mais percebo que tenho muito para aprender.
+f1469	Quanto maior o desconto, mais rápido os produtos somem das prateleiras.
+f1470	A razão de tanto barulho era uma festa de aniversário no apartamento de cima.
+f1471	A causa do incêndio foi um curto-circuito na fiação antiga.
+f1472	A solução foi mais simples do que a gente imaginava.
+f1473	O segredo da receita é deixar a massa descansar a noite inteira na geladeira.
+f1474	A vantagem de morar perto do trabalho é poder ir a pé.
+f1475	Ainda não decidi se vou fazer faculdade de direito ou de medicina.
+f1476	De manhã cedo, a praia fica vazia e silenciosa.
+f1477	No final das contas, a viagem saiu mais barata do que a gente esperava.
+f1478	Por isso, da próxima vez vamos procurar outro lugar.
+f1479	Ou seja, nem tudo foi perfeito, mas valeu a pena.
+f1480	Aliás, você já experimentou o pão de mel daquela padaria?
+f1481	Posso abrir a janela?
+f1482	Você gostou do presente?
+f1483	Ele chegou bem em casa?
+f1484	Você lembra o nome dela?
+f1485	A reunião ainda está de pé?
+f1486	Seu irmão vai à festa também?
+f1487	Dá para ouvir o barulho daí?
+f1488	Você trancou a porta da frente?
+f1489	Onde fica a estação de metrô mais próxima?
+f1490	Quanto custa esse casaco?
+f1491	Como foi a viagem?
+f1492	Quando começam as aulas?
+f1493	Quantas pessoas vêm para o jantar?
+f1494	O que aconteceu com o computador?
+f1495	Como se chama aquela música?
+f1496	Que horas são agora?
+f1497	Por onde vocês entraram?
+f1498	Quanto tempo leva até a praia?
+f1499	Onde você comprou esse sapato?
+f1500	Vai pagar no dinheiro ou no cartão?
+f1501	Bonito, não acha?
+f1502	Ué, a porta não estava trancada?
+f1503	Que dia lindo!
+f1504	Que susto você me deu!
+f1505	Parabéns pela formatura!
+f1506	Nossa, como você cresceu!
+f1507	Que delícia de comida!
+f1508	Socorro, alguém me ajuda!
+f1509	Não acredito que deu certo!
+f1510	Puxa, que azar!
+f1511	Feliz ano-novo para todos!
+f1512	Desligue o fogão antes de sair.
+f1513	Me espere na entrada do prédio.
+f1514	Vire à direita no segundo semáforo.
+f1515	Aperte o cinto de segurança.
+f1516	Fale mais devagar, por favor.
+f1517	Na mala levei camisas, calças, meias e um casaco.
+f1518	O rapaz que mora no apartamento de cima toca bateria todas as noites.
+f1519	Enquanto a água fervia, ela picou a cebola e separou os temperos.
+f1520	Apesar do frio, as crianças insistiram em tomar banho de piscina.
+f1521	Por incrível que pareça, o gato voltou sozinho para casa.
+f1522	Bom dia, tudo bem com você?
+f1523	Muito obrigado pela ajuda.
+f1524	Com licença, posso passar?
+f1525	Tchau, a gente se fala depois.
+f1526	Hum, deixa eu pensar um pouco.
+f1527	Sim, eu vou.
+f1528	Não, obrigado.
+f1529	Talvez amanhã.
+f1530	Calma, vai dar tudo certo.
+f1531	O ônibus atrasou por causa da chuva forte.
+f1532	Ele guardou as chaves na gaveta da cozinha.
+f1533	A biblioteca da cidade abre cedo aos sábados.
+f1534	O cachorro late sempre que o carteiro passa.
+f1535	A professora explicou a lição com muita calma.
+f1536	Nós vamos viajar para o litoral no fim do ano.
+f1537	O trânsito na avenida principal estava parado.
+f1538	Ela trabalha num hospital perto da estação.
+f1539	Meu irmão aprendeu a tocar violão sozinho.
+f1540	A padaria da esquina vende pão de queijo quentinho.
+f1541	Deixei o celular carregando em cima da mesa.
+f1542	O filme começa daqui a vinte minutos.
+f1543	A água do rio está gelada nesta época.
+f1544	O jantar de ontem foi arroz, feijão e salada.
+f1545	A reunião foi adiada para a semana que vem.
+f1546	O gato dorme o dia inteiro no sofá da sala.
+f1547	Esqueci o guarda-chuva no táxi.
+f1548	Minha avó conta histórias da roça com saudade.
+f1549	O time ganhou o campeonato depois de dez anos.
+f1550	O pedreiro terminou o muro antes do previsto.
+f1551	Meu tio conserta relógios há mais de trinta anos.
+f1552	O sol nasceu atrás das montanhas.
+f1553	A menina desenhou um dragão verde no caderno.
+f1554	O supermercado fecha às dez da noite.
+f1555	O telhado precisa de reparos antes das chuvas.
+f1556	A orquestra tocou uma valsa no encerramento.
+f1557	O vizinho do lado está reformando a casa.
+f1558	A farmácia vinte e quatro horas fica na praça.
+f1559	A chuva de granizo assustou os moradores.
+f1560	O garçom trouxe a conta sem que ninguém pedisse.
+f1561	A cidade inteira parou para ver o desfile.
+f1562	O fogão a lenha deixa a comida com outro sabor.
+f1563	O avião pousou com quarenta minutos de atraso.
+f1564	A lâmpada da cozinha queimou de novo.
+f1565	As crianças brincavam de esconde-esconde no quintal.
+f1566	O porteiro avisou que a encomenda chegou.
+f1567	A neblina cobriu a rodovia logo cedo.
+f1568	O lixo reciclável é recolhido às quintas-feiras.
+f1569	A costureira ajustou a barra da calça.
+f1570	O coral ensaia todas as terças à noite.
+f1571	O hotel fica a duas quadras da praia.
+f1572	O canteiro de flores amarelas atrai abelhas.
+f1573	A enfermeira mediu a pressão do paciente.
+f1574	O trem parte da plataforma quatro.
+f1575	A vila de pescadores fica no fim da praia.
+f1576	O silêncio da madrugada foi quebrado por um trovão.
+f1577	O sapateiro trocou a sola da minha bota.
+f1578	A conta de luz veio mais alta este mês.
+f1579	A fazenda tem vacas, cavalos e galinhas.
+f1580	O sorvete de chocolate acabou rapidinho.
+f1581	Ela guardou as fotos antigas numa caixa de sapatos.
+f1582	A banda tocou até de madrugada.
+f1583	A explosão de fogos iluminou o céu.
+f1584	O táxi esperou na frente do aeroporto.
+f1585	A torta de limão foi um sucesso na festa.
+f1586	O motorista desviou de um buraco enorme.
+f1587	A academia abre às seis da manhã.
+f1588	O vaso de cristal era presente de casamento.
+f1589	A boneca de pano perdeu um dos olhos.
+f1590	O advogado leu o contrato com atenção.
+f1591	O caderno de receitas era da minha bisavó.
+f1592	A chaleira apitou no fogão.
+f1593	O barulho da obra começa às oito.
+f1594	A lagoa congelou durante a noite.
+f1595	O pão francês saiu do forno agora.
+f1596	A bicicleta ficou presa na grade do portão.
+f1597	A tempestade derrubou a rede elétrica do bairro.
+f1598	O balão subiu devagar sobre o vale.
+f1599	A floresta amazônica abriga milhares de espécies.
+f1600	A turma do segundo ano visitou o zoológico.
+f1601	O jogo de xadrez durou quase três horas.
+f1602	O aquecedor deixou o quarto confortável.
+f1603	Meu sobrinho perdeu o primeiro dente de leite.
+f1604	O pipoqueiro da praça já conhece meu pedido.
+f1605	A sopa de legumes estava salgada.
+f1606	O ventilador de teto gira devagar.
+f1607	A borracha apagou o rabisco sem deixar marca.
+f1608	O velho marinheiro contava lendas do mar.
+f1609	A rodoviária estava cheia na véspera do feriado.
+f1610	O trigo dourado balançava com o vento.
+f1611	O secador de cabelo parou de funcionar.
+f1612	A frigideira nova não gruda nada.
+f1613	A notícia se espalhou rapidamente pela vizinhança.
+f1614	O sinal de trânsito ficou amarelo.
+f1615	O pianista tocou de olhos fechados.
+f1616	A mochila pesava mais do que eu imaginava.
+f1617	A lixeira do escritório transbordou.
+f1618	A tartaruga atravessou a estrada devagar.
+f1619	O sino da escola tocou para o recreio.
+f1620	A trilha até o mirante leva duas horas.
+f1621	A empada de palmito acabou primeiro.
+f1622	O anel escorregou do dedo e caiu no ralo.
+f1623	A plateia aplaudiu de pé.
+f1624	O feirante gritava o preço das frutas.
+f1625	A orquídea floresceu depois de dois anos.
+f1626	O helicóptero sobrevoou a praia.
+f1627	A goteira molhou o tapete da sala.
+f1628	O gelo derreteu dentro do copo.
+f1629	O cofre estava trancado com senha.
+f1630	A abelha pousou na flor de laranjeira.
+f1631	O carrinho de compras tem uma roda bamba.
+f1632	A bússola apontava para o norte.
+f1633	O chiclete grudou na sola do sapato.
+f1634	A brisa do mar refresca o fim de tarde.
+f1635	O ônibus escolar passa às seis e meia.
+f1636	A arquibancada estava lotada de torcedores.
+f1637	A cobra se escondeu debaixo da pedra.
+f1638	O balde de água fria acordou todo mundo.
+f1639	A tia Lúcia faz o melhor pudim da família.
+f1640	O dentista recomendou usar fio dental.
+f1641	O jornaleiro abre a banca às cinco.
+f1642	A rampa de acesso foi construída na entrada.
+f1643	O galo cantou antes de clarear.
+f1644	O pêssego em calda é a sobremesa do domingo.
+f1645	A vitrine da loja exibia sapatos coloridos.
+f1646	O lagarto se esconde nas frestas do muro.
+f1647	A cantora esqueceu a letra no meio da música.
+f1648	O gato cresceu e virou o melhor caçador de ratos da vila.
+f1649	Muitos anos depois, a menina ainda se lembrava daquela manhã de chuva.
+f1650	Ele conhecia cada pedra do rio e cada curva da margem.
+f1651	Certa vez, ficou três dias perdido no meio da neblina.
+f1652	Quando voltou, a vila inteira estava na praia esperando por ele.
+f1653	Naquela noite, todos comeram peixe assado e ouviram a história da viagem.
+f1654	O professor chegou à aldeia numa tarde quente de janeiro.
+f1655	Trazia uma mala de livros e uma caixa de giz.
+f1656	A escola era uma sala só, com bancos de madeira e um quadro rachado.
+f1657	No primeiro dia, apareceram sete crianças descalças e curiosas.
+f1658	A banda de música ensaiava no coreto todas as noites.
+f1659	No dia da festa, a procissão saiu da igreja ao meio-dia.
+f1660	Eram cartas para uma moça que ele conhecera num porto distante.
+f1661	A chuva caía forte quando o carro quebrou no meio da estrada.
+f1662	Depois de uma hora, passou um caminhoneiro e parou para ajudar.
+f1663	A loja de discos do centro resistiu a todas as crises.
+f1664	Quando ele fechou as portas, a rua inteira fez uma despedida.
+f1665	Ficaram juntos por mais de sessenta anos.
+f1666	O cientista passou a noite inteira no laboratório tentando entender o resultado.
+f1667	A expedição partiu de Manaus num barco carregado de mantimentos.
+f1668	Voltaram cansados, mas com centenas de fotos e anotações.
+f1669	A tempestade de areia cobriu a estrada em poucos minutos.
+f1670	Na biblioteca antiga, havia um livro que ninguém conseguia abrir.
+f1671	Quando a luz acabou, a cidade inteira ficou no escuro.
+f1672	Quando a luz voltou, ninguém quis entrar em casa.
+f1673	Ela conhecia cada um pelo nome e sabia o pedido de cor.
+f1674	Agora a luz voltou a girar sobre as ondas.
+f1675	Depois de anos morando fora, ele voltou para a cidade onde nasceu.
+f1676	A sorveteria da esquina ainda estava lá, com o mesmo balcão de mármore.
+f1677	Ele contava que tinha virado médico por causa das aulas dela.
+f1678	Na semana seguinte, os dois se encontraram para um café.
+f1679	No casamento da sobrinha, acabaram sentados na mesma mesa.
+f1680	Dentro havia moedas antigas, fotografias e um diário.
+f1681	O diário contava a história da fundação da cidade.
+f1682	Os historiadores passaram meses estudando cada página.
+f1683	Na véspera da prova, a estudante não conseguia dormir.
+f1684	Revisou as anotações até a madrugada, tomando chá de camomila.
+f1685	A prova foi mais fácil do que ela esperava.
+f1686	Botão Enviar.
+f1687	Caixa de seleção Lembrar senha, não marcada.
+f1688	Caixa de seleção Aceito os termos, marcada.
+f1689	Campo de edição Senha, protegido.
+f1690	Menu Arquivo, submenu.
+f1691	Caixa de diálogo Deseja salvar as alterações?
+f1692	Barra de progresso, cinquenta por cento.
+f1693	Tabela com quatro colunas e doze linhas.
+f1694	Linha três, coluna dois, valor total.
+f1695	Fim da lista.
+f1696	Lista com sete itens.
+f1697	Imagem sem descrição.
+f1698	Gráfico, vendas por mês.
+f1699	Área de trabalho.
+f1700	Lixeira, vazia.
+f1701	Volume no máximo.
+f1702	Você tem três notificações novas.
+f1703	Reiniciando o computador.
+f1704	Selecionar tudo.
+f1705	Carregando, aguarde.
+f1706	Pasta Documentos, vinte e três itens.
+f1707	Arrastar e soltar.
+f1708	Leitor de tela ativado.
+f1709	Velocidade da fala aumentada.
+f1710	Wi-Fi conectado à rede de casa.
+f1711	Tela bloqueada.
+f1712	Alarme definido para as seis e meia.
+f1713	Saldo disponível, mil duzentos e quarenta reais.
+f1714	Pagamento aprovado.
+f1715	Pedido número quatro mil e dezoito a caminho.
+f1716	Caixa de entrada, dezessete mensagens não lidas.
+f1717	O site não está respondendo.
+f1718	Vídeo em pausa, dois minutos e dez segundos.
+f1719	Nova versão do sistema operacional.
+f1720	Privacidade e segurança.
+f1721	Hoje é segunda-feira, doze de março.
+f1722	Agora são nove e quinze da manhã.
+f1723	Estamos em dois mil e vinte e seis.
+f1724	A conta deu cento e trinta e sete reais e cinquenta centavos.
+f1725	O apartamento fica no décimo quarto andar.
+f1726	Ele chegou em segundo lugar na corrida.
+f1727	Faltam três dias para o feriado.
+f1728	A distância é de duzentos e cinquenta quilômetros.
+f1729	Trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa, cem.
+f1730	O capítulo sete começa na página cento e doze.
+f1731	Abre parênteses, fecha parênteses.
+f1732	Ponto de exclamação, ponto de interrogação.
+f1733	No sul do país, às vezes neva nas cidades mais altas.
+f1734	A seca deste ano deixou o reservatório quase vazio.
+f1735	Os agricultores esperam a chuva para começar o plantio.
+f1736	O arco-íris apareceu depois da chuva da tarde.
+f1737	As ondas estavam altas demais para nadar.
+f1738	A areia da praia estava quente como brasa.
+f1739	Os coqueiros balançavam com a brisa do mar.
+f1740	O pescador jogou a rede ao amanhecer.
+f1741	O bicho-preguiça passa quase o dia todo dormindo.
+f1742	O bem-te-vi canta o próprio nome.
+f1743	As formigas carregavam folhas maiores que elas.
+f1744	A aranha teceu uma teia entre os galhos.
+f1745	A vaca deu cria durante a madrugada.
+f1746	O boi pastava tranquilo no meio do campo.
+f1747	As ovelhas foram tosquiadas antes do verão.
+f1748	O porco rolava na lama para se refrescar.
+f1749	As galinhas ciscavam no terreiro.
+f1750	O galo cantou três vezes antes do sol nascer.
+f1751	O cachorro do sítio cuida das cabras.
+f1752	O periquito fugiu e pousou na mangueira.
+f1753	A tartaruga da casa tem mais de trinta anos.
+f1754	O pantanal fica alagado durante metade do ano.
+f1755	A Serra da Mantiqueira é ótima para fazer trilhas.
+f1756	O pico mais alto do Brasil fica no Amazonas.
+f1757	O saco de dormir não esquentou o suficiente.
+f1758	A água da nascente é cristalina e geladíssima.
+f1759	As queimadas deixaram o céu cinzento por dias.
+f1760	Os brigadistas trabalharam dia e noite contra o fogo.
+f1761	O desmatamento ameaça muitas espécies.
+f1762	O guarda-parque explicou as regras da trilha.
+f1763	O cacto guarda água para os meses de seca.
+f1764	O pé de jabuticaba fica coberto de frutinhas pretas.
+f1765	O cajueiro mais antigo fica em Natal.
+f1766	A castanheira pode viver centenas de anos.
+f1767	O trator passou arando a terra vermelha.
+f1768	O adubo de esterco deixa a terra mais fértil.
+f1769	A vindima acontece entre janeiro e março.
+f1770	A ponte de madeira balançava a cada passo.
+f1771	O barco desceu o rio por três dias até a vila.
+f1772	A cidade histórica de Ouro Preto fica entre montanhas.
+f1773	Em Gramado, as casas parecem saídas de um conto de fadas.
+f1774	São Paulo tem restaurantes de quase todos os países.
+f1775	O nascer do sol na praia vale cada minuto de sono perdido.
+f1776	A geada deixou o pasto todo branco.
+f1777	Os passarinhos desaparecem quando vai chover.
+f1778	O cheiro de terra molhada é o meu preferido.
+f1779	O jardim botânico tem estufas com plantas do mundo todo.
+f1780	A planta da sala morreu porque eu esqueci de regar.
+f1781	Marquei uma consulta com o clínico geral para a semana que vem.
+f1782	A pressão estava doze por oito, normal para a minha idade.
+f1783	A dor nas costas melhorou depois das sessões de alongamento.
+f1784	O dentista disse que eu preciso tratar um canal.
+f1785	A vacina da gripe está disponível no posto de saúde.
+f1786	O pediatra mandou dar bastante líquido e deixar descansar.
+f1787	O plantão do pronto-socorro estava cheio de gente gripada.
+f1788	A farmacêutica explicou como usar o inalador.
+f1789	A recuperação vai levar pelo menos um mês.
+f1790	A nutricionista montou um cardápio com mais verduras.
+f1791	Dormir oito horas por noite ajuda a memória.
+f1792	O estresse do trabalho estava me dando dor de cabeça.
+f1793	O plano de saúde cobriu os exames do coração.
+f1794	O cardiologista pediu um teste de esforço na esteira.
+f1795	O corte no dedo precisou de três pontos.
+f1796	O curativo deve ser trocado todos os dias.
+f1797	A queimadura de sol deixou as minhas costas vermelhas.
+f1798	Não deixe água parada nos vasos de planta.
+f1799	A campanha de vacinação vai até o fim do mês.
+f1800	O pão de queijo mineiro leva polvilho e queijo meia-cura.
+f1801	A pamonha de milho verde é comida de festa junina.
+f1802	A tapioca com queijo coalho é o meu café da manhã preferido.
+f1803	O churrasco gaúcho é assado em espetos sobre a brasa.
+f1804	O frango de padaria gira no espeto e perfuma a rua.
+f1805	A pizza de calabresa é a mais vendida da pizzaria.
+f1806	A esfiha aberta de carne vem com limão.
+f1807	Asse em forno médio por quarenta minutos.
+f1808	Deixe a massa descansar por meia hora antes de abrir.
+f1809	A panela de pressão apitou e o feijão ficou pronto.
+f1810	O arroz grudou no fundo da panela.
+f1811	O atacante marcou dois gols no primeiro tempo.
+f1812	O clássico do domingo terminou empatado.
+f1813	O estádio estava lotado, com mais de sessenta mil pessoas.
+f1814	A ginasta fez uma apresentação perfeita na trave.
+f1815	O maratonista correu quarenta e dois quilômetros em pouco mais de duas horas.
+f1816	A corrida de rua de domingo fechou a avenida da praia.
+f1817	O skate entrou para os jogos olímpicos.
+f1818	O surfe brasileiro conquistou medalhas de ouro.
+f1819	A capoeira mistura luta, dança e música.
+f1820	A aula de judô começa com uma reverência ao professor.
+f1821	A academia estava cheia na primeira semana do ano.
+f1822	A natação foi o primeiro esporte que eu aprendi.
+f1823	O truco é o jogo de cartas mais barulhento que existe.
+f1824	O dominó dos aposentados vai até o fim da tarde.
+f1825	O videogame novo chegou junto com três jogos.
+f1826	A comédia nova é a mais assistida do ano.
+f1827	O livro que estou lendo tem quase seiscentas páginas.
+f1828	A biblioteca empresta até três livros por vez.
+f1829	O show de rock acabou depois da meia-noite.
+f1830	O sertanejo universitário domina as rádios do interior.
+f1831	O violeiro tocou modas antigas da roça.
+f1832	O festival de cinema exibiu filmes de vinte países.
+f1833	A peça de teatro ficou em cartaz por seis meses.
+f1834	O piquenique no parque teve sanduíche, suco e frutas.
+f1835	O passeio de barco pela baía durou duas horas.
+f1836	A tirolesa atravessa o rio a trinta metros de altura.
+f1837	O exame de táxi exige que o motorista conheça bem a cidade.
+f1838	O próximo ônibus sai daqui a seis minutos.
+f1839	A máxima de hoje é de trinta e dois graus.
+f1840	A ilha tem uma trilha que leva até um mirante.
+f1841	O ninho do passarinho caiu com a ventania.
+f1842	O sonho dele é conhecer o Japão.
+f1843	O vinho e a lenha deixaram a noite mais quente.
+f1844	As lições de casa ficaram para depois.
+f1845	O homem do sítio vendeu um tatu-bola e um jabuti.
+f1846	O tempo bom voltou depois de uma semana de chuva.
+f1847	O cinto de segurança salvou a vida do motorista.
+f1848	O quinto andar tem uma vista bonita da cidade.
+f1849	O sangue do doador foi enviado ao hospital.
+f1850	O ritmo do coração estava acelerado.
+f1851	O helicóptero aterrissou no topo do prédio.
+f1852	O apartamento número doze fica no segundo andar.
+f1853	O prato de bacalhau com grão-de-bico é tradição na Sexta-feira Santa.
+f1854	O clima frio favorece as plantações de trigo.
+f1855	O livro de receitas estava cheio de anotações à mão.
+f1856	O plástico demora séculos para se decompor.
+f1857	A planta da casa foi aprovada pela prefeitura.
+f1858	O mostrador do relógio é de vidro.
+f1859	O asfalto derreteu com o calor.
+f1860	A rasgadura na calça foi costurada à mão.
+f1861	O delivery do restaurante chegou quentinho.
+f1862	O shopping abre às dez nos domingos.
+f1863	O gol do brasileiro foi o mais bonito da rodada.
+f1864	A gelatina de morango é a sobremesa das crianças.
+f1865	O quilo do feijão subiu de preço.
+f1866	O ferro de passar ficou ligado e quase queimou a roupa.
+f1867	O garoto correu atrás do cachorro até a esquina.
+f1868	O porto de Santos é o maior da América do Sul.
+f1869	O papel do jornal amarela com o tempo.
+f1870	O azul do mar mudava de tom ao longo do dia.
+f1871	O pastel de feira é frito na hora.
+f1872	O computador travou bem na hora de salvar o trabalho.
+f1873	A tela do meu celular trincou quando ele caiu da mesa.
+f1874	O aplicativo do banco pede a digital para entrar.
+f1875	O teclado sem fio parou de funcionar por falta de pilha.
+f1876	O notebook esquenta muito quando eu assisto vídeos.
+f1877	O sistema pediu para atualizar e demorou quarenta minutos.
+f1878	O atalho para copiar é control mais cê.
+f1879	A linha braille mostra o texto em pontos que se levantam.
+f1880	O site novo da prefeitura não é acessível para leitores de tela.
+f1881	O assistente de voz liga as luzes da sala sozinho.
+f1882	O relógio inteligente conta os meus passos e mede os batimentos.
+f1883	O microfone estava desligado e ninguém me ouviu.
+f1884	A mensagem foi apagada para todos.
+f1885	O e-mail foi parar na caixa de spam.
+f1886	A segunda via do boleto pode ser emitida pela internet.
+f1887	O código de rastreio mostra que o pacote saiu para entrega.
+f1888	A previsão do tempo anunciou uma frente fria para o fim de semana.
+f1889	O debate entre os candidatos foi tenso.
+f1890	O ministro da saúde anunciou uma nova campanha de vacinação.
+f1891	A bolsa de valores fechou em alta.
+f1892	A taxa de desemprego caiu pelo terceiro mês seguido.
+f1893	O telescópio espacial fotografou galáxias muito distantes.
+f1894	Os astronautas passaram seis meses na estação espacial.
+f1895	Os cientistas descobriram uma nova espécie de sapo na Amazônia.
+f1896	A Terra leva trezentos e sessenta e cinco dias para dar a volta no Sol.
+f1897	O coração bate cerca de cem mil vezes por dia.
+f1898	A água ferve a cem graus ao nível do mar.
+f1899	Os alunos fizeram uma feira de ciências no ginásio.
+f1900	O professor de história falou sobre a independência do Brasil.
+f1901	A redação do vestibular pediu um texto dissertativo.
+f1902	O resultado do vestibular sai no fim de janeiro.
+f1903	A matrícula na faculdade precisa ser feita pessoalmente.
+f1904	A bolsa de estudos cobre metade da mensalidade.
+f1905	A aula de libras foi a mais interessante do semestre.
+f1906	O cardápio em braille foi um pedido dos clientes.
+f1907	O caixa eletrônico tem saída de áudio para fone de ouvido.
+f1908	O documento de identidade pode ser emitido no poupatempo.
+f1909	A carteira de motorista vence daqui a dois meses.
+f1910	O passaporte demora cerca de dez dias para ficar pronto.
+f1911	A senha de atendimento preferencial é para idosos, gestantes e pessoas com deficiência.
+f1912	Os bombeiros atendem pelo número cento e noventa e três.
+f1913	O aplicativo de mapas sugeriu um caminho mais curto.
+f1914	A conta do celular veio com cobranças que eu não reconheço.
+f1915	O plano de internet tem franquia de trinta gigas.
+f1916	A bateria do celular estufou e precisou ser trocada.
+f1917	A senha do Wi-Fi da escola fica com a secretaria.
+f1918	O editor de texto corrige os erros de ortografia.
+f1919	O corretor automático trocou a palavra e mudou o sentido da frase.
+f1920	A legenda automática do vídeo escreveu tudo errado.
+f1921	A sintetizadora de voz leu o texto com um sotaque estranho.
+f1922	A voz do computador melhorou muito nos últimos anos.
