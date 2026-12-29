@@ -4,7 +4,7 @@ uso: python tools/make_cmudict.py caminho/cmudict.dict caminho/LICENSE
 
 Fica só a primeira pronúncia de cada palavra (as variantes "palavra(2)" saem),
 em ARPAbet com os dígitos de tônica (1 primária, 2 secundária, 0 átona);
-a g2p do inglês (src/g2p_en.c) converte para os fonemas do Rose.
+a g2p do inglês (engine/src/g2p_en.rs) converte para os fonemas do Rose.
 """
 import re, sys, os
 

@@ -41,6 +41,13 @@ pub const EN_TUNE: u32 = 12;
 pub const EN_HEADSTEP: u32 = 14;
 /// fim de frase alonga mais as vogais curtas (bit, bet, but) que as longas
 pub const EN_FINLAX: u32 = 15;
+/* modelos treinados em fala americana gravada (Flite/Festival, flite.txt) */
+/// duração de cada som pela árvore de duração
+pub const EN_FLDUR: u32 = 17;
+/// acentos de tom, tons de fronteira e F0 por sílaba pelos modelos
+pub const EN_FLF0: u32 = 18;
+/// faixa de tom mais larga: o diagnóstico preferiu o tom exagerado
+pub const EN_WIDE: u32 = 19;
 /* testados e descartados: 6 (r final mais forte), 8 (r inicial mais grave),
    13 (r com a cor da vogal), 16 (vogal e nasal curtas antes de surda) */
 
@@ -133,6 +140,8 @@ pub struct RoseData {
     pub weak: KvTab,
     pub sym: Vec<SymDef>,
     pub emo: Vec<EmoDef>,
+    /// inglês: modelos de prosódia do Flite (flite.txt), ou None
+    pub fl: Option<std::sync::Arc<crate::flite::Flite>>,
 }
 
 impl RoseData {
@@ -617,6 +626,7 @@ pub fn data_load(dir: &[u8]) -> Result<RoseData, String> {
         weak: KvTab::new(),
         sym: Vec::new(),
         emo: Vec::new(),
+        fl: None,
     };
     {
         /* idioma pelo nome da pasta: .../en-US = inglês */
@@ -670,6 +680,7 @@ pub fn data_load(dir: &[u8]) -> Result<RoseData, String> {
     if d.lang == LANG_EN {
         d.dict = load_dict(&join(dir, "cmudict.txt"));
         d.weak = load_kv(&join(dir, "fraco.txt"));
+        d.fl = crate::flite::flite_load(&join(dir, "flite.txt")).map(std::sync::Arc::new);
     }
 
     let mut sv = Vec::new();

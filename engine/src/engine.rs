@@ -117,6 +117,14 @@ fn add_word(d: &RoseData, ph: &mut PhVec, w: &[u8], prev: Option<&[u8]>, widx: i
     let en = d.lang == LANG_EN;
     let (wh1, whp, cues) = if en { (WH1_EN, WH_PRE_EN, CUES_EN) } else { (WH1, WH_PRE, CUES) };
     g2p_word_ctx(d, w, prev, ph);
+    if en {
+        if let Some(fl) = &d.fl {
+            let gp = crate::flite::flite_gpos(fl, w) as u8;
+            for x in &mut ph[st..] {
+                x.gp = gp;
+            }
+        }
+    }
     if (widx == 0 && in_list(Some(w), wh1)) || (widx == 1 && in_list(prev, whp) && in_list(Some(w), wh1)) {
         let e = ph.len();
         tag_range(ph, st, e, TAG_WH);

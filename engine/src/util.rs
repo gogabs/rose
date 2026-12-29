@@ -210,6 +210,8 @@ pub struct Ph {
     pub wstart: u8,
     /// pistas para a entonação (TAG_*)
     pub tag: u8,
+    /// inglês: classe gramatical da palavra (flite.txt), 0 = conteúdo
+    pub gp: u8,
 }
 
 pub type PhVec = Vec<Ph>;
@@ -226,6 +228,7 @@ pub fn pv_push(p: &mut PhVec, s: &[u8], stress: i32) {
         },
         wstart: 0,
         tag: 0,
+        gp: 0,
     });
 }
 

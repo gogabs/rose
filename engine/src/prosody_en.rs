@@ -293,6 +293,41 @@ pub fn prosody_phrase_en(d: &RoseData, pv: &PhVec, brk: i32, cfg: &ProsodyCfg, o
             dur[i] = x;
         }
 
+        /* modelos do Flite (flite.rs): duração por som e F0 por sílaba,
+           treinados em fala americana gravada */
+        let fldur = d.en_on(EN_FLDUR) && d.fl.is_some();
+        let flf0 = d.en_on(EN_FLF0) && d.fl.is_some();
+        let mut fl: Option<crate::flite::FlitePhrase> = None;
+        if fldur || flf0 {
+            let r = crate::flite::flite_phrase(d.fl.as_deref(), pv, brk, brk == BRK_QUESTION && !wh, b, b * 0.16 * rg);
+            if fldur {
+                let fdur = &r.dur;
+                let mut i = 0;
+                while i < n {
+                    if pv[i].s.b() == b"4" {
+                        /* t batido: o Flite não tem; fica o do Rose */
+                        i += 1;
+                        continue;
+                    }
+                    if fdur[i] < -1.0 && i + 1 < n {
+                        /* ditongo: total do par, dividido como o Rose dividia */
+                        let tot = -fdur[i] / rate;
+                        let a = dur[i] / (dur[i] + dur[i + 1]);
+                        dur[i] = tot * a;
+                        dur[i + 1] = tot * (1.0 - a);
+                        i += 1;
+                    } else if fdur[i] > 0.0 {
+                        dur[i] = fdur[i] / rate;
+                    }
+                    if dur[i] < 12.0 {
+                        dur[i] = 12.0;
+                    }
+                    i += 1;
+                }
+            }
+            fl = Some(r);
+        }
+
         /* grupos de entonação */
         let mut grp = vec![0usize; n];
         let mut ng = 1usize;
@@ -379,6 +414,15 @@ pub fn prosody_phrase_en(d: &RoseData, pv: &PhVec, brk: i32, cfg: &ProsodyCfg, o
             }
         }
 
+        /* ROSE_EN_TONE (só para a página de diagnóstico): 0 = tom reto, 2 = dobro */
+        let mut tonek = match std::env::var_os("ROSE_EN_TONE") {
+            Some(v) if !v.is_empty() => crate::flite::c_atof(v.to_string_lossy().as_bytes()),
+            _ => -1.0,
+        };
+        /* EN_WIDE: o inglês americano varia o tom bem mais que o português */
+        if d.en_on(EN_WIDE) {
+            tonek = (if tonek >= 0.0 { tonek } else { 1.0 }) * 1.6;
+        }
         let mut t = 0f64;
         let mut lastpk = 0f64;
         let mut nacc = 0i32;
@@ -393,7 +437,12 @@ pub fn prosody_phrase_en(d: &RoseData, pv: &PhVec, brk: i32, cfg: &ProsodyCfg, o
                 wstart: pv[i].wstart,
                 ..Default::default()
             };
-            if isvow(p) {
+            if flf0 {
+                let r = fl.as_ref().unwrap();
+                for k in 0..r.npt[i] as usize {
+                    pt(&mut g, r.pos[i][k], r.hz[i][k] as f64);
+                }
+            } else if isvow(p) {
                 let gg_ = grp[i];
                 let frac = if gt[gg_] > 0.0 { (t - g0[gg_] + dur[i] / 2.0) / gt[gg_] } else { 0.5 };
                 let top = 1.06 - 0.03 * gg_ as f64;
@@ -526,6 +575,16 @@ pub fn prosody_phrase_en(d: &RoseData, pv: &PhVec, brk: i32, cfg: &ProsodyCfg, o
                     pt(&mut g, 50.0, decl * rgf(1.03));
                 } else {
                     pt(&mut g, 50.0, decl * rgf(0.97));
+                }
+            }
+            if tonek >= 0.0 {
+                /* diagnóstico: escala o desvio do tom (0 = tom reto) */
+                for k in 0..g.npt as usize {
+                    let mut f = b + (g.f0[k] as f64 - b) * tonek;
+                    if f < b * 0.62 {
+                        f = b * 0.62; /* sem afundar abaixo da voz */
+                    }
+                    g.f0[k] = f as f32;
                 }
             }
             out.push(g);

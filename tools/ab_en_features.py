@@ -80,7 +80,28 @@ TRACOS = [
         "I think you should sit.",
         "She put it in the bed.",
     ]),
-    ("1,2,3,4,5,7,9,10,11,12,14,15", "tudo ligado contra tudo desligado", [
+    ("17", "ritmo treinado em fala americana gravada (duração de cada som)", [
+        "My sister bought a beautiful red dress for the party.",
+        "The new library downtown opens early every morning except Sunday.",
+        "When we got home, the lights were off.",
+    ]),
+    ("18", "melodia treinada em fala americana gravada (acentos e tom por sílaba)", [
+        "My sister bought a beautiful red dress for the party.",
+        "Are you coming to the movies tonight?",
+        "Where did you leave the keys?",
+        "When we got home, the lights were off.",
+    ]),
+    ("17,18", "ritmo e melodia treinados, juntos", [
+        "I can't believe the weather turned so cold this week.",
+        "Could you water the plants in the garden for me?",
+    ]),
+    ("19", "faixa de tom mais larga (a voz sobe e desce mais)", [
+        "My sister bought a beautiful red dress for the party.",
+        "Are you coming to the movies tonight?",
+        "When we got home, the lights were off.",
+        "I can't believe the weather turned so cold this week.",
+    ]),
+    ("1,2,3,4,5,7,9,10,11,12,14,15,17,18,19", "tudo ligado contra tudo desligado", [
         "I can't believe the weather turned so cold this week.",
         "Could you water the plants in the garden for me?",
     ]),

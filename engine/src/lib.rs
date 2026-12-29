@@ -6,6 +6,7 @@
 
 mod data;
 mod engine;
+mod flite;
 mod g2p;
 mod g2p_en;
 mod klatt;

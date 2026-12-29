@@ -1,0 +1,1373 @@
+# Modelos de prosódia do inglês americano do Flite (CMU), treinados pela Universidade
+# de Edimburgo (Festival) no Boston University FM Radio Data Corpus.
+# MODIFICADO: convertido de C para este formato de texto por tools/import_flite.py
+# (os valores são os originais). Não edite à mão: rode o conversor.
+#
+# Language Technologies Institute
+# Carnegie Mellon University
+# Copyright (c) 1999-2017
+# All Rights Reserved.
+# 
+# Permission is hereby granted, free of charge, to use and distribute
+# this software and its documentation without restriction, including
+# without limitation the rights to use, copy, modify, merge, publish,
+# distribute, sublicense, and/or sell copies of this work, and to
+# permit persons to whom this work is furnished to do so, subject to
+# the following conditions:
+# 1. The code must retain the above copyright notice, this list of
+# conditions and the following disclaimer.
+# 2. Any modifications must be clearly marked as such.
+# 3. Original authors' names are not deleted.
+# 4. The authors' names are not used to endorse or promote products
+# derived from this software without specific prior written
+# permission.
+# 
+# CARNEGIE MELLON UNIVERSITY AND THE CONTRIBUTORS TO THIS WORK
+# DISCLAIM ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING
+# ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT
+# SHALL CARNEGIE MELLON UNIVERSITY NOR THE CONTRIBUTORS BE LIABLE
+# FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+# WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN
+# AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+# ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+# THIS SOFTWARE.
+#
+phfeats vc vlng vheight vfront vrnd ctype cplace cvox
+ph aa + l 3 3 - 0 0 0
+ph ae + s 3 1 - 0 0 0
+ph ah + s 2 2 - 0 0 0
+ph ao + l 3 3 + 0 0 0
+ph aw + d 3 2 - 0 0 0
+ph ax + a 2 2 - 0 0 0
+ph axr + a 2 2 - r a +
+ph ay + d 3 2 - 0 0 0
+ph b - 0 0 0 0 s l +
+ph ch - 0 0 0 0 a p -
+ph d - 0 0 0 0 s a +
+ph dh - 0 0 0 0 f d +
+ph dx - a 0 0 0 s a +
+ph eh + s 2 1 - 0 0 0
+ph el + s 0 0 0 l a +
+ph em + s 0 0 0 n l +
+ph en + s 0 0 0 n a +
+ph er + a 2 2 - r 0 0
+ph ey + d 2 1 - 0 0 0
+ph f - 0 0 0 0 f b -
+ph g - 0 0 0 0 s v +
+ph hh - 0 0 0 0 f g -
+ph hv - 0 0 0 0 f g +
+ph ih + s 1 1 - 0 0 0
+ph iy + l 1 1 - 0 0 0
+ph jh - 0 0 0 0 a p +
+ph k - 0 0 0 0 s v -
+ph l - 0 0 0 0 l a +
+ph m - 0 0 0 0 n l +
+ph n - 0 0 0 0 n a +
+ph nx - 0 0 0 0 n d +
+ph ng - 0 0 0 0 n v +
+ph ow + d 2 3 + 0 0 0
+ph oy + d 2 3 + 0 0 0
+ph p - 0 0 0 0 s l -
+ph r - 0 0 0 0 r a +
+ph s - 0 0 0 0 f a -
+ph sh - 0 0 0 0 f p -
+ph t - 0 0 0 0 s a -
+ph th - 0 0 0 0 f d -
+ph uh + s 1 3 + 0 0 0
+ph uw + l 1 3 + 0 0 0
+ph v - 0 0 0 0 f b +
+ph w - 0 0 0 0 r l +
+ph y - 0 0 0 0 r p +
+ph z - 0 0 0 0 f a +
+ph zh - 0 0 0 0 f p +
+ph pau - 0 0 0 0 0 0 -
+ph h# - 0 0 0 0 0 0 -
+ph brth - 0 0 0 0 0 0 -
+dur pau 0.2 0.1
+dur zh 0.152593 0.092321
+dur oy 0.160374 0.077629
+dur aw 0.159485 0.064687
+dur ch 0.135828 0.043586
+dur th 0.116027 0.054892
+dur uh 0.061596 0.023654
+dur g 0.077797 0.027193
+dur ae 0.115669 0.047921
+dur sh 0.126018 0.023275
+dur v 0.045676 0.017954
+dur eh 0.109237 0.046925
+dur w 0.052598 0.024618
+dur ey 0.165883 0.0757
+dur dh 0.035688 0.021493
+dur ng 0.065651 0.022119
+dur uw 0.102018 0.047394
+dur er 0.100174 0.044822
+dur b 0.063457 0.02702
+dur ah 0.062256 0.029903
+dur n 0.058944 0.029727
+dur t 0.074067 0.037846
+dur jh 0.083748 0.029496
+dur ih 0.062962 0.030609
+dur d 0.050917 0.031666
+dur f 0.096548 0.028515
+dur ao 0.091841 0.049984
+dur y 0.056909 0.02774
+dur k 0.089048 0.040764
+dur z 0.088234 0.03877
+dur p 0.099085 0.033806
+dur iy 0.126115 0.063085
+dur r 0.052082 0.023499
+dur aa 0.10923 0.045992
+dur s 0.108565 0.041973
+dur m 0.074447 0.044589
+dur ay 0.151095 0.045892
+dur ow 0.146084 0.052605
+dur l 0.065292 0.033114
+dur ax 0.053852 0.033216
+dur hh 0.067775 0.021633
+gpos in of for in on that with by at from as if that against about before because under after over into while without through new between among until per up down
+gpos to to
+gpos det the a an no some this each another those every all any these both neither no many
+gpos md will may would can could should must ought might
+gpos cc and but or plus yet nor
+gpos wp who what where how when
+gpos pps her his their its our mine
+gpos aux is am are was were has have had be
+f0lr Intercept 160.584961 169.183380 169.570374 -
+f0lr p.p.accent 10.081770 4.923247 3.594771 H*
+f0lr p.p.accent 3.358613 0.955474 0.432519 !H*
+f0lr p.p.accent 4.144342 1.193597 0.235664 L+H*
+f0lr p.accent 32.081028 16.603350 11.214208 H*
+f0lr p.accent 18.090033 11.665814 9.619350 !H*
+f0lr p.accent 23.255280 13.063298 9.084690 L+H*
+f0lr accent 5.221081 34.517868 25.217588 H*
+f0lr accent 10.159194 22.349655 13.759851 !H*
+f0lr accent 3.645511 23.551548 17.635193 L+H*
+f0lr n.accent -5.691933 -1.914945 4.944848 H*
+f0lr n.accent 8.265606 5.249441 7.398383 !H*
+f0lr n.accent 0.861427 -1.929947 1.683011 L+H*
+f0lr n.n.accent -3.785701 -6.147251 -4.335797 H*
+f0lr n.n.accent 7.013446 8.408949 5.656462 !H*
+f0lr n.n.accent 2.637494 3.193500 0.263288 L+H*
+f0lr p.p.endtone -3.531153 4.255273 10.274958 L-L%
+f0lr p.p.endtone 8.258756 6.989573 10.446935 L-H%
+f0lr p.p.endtone 5.836487 2.598854 6.104384 H-
+f0lr p.p.endtone 11.213440 12.178307 14.182688 H-H%
+f0lr R:Syllable.p.endtone -28.081360 -4.397973 1.767454 L-L%
+f0lr R:Syllable.p.endtone -6.585836 6.938086 8.750018 L-H%
+f0lr R:Syllable.p.endtone 8.537044 6.162763 5.000340 H-
+f0lr R:Syllable.p.endtone 4.243342 8.035727 10.913437 H-H%
+f0lr endtone -9.333926 -19.357903 -12.637935 L-L%
+f0lr endtone -0.937483 -7.328882 8.747483 L-H%
+f0lr endtone 9.472265 12.694193 15.165833 H-
+f0lr endtone 14.256898 30.923397 50.190327 H-H%
+f0lr n.endtone -13.084253 -17.727785 -16.965780 L-L%
+f0lr n.endtone -5.471592 -8.701685 -7.833168 L-H%
+f0lr n.endtone -0.095669 -1.006439 4.701087 H-
+f0lr n.endtone 4.933708 6.834498 10.349902 H-H%
+f0lr n.n.endtone -14.993470 -15.407530 -15.369483 L-L%
+f0lr n.n.endtone -11.352400 -7.621437 -7.052374 L-H%
+f0lr n.n.endtone -5.551627 -0.458837 2.207854 H-
+f0lr n.n.endtone -0.661581 3.170632 5.271546 H-H%
+f0lr p.p.old_syl_break -3.367677 -4.196950 -4.745862 -
+f0lr p.old_syl_break 0.641755 -5.176929 -5.685178 -
+f0lr old_syl_break -0.659002 0.047922 -2.633291 -
+f0lr n.old_syl_break 1.217358 2.153968 1.678340 -
+f0lr n.n.old_syl_break 2.974502 2.577074 2.274729 -
+f0lr p.p.stress 1.588098 -2.368192 -2.747198 -
+f0lr p.stress 3.693430 1.080493 0.306724 -
+f0lr stress 2.009843 1.135556 -0.565613 -
+f0lr n.stress 1.645560 2.447219 2.838327 -
+f0lr n.n.stress 1.926870 1.318122 1.285244 -
+f0lr syl_in 1.048362 0.291663 0.169955 -
+f0lr syl_out 0.315553 -0.411814 -1.045661 -
+f0lr ssyl_in -2.096079 -1.643456 -1.487774 -
+f0lr ssyl_out 0.303531 0.580589 0.752405 -
+f0lr asyl_in -4.257915 -5.649243 -5.081677 -
+f0lr asyl_out -2.422424 0.489823 3.016218 -
+f0lr last_accent -0.397647 0.216634 0.312900 -
+f0lr next_accent -0.418613 0.244134 0.837992 -
+f0lr sub_phrases -5.472055 -5.758156 -5.397805 -
+cart durz 29 875
+feat name
+feat emph_sil
+feat p.R:SylStructure.parent.parent.pbreak
+feat R:SylStructure.parent.accented
+feat n.ph_ctype
+feat p.ph_vlng
+feat R:SylStructure.parent.syl_codasize
+feat p.ph_ctype
+feat ph_ctype
+feat R:SylStructure.parent.syl_break
+feat R:SylStructure.parent.asyl_in
+feat ph_vlng
+feat p.p.ph_vfront
+feat seg_onsetcoda
+feat R:SylStructure.parent.parent.gpos
+feat R:SylStructure.parent.last_accent
+feat R:SylStructure.parent.sub_phrases
+feat pos_in_syl
+feat R:SylStructure.parent.R:Syllable.p.syl_break
+feat R:SylStructure.parent.R:Syllable.n.syl_onsetsize
+feat seg_onset_stop
+feat R:SylStructure.parent.position_type
+feat R:SylStructure.parent.syl_out
+feat p.p.ph_vlng
+feat R:SylStructure.parent.parent.word_numsyls
+feat seg_coda_fric
+feat n.n.ph_vheight
+feat n.n.ph_vfront
+feat ph_vheight
+node 0 IS 6 pau
+node 1 IS 3 +
+leaf -0.500000
+node 2 IS 5 BB
+leaf 2.000000
+leaf 0.000000
+node 3 IS 422 0
+node 4 IS 159 0
+node 5 IS 92 0
+node 6 LESS 43 1.500000
+node 7 IS 14 n
+node 8 IS 13 f
+leaf -0.783163
+leaf -0.222704
+node 8 IS 20 s
+node 9 IS 17 2
+leaf 0.764459
+node 10 LESS 19 0.700000
+leaf 0.567944
+leaf 0.053027
+node 11 IS 26 l
+node 12 IS 23 1
+leaf 0.766486
+node 9 IS 25 1
+leaf 0.279248
+leaf 0.056777
+node 7 IS 32 s
+node 13 IS 29 coda
+leaf -0.038356
+node 8 IS 31 f
+leaf -0.545853
+leaf -0.765994
+node 14 IS 38 det
+node 15 LESS 37 0.300000
+node 16 LESS 36 1.000000
+leaf 0.160195
+leaf 0.713958
+leaf -0.215472
+node 8 IS 40 r
+leaf 0.092772
+node 10 LESS 42 1.000000
+leaf 0.001328
+leaf -0.334898
+node 17 LESS 77 0.500000
+node 18 IS 50 2
+node 19 LESS 47 0.200000
+leaf -0.041618
+node 16 LESS 49 2.300000
+leaf 0.262952
+leaf 0.594794
+node 20 IS 68 0
+node 21 IS 53 mid
+leaf -0.760444
+node 22 LESS 67 6.800000
+node 23 IS 56 a
+leaf -0.450449
+node 8 IS 62 f
+node 16 LESS 59 1.300000
+leaf -0.296956
+node 22 LESS 61 2.400000
+leaf 0.042287
+leaf -0.154465
+node 22 LESS 66 3.600000
+node 22 LESS 65 1.200000
+leaf -0.264199
+leaf -0.541738
+leaf -0.166623
+leaf -0.571730
+node 14 IS 70 cc
+leaf 0.313289
+node 12 IS 72 1
+leaf 0.069582
+node 10 LESS 76 1.200000
+node 16 LESS 75 2.700000
+leaf -0.367088
+leaf -0.194887
+leaf -0.063749
+node 8 IS 83 s
+node 9 IS 82 0
+node 18 IS 81 1
+leaf -0.333421
+leaf -0.165383
+leaf -0.516332
+node 9 IS 87 0
+node 7 IS 86 s
+leaf -0.779112
+leaf -0.337611
+node 17 LESS 89 1.400000
+leaf -0.745807
+node 7 IS 91 s
+leaf -1.049070
+leaf -0.914974
+node 9 IS 134 0
+node 8 IS 99 n
+node 21 IS 98 initial
+node 17 LESS 97 1.200000
+leaf 0.172658
+leaf -0.101423
+leaf -0.360092
+node 22 LESS 115 2.900000
+node 22 LESS 108 1.100000
+node 21 IS 103 initial
+leaf 0.764189
+node 16 LESS 107 3.600000
+node 8 IS 106 s
+leaf 0.555132
+leaf 0.369882
+leaf 0.666966
+node 13 IS 114 coda
+node 5 IS 113 a
+node 15 LESS 112 0.400000
+leaf 0.240634
+leaf 0.486176
+leaf 0.573811
+leaf 0.194468
+node 8 IS 117 r
+leaf 0.499383
+node 15 LESS 125 0.500000
+node 21 IS 122 initial
+node 24 LESS 121 2.400000
+leaf 0.073732
+leaf 0.331014
+node 8 IS 124 s
+leaf 0.092930
+leaf -0.044327
+node 25 IS 131 0
+node 5 IS 128 a
+leaf 0.517681
+node 16 LESS 130 1.100000
+leaf 0.128316
+leaf 0.361383
+node 15 LESS 133 1.300000
+leaf 0.054136
+leaf 0.246742
+node 17 LESS 144 0.300000
+node 18 IS 137 2
+leaf 0.621547
+node 8 IS 139 s
+leaf 0.501679
+node 16 LESS 143 3.300000
+node 16 LESS 142 0.300000
+leaf -0.042049
+leaf 0.183226
+leaf 0.284799
+node 8 IS 148 s
+node 5 IS 147 s
+leaf -0.820934
+leaf -0.348735
+node 8 IS 152 n
+node 10 LESS 151 1.200000
+leaf -0.400920
+leaf -0.639366
+node 25 IS 154 0
+leaf 0.364857
+node 17 LESS 158 1.200000
+node 22 LESS 157 3.400000
+leaf -0.007686
+leaf -0.197753
+leaf -0.394632
+node 4 IS 229 f
+node 17 LESS 214 1.500000
+node 18 IS 169 2
+node 17 LESS 164 0.100000
+leaf 0.938841
+node 21 IS 166 initial
+leaf -0.079664
+node 26 IS 168 0
+leaf 0.480026
+leaf 0.127175
+node 8 IS 173 r
+node 7 IS 172 s
+leaf -0.708767
+leaf -0.236212
+node 11 IS 185 a
+node 7 IS 176 r
+leaf -0.273389
+node 14 IS 178 in
+leaf 0.058134
+node 26 IS 180 0
+leaf 0.721904
+node 16 LESS 184 2.200000
+node 12 IS 183 0
+leaf 0.016121
+leaf 0.227372
+leaf 0.445569
+node 8 IS 191 n
+node 9 IS 190 1
+node 27 IS 189 2
+leaf -0.120097
+leaf 0.219042
+leaf 0.321245
+node 7 IS 193 n
+leaf 0.134075
+node 7 IS 195 r
+leaf -0.466418
+node 6 LESS 201 1.300000
+node 16 LESS 200 2.200000
+node 7 IS 199 s
+leaf -0.425925
+leaf -0.542809
+leaf -0.201899
+node 28 IS 205 1
+node 26 IS 204 0
+leaf 0.209018
+leaf -0.178136
+node 19 LESS 209 0.300000
+node 10 LESS 208 1.500000
+leaf -0.235593
+leaf 0.126118
+node 5 IS 211 a
+leaf -0.174812
+node 14 IS 213 content
+leaf -0.231509
+leaf -0.536405
+node 8 IS 216 n
+leaf 0.163343
+node 5 IS 220 s
+node 25 IS 219 0
+leaf -0.455280
+leaf -0.099803
+node 8 IS 222 f
+leaf -0.930547
+node 8 IS 226 s
+node 18 IS 225 0
+leaf -0.634119
+leaf -0.760176
+node 9 IS 228 1
+leaf -0.121355
+leaf -0.557509
+node 5 IS 357 0
+node 7 IS 248 r
+node 11 IS 233 0
+leaf -0.402734
+node 16 LESS 239 1.500000
+node 11 IS 236 s
+leaf -0.988478
+node 4 IS 238 s
+leaf -0.802536
+leaf -0.900628
+node 26 IS 243 0
+node 28 IS 242 2
+leaf -0.768992
+leaf -0.574918
+node 28 IS 245 1
+leaf -0.756359
+node 17 LESS 247 0.300000
+leaf -0.808937
+leaf -0.933150
+node 11 IS 284 a
+node 8 IS 281 0
+node 4 IS 264 s
+node 7 IS 257 f
+node 19 LESS 254 0.200000
+leaf -0.428493
+node 17 LESS 256 0.100000
+leaf 0.021107
+leaf -0.254485
+node 7 IS 261 s
+node 19 LESS 260 0.200000
+leaf -0.389966
+leaf 0.185781
+node 16 LESS 263 1.400000
+leaf 0.422551
+leaf 0.145576
+node 20 IS 278 0
+node 18 IS 271 0
+node 12 IS 268 1
+leaf -0.623190
+node 22 LESS 270 3.600000
+leaf -0.317324
+leaf -0.591051
+node 9 IS 275 1
+node 16 LESS 274 2.700000
+leaf -0.405607
+leaf -0.313148
+node 15 LESS 277 0.300000
+leaf 0.159416
+leaf -0.254651
+node 21 IS 280 initial
+leaf -0.799896
+leaf -0.551309
+node 21 IS 283 final
+leaf -0.707084
+leaf -0.901874
+node 8 IS 294 s
+node 17 LESS 291 1.200000
+node 19 LESS 290 0.200000
+node 12 IS 289 1
+leaf 0.196466
+leaf 0.003824
+leaf -0.128590
+node 12 IS 293 1
+leaf -0.219339
+leaf -0.516734
+node 11 IS 322 s
+node 4 IS 307 s
+node 14 IS 304 content
+node 21 IS 299 single
+leaf 0.159445
+node 24 LESS 303 3.500000
+node 16 LESS 302 2.000000
+leaf -0.419103
+leaf -0.092856
+leaf -0.576116
+node 28 IS 306 3
+leaf -0.645830
+leaf -0.466500
+node 14 IS 309 in
+leaf -0.217292
+node 18 IS 311 2
+leaf -0.304382
+node 14 IS 319 content
+node 18 IS 316 1
+node 4 IS 315 n
+leaf -0.572203
+leaf -0.240338
+node 24 LESS 318 2.200000
+leaf -0.588171
+leaf -0.957970
+node 16 LESS 321 3.900000
+leaf -0.959427
+leaf -0.845747
+node 18 IS 334 0
+node 7 IS 325 f
+leaf -0.482247
+node 26 IS 327 1
+leaf -0.632362
+node 11 IS 331 l
+node 21 IS 330 final
+leaf -0.713117
+leaf -0.924308
+node 6 LESS 333 2.200000
+leaf -0.891342
+leaf -1.152520
+node 23 IS 338 s
+node 8 IS 337 f
+leaf -0.599624
+leaf -0.077191
+node 7 IS 346 f
+node 14 IS 343 in
+node 18 IS 342 1
+leaf -1.032420
+leaf -0.542799
+node 22 LESS 345 2.800000
+leaf -0.423979
+leaf -0.766379
+node 9 IS 352 1
+node 14 IS 349 to
+leaf -0.792895
+node 11 IS 351 l
+leaf -0.276816
+leaf -0.523721
+node 22 LESS 356 3.600000
+node 21 IS 355 initial
+leaf -0.488102
+leaf -0.731758
+leaf -0.822229
+node 4 IS 371 r
+node 21 IS 364 initial
+node 5 IS 361 a
+leaf 1.023340
+node 8 IS 363 s
+leaf 0.536277
+leaf 0.138201
+node 16 LESS 368 1.100000
+node 22 LESS 367 3.300000
+leaf -0.234710
+leaf -0.525292
+node 27 IS 370 1
+leaf 0.417485
+leaf -0.078200
+node 12 IS 417 0
+node 8 IS 382 f
+node 4 IS 379 s
+node 14 IS 378 content
+node 18 IS 377 0
+leaf -0.569410
+leaf -0.289362
+leaf -0.092104
+node 5 IS 381 s
+leaf 0.139463
+leaf -0.070872
+node 11 IS 386 s
+node 28 IS 385 1
+leaf -0.618971
+leaf -0.840495
+node 19 LESS 416 1.200000
+node 17 LESS 405 1.200000
+node 18 IS 390 2
+leaf 0.009134
+node 18 IS 396 1
+node 28 IS 393 2
+leaf -0.512523
+node 21 IS 395 initial
+leaf 0.121704
+leaf -0.256370
+node 22 LESS 400 3.100000
+node 4 IS 399 s
+leaf -0.474522
+leaf -0.247206
+node 6 LESS 404 2.200000
+node 21 IS 403 final
+leaf -0.597866
+leaf -0.407765
+leaf -0.741256
+node 8 IS 409 s
+node 4 IS 408 s
+leaf -1.084260
+leaf -0.397890
+node 18 IS 413 1
+node 16 LESS 412 2.600000
+leaf -0.666011
+leaf -0.499492
+node 8 IS 415 r
+leaf -0.253186
+leaf -0.372832
+leaf -0.093649
+node 21 IS 419 final
+leaf -0.249982
+node 22 LESS 421 3.200000
+leaf 0.180860
+leaf -0.040291
+node 22 LESS 674 2.400000
+node 22 LESS 533 0.200000
+node 13 IS 510 coda
+node 8 IS 439 s
+node 9 IS 430 4
+node 23 IS 429 0
+leaf 1.632030
+leaf 0.994933
+node 4 IS 434 0
+node 9 IS 433 2
+leaf 0.214457
+leaf 0.730381
+node 12 IS 438 0
+node 25 IS 437 0
+leaf -0.336221
+leaf 0.468302
+leaf -0.799121
+node 4 IS 455 f
+node 8 IS 442 f
+leaf 0.030061
+node 11 IS 444 d
+leaf 1.164900
+node 8 IS 450 0
+node 10 LESS 447 1.200000
+leaf 2.266800
+node 28 IS 449 1
+leaf 1.503750
+leaf 2.079270
+node 16 LESS 452 1.100000
+leaf 1.102430
+node 9 IS 454 2
+leaf 1.843200
+leaf 1.598530
+node 4 IS 477 0
+node 8 IS 460 n
+node 9 IS 459 2
+leaf 1.129270
+leaf 0.442376
+node 9 IS 466 4
+node 21 IS 465 final
+node 8 IS 464 f
+leaf 1.765080
+leaf 0.748600
+leaf 2.308260
+node 8 IS 468 0
+leaf 1.699170
+node 27 IS 470 1
+leaf 1.311280
+node 19 LESS 474 0.200000
+node 26 IS 473 0
+leaf 0.212421
+leaf 0.653094
+node 7 IS 476 0
+leaf 1.258020
+leaf 0.777568
+node 8 IS 481 f
+node 7 IS 480 0
+leaf 0.163941
+leaf -0.167063
+node 21 IS 499 final
+node 4 IS 490 n
+node 15 LESS 487 0.500000
+node 16 LESS 486 2.800000
+leaf -0.000859
+leaf 0.273433
+node 24 LESS 489 2.400000
+leaf 1.056940
+leaf 0.244916
+node 6 LESS 496 2.200000
+node 7 IS 493 0
+leaf 1.211870
+node 9 IS 495 2
+leaf 0.598650
+leaf 1.163400
+node 25 IS 498 0
+leaf 0.292935
+leaf 0.925740
+node 11 IS 503 s
+node 9 IS 502 2
+leaf 1.234840
+leaf 2.020080
+node 8 IS 509 0
+node 7 IS 506 r
+leaf 0.697089
+node 9 IS 508 2
+leaf 0.992197
+leaf 1.510930
+leaf 0.520952
+node 5 IS 528 0
+node 17 LESS 525 0.700000
+node 21 IS 518 final
+node 8 IS 515 r
+leaf 0.185827
+node 8 IS 517 s
+leaf 0.033230
+leaf -0.534917
+node 8 IS 520 s
+leaf 0.575107
+node 7 IS 522 f
+leaf -0.111275
+node 15 LESS 524 0.300000
+leaf 0.094470
+leaf 0.381947
+node 7 IS 527 f
+leaf -0.490108
+leaf -0.201268
+node 8 IS 530 s
+leaf 1.203970
+node 15 LESS 532 1.200000
+leaf 0.636568
+leaf 1.077630
+node 17 LESS 625 1.300000
+node 9 IS 586 0
+node 17 LESS 563 0.100000
+node 21 IS 556 initial
+node 7 IS 539 n
+leaf -0.016336
+node 8 IS 545 s
+node 4 IS 542 r
+leaf 1.072530
+node 5 IS 544 0
+leaf 0.525806
+leaf 0.952792
+node 5 IS 553 0
+node 13 IS 548 coda
+leaf 0.469117
+node 7 IS 550 f
+leaf -0.071645
+node 8 IS 552 f
+leaf 0.457137
+leaf 0.102492
+node 22 LESS 555 1.100000
+leaf 0.697337
+leaf 0.375114
+node 28 IS 558 1
+leaf 0.410671
+node 10 LESS 560 0.800000
+leaf -0.331055
+node 7 IS 562 s
+leaf -0.240616
+leaf -0.019127
+node 28 IS 567 3
+node 7 IS 566 s
+leaf 0.556537
+leaf 0.153892
+node 13 IS 583 coda
+node 4 IS 572 0
+node 24 LESS 571 3.400000
+leaf 0.123242
+leaf 0.295753
+node 25 IS 580 0
+node 24 LESS 577 2.400000
+node 28 IS 576 1
+leaf -0.341018
+leaf -0.008931
+node 27 IS 579 2
+leaf -0.744625
+leaf -0.302803
+node 5 IS 582 0
+leaf 0.113815
+leaf -0.128733
+node 8 IS 585 r
+leaf -0.854509
+leaf -0.216179
+node 4 IS 594 f
+node 11 IS 589 0
+leaf 0.461950
+node 6 LESS 591 1.300000
+leaf 0.657169
+node 23 IS 593 0
+leaf 1.082220
+leaf 1.462570
+node 5 IS 596 l
+leaf 0.785204
+node 5 IS 600 a
+node 21 IS 599 final
+leaf 0.321168
+leaf 0.950834
+node 11 IS 614 0
+node 17 LESS 611 0.100000
+node 21 IS 604 final
+leaf -0.167374
+node 26 IS 610 0
+node 7 IS 607 f
+leaf -0.003744
+node 22 LESS 609 1.100000
+leaf 0.228448
+leaf 0.504252
+leaf 0.736476
+node 21 IS 613 final
+leaf 0.059097
+leaf -0.431535
+node 4 IS 616 0
+leaf 1.006420
+node 11 IS 620 s
+node 10 LESS 619 1.400000
+leaf 0.481652
+leaf 0.749861
+node 22 LESS 624 1.100000
+node 21 IS 623 final
+leaf 0.069631
+leaf 0.552212
+leaf -0.047922
+node 8 IS 639 s
+node 4 IS 628 s
+leaf -1.060900
+node 7 IS 630 n
+leaf -0.599330
+node 4 IS 632 r
+leaf 0.006987
+node 4 IS 636 0
+node 21 IS 635 initial
+leaf -0.064904
+leaf -0.248899
+node 16 LESS 638 1.400000
+leaf -0.601987
+leaf -0.302401
+node 8 IS 653 f
+node 6 LESS 648 2.200000
+node 19 LESS 645 0.200000
+node 22 LESS 644 1.100000
+leaf 0.164636
+leaf -0.098905
+node 27 IS 647 2
+leaf -0.316836
+leaf -0.096119
+node 22 LESS 652 1.100000
+node 7 IS 651 s
+leaf -0.429437
+leaf -0.065274
+leaf -0.635089
+node 7 IS 657 r
+node 22 LESS 656 1.100000
+leaf 0.013936
+leaf -0.454845
+node 6 LESS 667 2.200000
+node 8 IS 660 l
+leaf 0.809091
+node 21 IS 664 initial
+node 8 IS 663 n
+leaf -0.277092
+leaf 0.281001
+node 7 IS 666 0
+leaf 0.699145
+leaf 0.241873
+node 9 IS 671 0
+node 8 IS 670 n
+leaf -0.470784
+leaf -0.072112
+node 4 IS 673 s
+leaf 0.073349
+leaf 0.608371
+node 17 LESS 744 0.700000
+node 5 IS 725 0
+node 21 IS 682 mid
+node 8 IS 681 0
+node 28 IS 680 2
+leaf -0.293282
+leaf -0.081611
+leaf -0.504024
+node 8 IS 692 s
+node 18 IS 685 2
+leaf 0.983950
+node 21 IS 687 single
+leaf 0.634789
+node 22 LESS 689 4.400000
+leaf 0.479029
+node 10 LESS 691 0.400000
+leaf 0.143214
+leaf 0.406834
+node 4 IS 696 n
+node 15 LESS 695 0.600000
+leaf -0.415599
+leaf 0.110288
+node 13 IS 704 coda
+node 27 IS 699 2
+leaf 0.031419
+node 4 IS 701 f
+leaf 0.693893
+node 22 LESS 703 6.000000
+leaf 0.215675
+leaf 0.574068
+node 21 IS 706 final
+leaf -0.458142
+node 16 LESS 718 2.800000
+node 18 IS 709 2
+leaf 0.304628
+node 8 IS 711 n
+leaf -0.230940
+node 10 LESS 717 1.200000
+node 8 IS 716 f
+node 15 LESS 715 0.500000
+leaf 0.326954
+leaf -0.100616
+leaf -0.091913
+leaf 0.219053
+node 21 IS 722 initial
+node 8 IS 721 f
+leaf 0.216118
+leaf -0.008341
+node 8 IS 724 f
+leaf 0.761763
+leaf 0.332721
+node 28 IS 741 0
+node 5 IS 728 s
+leaf 0.217178
+node 4 IS 730 r
+leaf 1.294510
+node 4 IS 740 0
+node 18 IS 739 1
+node 16 LESS 738 4.000000
+node 25 IS 737 0
+node 5 IS 736 l
+leaf 0.945261
+leaf 0.687498
+leaf 0.403076
+leaf 1.002550
+leaf 1.091130
+leaf 0.209045
+node 28 IS 743 2
+leaf -0.054407
+leaf 0.256045
+node 4 IS 768 f
+node 8 IS 749 s
+node 5 IS 748 0
+leaf -0.967300
+leaf -0.351397
+node 8 IS 751 f
+leaf -0.623300
+node 9 IS 761 0
+node 7 IS 754 s
+leaf 0.266234
+node 7 IS 756 r
+leaf -0.302281
+node 16 LESS 760 2.700000
+node 8 IS 759 0
+leaf -0.010244
+leaf -0.274514
+leaf 0.048218
+node 11 IS 763 s
+leaf 0.888495
+node 8 IS 765 n
+leaf 0.653018
+node 16 LESS 767 2.200000
+leaf 0.061289
+leaf 0.346637
+node 6 LESS 778 1.400000
+node 19 LESS 773 0.300000
+node 21 IS 772 initial
+leaf 0.041181
+leaf 0.613305
+node 17 LESS 777 1.200000
+node 18 IS 776 1
+leaf 0.175467
+leaf -0.276407
+leaf -0.550878
+node 17 LESS 874 3.400000
+node 13 IS 869 coda
+node 8 IS 786 r
+node 4 IS 783 s
+leaf -0.240328
+node 7 IS 785 0
+leaf 0.330352
+leaf -0.081668
+node 8 IS 790 l
+node 4 IS 789 0
+leaf 0.383533
+leaf -0.324515
+node 28 IS 800 3
+node 11 IS 793 d
+leaf -0.624870
+node 4 IS 795 r
+leaf -0.513869
+node 21 IS 799 initial
+node 24 LESS 798 2.400000
+leaf 0.207874
+leaf -0.020471
+leaf 0.397372
+node 4 IS 810 r
+node 7 IS 807 0
+node 17 LESS 804 1.200000
+leaf 0.271734
+node 26 IS 806 0
+leaf -0.261466
+leaf -0.009566
+node 19 LESS 809 0.200000
+leaf -0.381895
+leaf -0.089877
+node 27 IS 820 2
+node 8 IS 813 s
+leaf -1.126260
+node 4 IS 819 s
+node 11 IS 818 0
+node 16 LESS 817 2.400000
+leaf -0.906926
+leaf -0.625651
+leaf -0.385089
+leaf -0.359702
+node 5 IS 824 a
+node 7 IS 823 0
+leaf 0.216904
+leaf -0.394349
+node 7 IS 828 r
+node 9 IS 827 0
+leaf -0.860573
+leaf -0.510488
+node 11 IS 858 0
+node 19 LESS 849 0.200000
+node 20 IS 844 0
+node 9 IS 841 0
+node 5 IS 834 d
+leaf 0.010843
+node 8 IS 836 s
+leaf -0.035054
+node 8 IS 840 f
+node 5 IS 839 s
+leaf -0.179727
+leaf -0.297341
+leaf -0.542602
+node 8 IS 843 s
+leaf -0.604960
+leaf -0.432058
+node 22 LESS 846 4.400000
+leaf -0.389079
+node 8 IS 848 s
+leaf -0.735640
+leaf -0.605444
+node 18 IS 851 2
+leaf -0.827377
+node 8 IS 853 n
+leaf -0.275338
+node 9 IS 855 0
+leaf -0.802801
+node 6 LESS 857 2.200000
+leaf -0.371234
+leaf -0.772883
+node 17 LESS 866 1.200000
+node 9 IS 865 0
+node 4 IS 862 n
+leaf -0.655006
+node 22 LESS 864 4.400000
+leaf -0.303751
+leaf -0.456882
+leaf -0.133182
+node 20 IS 868 0
+leaf 0.114442
+leaf -0.167545
+node 8 IS 871 r
+leaf -0.876950
+node 19 LESS 873 0.200000
+leaf -0.640572
+leaf -0.321322
+leaf -0.925472
+cart int_accent 18 149
+feat R:SylStructure.parent.R:Token.parent.EMPH
+feat n.R:SylStructure.parent.R:Token.parent.EMPH
+feat p.R:SylStructure.parent.R:Token.parent.EMPH
+feat ssyl_in
+feat R:SylStructure.parent.gpos
+feat ssyl_out
+feat stress
+feat R:SylStructure.parent.R:Word.p.gpos
+feat p.syl_break
+feat syl_break
+feat p.p.syl_break
+feat R:SylStructure.parent.R:Word.p.p.gpos
+feat syl_out
+feat R:SylStructure.parent.R:Word.n.gpos
+feat n.stress
+feat syl_in
+feat n.syl_break
+feat n.n.syl_break
+node 0 IS 2 1
+leaf H*
+node 1 IS 4 1
+leaf NONE
+node 2 IS 6 1
+leaf NONE
+node 3 IS 8 10
+leaf NONE
+node 4 IS 10 to
+leaf NONE
+node 4 IS 12 cc
+leaf NONE
+node 5 IS 14 10
+leaf NONE
+node 4 IS 16 in
+leaf NONE
+node 4 IS 18 wp
+leaf NONE
+node 4 IS 20 aux
+leaf NONE
+node 4 IS 22 det
+leaf NONE
+node 6 IS 24 0
+leaf NONE
+node 7 IS 26 0
+leaf H*
+node 4 IS 28 md
+leaf NONE
+node 8 IS 32 3
+node 9 IS 31 1
+leaf NONE
+leaf H*
+node 10 IS 46 4
+node 11 IS 35 in
+leaf H*
+node 12 IS 37 0
+leaf H*
+node 13 IS 39 in
+leaf H*
+node 9 IS 41 0
+leaf H*
+node 14 IS 43 0
+leaf H*
+node 8 IS 45 0
+leaf NONE
+leaf H*
+node 3 IS 48 0
+leaf H*
+node 5 IS 50 4
+leaf NONE
+node 10 IS 54 3
+node 7 IS 53 content
+leaf NONE
+leaf H*
+node 15 IS 68 2
+node 14 IS 65 0
+node 7 IS 58 in
+leaf H*
+node 12 IS 60 2
+leaf H*
+node 7 IS 64 content
+node 12 IS 63 4
+leaf NONE
+leaf H*
+leaf H*
+node 16 IS 67 0
+leaf NONE
+leaf H*
+node 13 IS 72 0
+node 9 IS 71 0
+leaf L+H*
+leaf NONE
+node 9 IS 82 1
+node 3 IS 75 3
+leaf NONE
+node 8 IS 77 0
+leaf NONE
+node 14 IS 81 0
+node 10 IS 80 0
+leaf NONE
+leaf H*
+leaf NONE
+node 12 IS 88 4
+node 17 IS 87 0
+node 10 IS 86 0
+leaf NONE
+leaf L+H*
+leaf H*
+node 12 IS 92 5
+node 7 IS 91 content
+leaf NONE
+leaf H*
+node 11 IS 102 in
+node 15 IS 95 4
+leaf H*
+node 15 IS 97 3
+leaf H*
+node 10 IS 99 0
+leaf NONE
+node 7 IS 101 content
+leaf H*
+leaf !H*
+node 5 IS 108 2
+node 8 IS 105 0
+leaf NONE
+node 10 IS 107 0
+leaf NONE
+leaf L+H*
+node 11 IS 110 to
+leaf H*
+node 9 IS 114 3
+node 10 IS 113 0
+leaf NONE
+leaf H*
+node 15 IS 120 7
+node 14 IS 119 0
+node 13 IS 118 content
+leaf !H*
+leaf NONE
+leaf NONE
+node 13 IS 122 cc
+leaf NONE
+node 17 IS 124 3
+leaf H*
+node 3 IS 126 4
+leaf NONE
+node 8 IS 136 0
+node 16 IS 129 1
+leaf NONE
+node 3 IS 131 3
+leaf NONE
+node 10 IS 133 0
+leaf NONE
+node 3 IS 135 1
+leaf H*
+leaf NONE
+node 7 IS 138 in
+leaf L+H*
+node 15 IS 140 6
+leaf !H*
+node 12 IS 142 2
+leaf H*
+node 15 IS 144 4
+leaf !H*
+node 14 IS 148 0
+node 15 IS 147 3
+leaf H*
+leaf NONE
+leaf NONE
+cart int_tone 15 95
+feat lisp_syl_yn_question
+feat R:SylStructure.parent.gpos
+feat ssyl_in
+feat p.old_syl_break
+feat n.old_syl_break
+feat old_syl_break
+feat R:SylStructure.parent.R:Word.n.gpos
+feat R:SylStructure.parent.R:Word.p.gpos
+feat syl_in
+feat sub_phrases
+feat n.stress
+feat R:SylStructure.parent.R:Word.n.n.gpos
+feat p.p.old_syl_break
+feat n.n.old_syl_break
+feat R:SylStructure.parent.R:Word.p.p.gpos
+node 0 IS 2 1
+leaf H-H%
+node 1 IS 4 cc
+leaf NONE
+node 2 IS 6 10
+leaf NONE
+node 1 IS 8 md
+leaf NONE
+node 3 IS 10 4
+leaf NONE
+node 1 IS 12 det
+leaf NONE
+node 4 IS 14 3
+leaf NONE
+node 4 IS 16 4
+leaf NONE
+node 1 IS 18 in
+leaf NONE
+node 5 IS 46 4
+node 6 IS 21 0
+leaf L-L%
+node 7 IS 23 aux
+leaf L-L%
+node 6 IS 25 det
+leaf L-L%
+node 2 IS 27 4
+leaf L-L%
+node 8 IS 29 6
+leaf L-L%
+node 6 IS 31 aux
+leaf L-H%
+node 8 IS 33 5
+leaf L-L%
+node 9 IS 35 2
+leaf L-L%
+node 7 IS 37 det
+leaf L-L%
+node 9 IS 45 0
+node 6 IS 42 in
+node 4 IS 41 0
+leaf L-L%
+leaf L-H%
+node 10 IS 44 0
+leaf L-L%
+leaf L-H%
+leaf L-L%
+node 1 IS 48 pps
+leaf NONE
+node 8 IS 50 0
+leaf NONE
+node 1 IS 94 content
+node 11 IS 53 0
+leaf NONE
+node 12 IS 55 4
+leaf NONE
+node 8 IS 57 1
+leaf NONE
+node 13 IS 59 4
+leaf NONE
+node 11 IS 61 in
+leaf NONE
+node 7 IS 63 cc
+leaf NONE
+node 13 IS 65 3
+leaf NONE
+node 11 IS 67 cc
+leaf NONE
+node 2 IS 69 0
+leaf NONE
+node 11 IS 71 to
+leaf NONE
+node 14 IS 73 to
+leaf NONE
+node 7 IS 75 in
+leaf NONE
+node 14 IS 77 in
+leaf NONE
+node 8 IS 79 2
+leaf NONE
+node 11 IS 81 aux
+leaf NONE
+node 9 IS 83 1
+leaf NONE
+node 14 IS 85 det
+leaf NONE
+node 2 IS 87 4
+leaf NONE
+node 4 IS 89 0
+leaf NONE
+node 6 IS 91 content
+leaf NONE
+node 5 IS 93 3
+leaf H-
+leaf NONE
+leaf NONE

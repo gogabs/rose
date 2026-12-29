@@ -7,7 +7,8 @@ Para cada caso de tests/casos.txt, tests/casos-en.txt e tests/frases.txt:
   - transcrição (rose_text_to_phonemes) e .pho (rose_text_to_pho) iguais byte a byte;
   - áudio nas 4 vozes x 3 velocidades (e alguns ajustes de tom, inflexão e
     volume) comparado amostra por amostra: tamanho, maior diferença e RMS.
-Sai com código 1 se algo não for idêntico.
+Sai com código 1 se algo não for idêntico. --sem-locale: não ativa o locale
+pt-BR (o flite_en.c em C lia flite.txt com atof, que depende do locale).
 """
 import ctypes, math, os, shutil, sys, tempfile
 from ctypes import CFUNCTYPE, POINTER, c_char_p, c_int, c_short, c_size_t, c_void_p
@@ -24,7 +25,8 @@ def arg(name):
 
 WRITE = CFUNCTYPE(None, c_void_p, c_char_p, c_size_t)
 AUDIO = CFUNCTYPE(c_int, c_void_p, POINTER(c_short), c_size_t)
-if sys.platform == "win32":
+# locale do usuário (vírgula decimal), como o NVDA; --sem-locale fica no "C"
+if sys.platform == "win32" and "--sem-locale" not in args:
     for _crt in ("ucrtbase", "msvcrt"):
         try:
             ctypes.CDLL(_crt).setlocale(0, b"Portuguese_Brazil.1252")
