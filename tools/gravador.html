@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gravador de voz da Rose</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 48em; margin: 1.5em auto; padding: 0 1em; line-height: 1.5; }
+button, select { font-size: 1em; padding: .4em .8em; margin: .2em; }
+#app { border: 2px solid #555; border-radius: .5em; padding: 1em; margin-top: 1em; }
+#app:focus { outline: 3px solid #1a5fb4; }
+#texto { font-size: 1.6em; margin: .5em 0; }
+#nivel { height: 1em; background: #ddd; position: relative; }
+#nivel div { height: 100%; width: 0; background: #2a7; }
+.gravando #nivel div { background: #c22; }
+</style>
+</head>
+<body>
+<h1>Gravador de voz da Rose</h1>
+<p>Grave o roteiro frase por frase. Cada frase vira um arquivo WAV com o nome do identificador
+(f0001.wav, d0001.wav) na pasta que você escolher. Funciona no Chrome e no Edge.</p>
+
+<h2>1. Preparar</h2>
+<p><label for="mic">Microfone:</label> <select id="mic"><option value="">padrão do sistema</option></select>
+<button id="ativar">Ativar microfone</button></p>
+<p><button id="pasta">Escolher pasta das gravações</button> <button id="continuar" hidden>Continuar na última pasta</button></p>
+<p><label for="qual">Roteiro:</label> <select id="qual">
+<option value="frases">Frases (leitura natural)</option>
+<option value="difones">Difones (palavras inventadas, sem expressão)</option>
+</select></p>
+<p><label><input type="checkbox" id="avanca" checked> Ir para a próxima frase depois de salvar</label></p>
+<p><button id="ruido">Medir o ruído da sala (3 segundos em silêncio)</button></p>
+<div id="estado" aria-live="polite"></div>
+
+<h2>2. Gravar</h2>
+<div id="app" role="application" tabindex="0" aria-roledescription="gravador"
+     aria-label="Gravador. R ou Espaço grava e para. O ouve a gravação. T repete a frase. Seta direita ou Enter, próxima. Seta esquerda, anterior. F, primeira que falta. I, informações.">
+  <p id="pos"></p>
+  <p id="texto"></p>
+  <div id="nivel" aria-hidden="true"><div></div></div>
+  <p>
+    <button id="bgravar" tabindex="-1">Gravar (R)</button>
+    <button id="bouvir" tabindex="-1">Ouvir (O)</button>
+    <button id="bant" tabindex="-1">Anterior (seta esquerda)</button>
+    <button id="bprox" tabindex="-1">Próxima (seta direita)</button>
+    <button id="bfalta" tabindex="-1">Primeira que falta (F)</button>
+  </p>
+</div>
+<div id="anuncio" aria-live="assertive" aria-atomic="true" style="position:absolute;left:-9999px"></div>
+
+<h2>Teclas</h2>
+<ul>
+<li>Entre na área do gravador com Tab: o NVDA passa sozinho para o modo de foco.</li>
+<li><b>R</b> ou <b>Espaço</b>: começa a gravar; de novo, para e salva. Espere meio segundo antes de falar e depois de terminar.</li>
+<li><b>O</b>: ouve a gravação da frase atual.</li>
+<li><b>T</b>: repete o texto da frase.</li>
+<li><b>Seta direita</b> ou <b>Enter</b>: próxima frase. <b>Seta esquerda</b>: anterior.</li>
+<li><b>F</b>: vai para a primeira frase ainda sem gravação.</li>
+<li><b>I</b>: informações do microfone e do progresso.</li>
+<li><b>Esc</b>: descarta a gravação em andamento.</li>
+</ul>
+
+<script>
+"use strict";
+const ROTEIROS = /*ROTEIROS*/null;
+const $ = id => document.getElementById(id);
+let ctx = null, stream = null, node = null, dir = null, settings = {};
+let qual = "frases", idx = 0, gravando = false, pedacos = [], feitos = new Set();
+let medindo = null, audioAtual = null;
+
+function anuncia(t) { const a = $("anuncio"); a.textContent = ""; setTimeout(() => a.textContent = t, 30); }
+function estado(t) { $("estado").textContent = t; }
+function lista() { return ROTEIROS[qual]; }
+function item() { return lista()[idx]; }
+function nomeArq(i) { return lista()[i][0] + ".wav"; }
+
+function mostra(falar) {
+  const [id, txt] = item();
+  const ok = feitos.has(id + ".wav") ? ", já gravada" : "";
+  $("pos").textContent = `${id}, ${idx + 1} de ${lista().length}${ok}`;
+  $("texto").textContent = txt;
+  if (falar) anuncia(`${idx + 1}${ok}. ${txt}`);
+}
+
+// ---- microfone: sem nenhum processamento do navegador ----
+async function ativar() {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  const dev = $("mic").value;
+  const audio = {
+    echoCancellation: false, noiseSuppression: false, autoGainControl: false,
+    voiceIsolation: false, channelCount: { ideal: 1 }, sampleRate: { ideal: 48000 }, sampleSize: { ideal: 24 },
+  };
+  if (dev) audio.deviceId = { exact: dev };
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio, video: false });
+  } catch (e) {
+    estado("Não consegui abrir o microfone: " + e.message); anuncia("Erro ao abrir o microfone"); return;
+  }
+  const tr = stream.getAudioTracks()[0];
+  // reforço: alguns navegadores ignoram a restrição no pedido e aceitam no applyConstraints
+  try { await tr.applyConstraints({ echoCancellation: false, noiseSuppression: false, autoGainControl: false }); } catch (e) {}
+  settings = tr.getSettings();
+  const taxa = settings.sampleRate || 48000;
+  if (ctx) ctx.close();
+  ctx = new AudioContext({ sampleRate: taxa, latencyHint: "interactive" });
+  const codigo = `class Cap extends AudioWorkletProcessor {
+    process(ins) { const c = ins[0]; if (c && c[0]) this.port.postMessage(c[0].slice(0)); return true; } }
+    registerProcessor("cap", Cap);`;
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([codigo], { type: "application/javascript" })));
+  const src = ctx.createMediaStreamSource(stream);
+  node = new AudioWorkletNode(ctx, "cap", { numberOfInputs: 1, numberOfOutputs: 0, channelCount: 1, channelCountMode: "explicit", channelInterpretation: "discrete" });
+  node.port.onmessage = ev => recebe(ev.data);
+  src.connect(node);
+  await listarMics();
+  const t = infoMic();
+  estado(t);
+  const ruim = ["echoCancellation", "noiseSuppression", "autoGainControl"].filter(k => settings[k] === true);
+  anuncia(ruim.length ? "Atenção: o navegador manteve " + ruim.join(", ") + ". " + t : "Microfone ativo, sem processamento. " + t);
+}
+
+function infoMic() {
+  const s = settings;
+  const nome = stream ? stream.getAudioTracks()[0].label : "";
+  const sim = v => v === true ? "ligado" : v === false ? "desligado" : "não informado";
+  return `Microfone: ${nome}. Taxa ${s.sampleRate || ctx?.sampleRate || "?"} hertz` +
+    (s.sampleSize ? `, ${s.sampleSize} bits` : "") + `, ${s.channelCount || 1} ${(s.channelCount || 1) > 1 ? "canais (gravo só o primeiro)" : "canal"}. ` +
+    `Supressão de ruído ${sim(s.noiseSuppression)}, cancelamento de eco ${sim(s.echoCancellation)}, ` +
+    `ganho automático ${sim(s.autoGainControl)}. Arquivos em 24 bits, mono, ${ctx ? ctx.sampleRate : "?"} hertz.`;
+}
+
+async function listarMics() {
+  const sel = $("mic"), atual = sel.value;
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audioinput");
+  sel.innerHTML = '<option value="">padrão do sistema</option>';
+  for (const d of devs) {
+    const o = document.createElement("option");
+    o.value = d.deviceId; o.textContent = d.label || "microfone"; sel.appendChild(o);
+  }
+  sel.value = atual;
+}
+
+let picoNivel = 0;
+function recebe(buf) {
+  let p = 0;
+  for (let i = 0; i < buf.length; i++) { const a = Math.abs(buf[i]); if (a > p) p = a; }
+  picoNivel = Math.max(p, picoNivel * 0.95);
+  if (gravando) pedacos.push(buf);
+  if (medindo) medindo.push(buf);
+}
+setInterval(() => { $("nivel").firstChild.style.width = Math.min(100, picoNivel * 100) + "%"; }, 60);
+
+// ---- pasta ----
+function idb() {
+  return new Promise((ok, erro) => {
+    const r = indexedDB.open("rose-gravador", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("kv");
+    r.onsuccess = () => ok(r.result); r.onerror = () => erro(r.error);
+  });
+}
+async function guarda(k, v) { const db = await idb(); db.transaction("kv", "readwrite").objectStore("kv").put(v, k); }
+async function le(k) {
+  const db = await idb();
+  return new Promise(ok => { const r = db.transaction("kv").objectStore("kv").get(k); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); });
+}
+
+async function usarPasta(h) {
+  if ((await h.queryPermission({ mode: "readwrite" })) !== "granted" &&
+      (await h.requestPermission({ mode: "readwrite" })) !== "granted") { anuncia("Sem permissão para gravar na pasta"); return; }
+  dir = h;
+  await guarda("pasta", h);
+  await escaneia();
+  irFalta(false);
+  estado(`Pasta ${h.name}: ${contagem()}`);
+  anuncia(`Pasta ${h.name}. ${contagem()}. Vá para a área do gravador com Tab.`);
+}
+async function escaneia() {
+  feitos = new Set();
+  if (!dir) return;
+  for await (const [nome] of dir.entries()) if (nome.endsWith(".wav")) feitos.add(nome);
+}
+function contagem() {
+  const n = lista().filter(([id]) => feitos.has(id + ".wav")).length;
+  return `${n} de ${lista().length} gravadas neste roteiro`;
+}
+
+// ---- gravar ----
+function junta(ps) {
+  const n = ps.reduce((a, b) => a + b.length, 0), out = new Float32Array(n);
+  let o = 0; for (const p of ps) { out.set(p, o); o += p.length; }
+  return out;
+}
+function wav24(s, taxa) {
+  const n = s.length, buf = new ArrayBuffer(44 + n * 3), v = new DataView(buf);
+  const str = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  str(0, "RIFF"); v.setUint32(4, 36 + n * 3, true); str(8, "WAVE"); str(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, taxa, true); v.setUint32(28, taxa * 3, true); v.setUint16(32, 3, true); v.setUint16(34, 24, true);
+  str(36, "data"); v.setUint32(40, n * 3, true);
+  let o = 44;
+  for (let i = 0; i < n; i++) {
+    let x = Math.max(-1, Math.min(1, s[i]));
+    let k = Math.round(x * 8388607); if (k < 0) k += 16777216;
+    v.setUint8(o++, k & 255); v.setUint8(o++, (k >> 8) & 255); v.setUint8(o++, (k >> 16) & 255);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+const db = x => x > 0 ? (20 * Math.log10(x)).toFixed(0) : "-∞";
+
+async function alterna() {
+  if (!ctx) { anuncia("Ative o microfone primeiro"); return; }
+  if (!dir && window.showDirectoryPicker) { anuncia("Escolha a pasta das gravações primeiro"); return; }
+  if (ctx.state === "suspended") await ctx.resume();
+  if (!gravando) {
+    pedacos = []; gravando = true; document.body.classList.add("gravando");
+    $("bgravar").textContent = "Parar (R)";
+    anuncia("gravando");
+    return;
+  }
+  gravando = false; document.body.classList.remove("gravando");
+  $("bgravar").textContent = "Gravar (R)";
+  const taxa = ctx.sampleRate;
+  let s = junta(pedacos);
+  // tira o clique da tecla: 120 ms do começo e 150 ms do fim
+  s = s.subarray(Math.floor(taxa * 0.12), Math.max(Math.floor(taxa * 0.12), s.length - Math.floor(taxa * 0.15)));
+  if (s.length < taxa * 0.3) { anuncia("Gravação curta demais, não salvei"); return; }
+  let pico = 0; for (let i = 0; i < s.length; i++) { const a = Math.abs(s[i]); if (a > pico) pico = a; }
+  const nome = nomeArq(idx);
+  const blob = wav24(s, taxa);
+  try {
+    if (dir) {
+      const fh = await dir.getFileHandle(nome, { create: true });
+      const w = await fh.createWritable(); await w.write(blob); await w.close();
+    } else {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; a.click();
+    }
+  } catch (e) { anuncia("Erro ao salvar: " + e.message); return; }
+  feitos.add(nome);
+  let aviso = "";
+  if (pico >= 0.99) aviso = " Saturou: afaste o microfone ou baixe o ganho, e regrave.";
+  else if (pico < 0.06) aviso = " Muito baixo: aproxime o microfone ou suba o ganho.";
+  const msg = `Salvo, ${(s.length / taxa).toFixed(1).replace(".", ",")} segundos, pico ${db(pico)} dB.${aviso}`;
+  if ($("avanca").checked && !aviso && idx < lista().length - 1) { idx++; mostra(false); anuncia(msg + " Próxima: " + item()[1]); }
+  else { mostra(false); anuncia(msg); }
+}
+
+function descarta() {
+  if (!gravando) return;
+  gravando = false; pedacos = []; document.body.classList.remove("gravando");
+  $("bgravar").textContent = "Gravar (R)"; anuncia("Gravação descartada");
+}
+
+async function ouvir() {
+  const nome = nomeArq(idx);
+  if (!dir || !feitos.has(nome)) { anuncia("Esta frase ainda não foi gravada"); return; }
+  const f = await (await dir.getFileHandle(nome)).getFile();
+  if (audioAtual) audioAtual.pause();
+  audioAtual = new Audio(URL.createObjectURL(f)); audioAtual.play();
+}
+
+function irFalta(falar = true) {
+  const i = lista().findIndex(([id]) => !feitos.has(id + ".wav"));
+  if (i < 0) { anuncia("Todas as frases deste roteiro estão gravadas"); return; }
+  idx = i; mostra(falar);
+}
+function move(d) {
+  if (gravando) { anuncia("Pare a gravação antes"); return; }
+  const n = idx + d;
+  if (n < 0 || n >= lista().length) { anuncia(n < 0 ? "Primeira frase" : "Última frase"); return; }
+  idx = n; mostra(true);
+}
+
+async function medirRuido() {
+  if (!ctx) { anuncia("Ative o microfone primeiro"); return; }
+  if (ctx.state === "suspended") await ctx.resume();
+  anuncia("Fique em silêncio por três segundos");
+  await new Promise(r => setTimeout(r, 1200));
+  medindo = [];
+  await new Promise(r => setTimeout(r, 3000));
+  const s = junta(medindo); medindo = null;
+  let q = 0, p = 0; for (let i = 0; i < s.length; i++) { q += s[i] * s[i]; p = Math.max(p, Math.abs(s[i])); }
+  const rms = Math.sqrt(q / Math.max(1, s.length)), d = 20 * Math.log10(rms || 1e-9);
+  const juizo = d < -60 ? "ótimo" : d < -50 ? "bom" : d < -40 ? "aceitável, mas dá para melhorar" : "alto: procure desligar ventilador e aparelhos";
+  const t = `Ruído da sala: ${d.toFixed(0)} dB, ${juizo}. Pico ${db(p)} dB.`;
+  estado(t); anuncia(t);
+}
+
+// ---- teclas ----
+$("app").addEventListener("keydown", e => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  const k = e.key.toLowerCase();
+  const acoes = {
+    "r": alterna, " ": alterna, "o": ouvir, "t": () => anuncia(item()[1]),
+    "arrowright": () => move(1), "enter": () => move(1), "arrowleft": () => move(-1),
+    "f": () => irFalta(true), "escape": descarta,
+    "i": () => anuncia(infoMic() + " " + contagem() + ". Frase " + (idx + 1) + "."),
+  };
+  if (acoes[k]) { e.preventDefault(); acoes[k](); }
+});
+$("app").addEventListener("focus", () => mostra(true));
+$("bgravar").onclick = alterna; $("bouvir").onclick = ouvir;
+$("bant").onclick = () => move(-1); $("bprox").onclick = () => move(1); $("bfalta").onclick = () => irFalta(true);
+$("ativar").onclick = ativar;
+$("mic").onchange = () => { if (stream) ativar(); };
+$("ruido").onclick = medirRuido;
+$("qual").onchange = () => { qual = $("qual").value; guarda("qual", qual); irFalta(false); estado(contagem()); anuncia(contagem()); };
+$("pasta").onclick = async () => {
+  if (!window.showDirectoryPicker) { anuncia("Este navegador não grava em pasta. Os arquivos vão para Downloads. Prefira Chrome ou Edge."); return; }
+  try { await usarPasta(await window.showDirectoryPicker({ mode: "readwrite", id: "rose-gravacoes" })); } catch (e) {}
+};
+$("continuar").onclick = async () => { const h = await le("pasta"); if (h) await usarPasta(h); };
+
+(async () => {
+  if (!ROTEIROS) { estado("Abra pelo comando python tools/gravador.py"); return; }
+  const q = await le("qual"); if (q && ROTEIROS[q]) { qual = q; $("qual").value = q; }
+  const h = await le("pasta").catch(() => null);
+  if (h) { $("continuar").hidden = false; $("continuar").textContent = "Continuar na pasta " + h.name; }
+  mostra(false);
+  if (!window.showDirectoryPicker) estado("Este navegador não grava direto em pasta: use Chrome ou Edge.");
+})();
+</script>
+</body>
+</html>
