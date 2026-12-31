@@ -21,31 +21,43 @@ EXE = os.path.join(ROOT, "build", "rose.exe")
 DADOS = os.path.join(ROOT, "data", "pt-BR")
 COLS = ["sym", "F1", "F2", "F3", "B1", "B2", "B3", "AV", "AH", "AF", "A2", "A3", "A4", "A5", "A6", "AB", "FNZ", "L2", "L3", "flags"]
 
-FRIC = [
-    (["R", "h"], {"AH": -6, "AF": -6, "A2": -6, "A3": -6}),
-    (["s", "z", "s_>"], {"AF": -5, "A5": -4, "A6": -5}),
-    (["S", "Z"], {"AF": -5, "A3": -4, "A4": -4, "A5": -4}),
-    (["f", "v"], {"AF": -4, "A6": -4, "AB": -4}),
-]
-ABERTAS = [
-    (["u", "u~", "w", "w~"], {"F1": 1.10, "F2": 1.18, "F3": 1.04, "B2": 1.15}),
-    (["o", "o~"], {"F1": 1.06, "F2": 1.10, "B2": 1.10}),
-    (["O"], {"F1": 1.04, "F2": 1.08}),
-    (["M"], {"F2": 1.05}),
-]
+S_LEVE = [(["s", "z", "s_>"], {"AF": -2, "A6": -2}), (["S", "Z"], {"AF": -2, "A4": -2}), (["f", "v"], {"AF": -2})]
+R_SUAVE = [(["R", "h"], {"AH": -6, "AF": -6, "A2": -6, "A3": -6})]
+DUR_S = {"s": 0.85, "z": 0.85, "s_>": 0.85, "S": 0.85, "Z": 0.85, "f": 0.85, "v": 0.85}
+DUR_R = {"R": 0.8, "h": 0.8}
+BORDAS = {"fricramp": 0.3}
+# variante: (mudanças em klatt*.txt, fator de duração por fonema em phonemes.txt, chaves a mais nos perfis de voz)
 VARIANTES = {
-    "fricativas mais suaves (R, S, X, F menos ruidosos)": FRIC,
-    "vogais de trás mais abertas (u, o, ó)": ABERTAS,
-    "as duas mudanças juntas": FRIC + ABERTAS,
+    "só o chiado entrando e saindo aos poucos (sem mudar volume nem duração)": ([], {}, BORDAS),
+    "S, X e F: só 2 dB mais baixos, 15% mais curtos, com entrada e saída suaves": (S_LEVE, DUR_S, BORDAS),
+    "R: 6 dB mais baixo, 20% mais curto, com entrada e saída suaves": (R_SUAVE, DUR_R, BORDAS),
+    "tudo junto": (S_LEVE + R_SUAVE, {**DUR_S, **DUR_R}, BORDAS),
 }
 FRASES = [
     "O carro do Rafael rodou na estrada de terra.",
     "Os sapatos e as saias estão secando no sol.",
     "Chegou a chuva e o chão ficou cheio de folhas.",
-    "O urubu voou sobre o rio Uruguai.",
-    "Hoje o povo todo foi ao forró do Jorge.",
-    "오늘 날씨가 정말 좋네요.",
+    "Fiz café fresco às seis da manhã.",
+    "사실 서울은 시원해요.",
 ]
+
+def aplica_dur(pasta, fatores):
+    p = os.path.join(pasta, "phonemes.txt")
+    linhas = open(p, encoding="utf-8").read().split("\n")
+    for i, l in enumerate(linhas):
+        t = l.split()
+        if len(t) >= 4 and not l.startswith("#") and t[0] in fatores:
+            t[3] = str(round(float(t[3]) * fatores[t[0]]))
+            linhas[i] = "  ".join(t)
+    open(p, "w", encoding="utf-8", newline="\n").write("\n".join(linhas))
+
+
+def aplica_voz(pasta, chaves):
+    vd = os.path.join(pasta, "voices")
+    for nome in os.listdir(vd):
+        if nome.endswith(".txt") and "_" not in nome:
+            with open(os.path.join(vd, nome), "a", encoding="utf-8", newline="\n") as f:
+                f.write("\n" + "\n".join(f"{k} {v}" for k, v in chaves.items()) + "\n")
 
 
 def aplica(pasta, mudancas):
@@ -83,7 +95,7 @@ def gerar(dados, voz, texto):
 
 def main():
     args = sys.argv[1:]
-    vozes, saida = ["ambar", "jade", "quartzo"], os.path.join(ROOT, "build", "comparacao-klatt.html")
+    vozes, saida = ["ambar", "jade", "quartzo"], os.path.join(ROOT, "build", "comparacao-fricativas.html")
     while args:
         a = args.pop(0)
         if a == "--vozes":
@@ -92,10 +104,12 @@ def main():
             saida = a
     tmp = tempfile.mkdtemp()
     pastas = {}
-    for k, (nome, mud) in enumerate(VARIANTES.items()):
+    for k, (nome, (mud, dur, voz)) in enumerate(VARIANTES.items()):
         p = os.path.join(tmp, f"v{k}")
         shutil.copytree(DADOS, p)
         aplica(p, mud)
+        aplica_dur(p, dur)
+        aplica_voz(p, voz)
         pastas[nome] = p
     rnd = random.Random()
     pares = []

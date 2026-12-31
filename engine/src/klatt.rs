@@ -41,6 +41,9 @@ pub struct KlattCfg {
     pub flutter: f64,
     pub rough: f64,
     pub vqvar: f64,
+    /// fração da fricativa (s, x, f, R...) em que o ruído cresce no começo e some
+    /// no fim (0 = liga e desliga de uma vez)
+    pub fricramp: f64,
     pub bwscale: f64,
     pub fscale: f64,
     pub gain: f64,
@@ -281,6 +284,7 @@ struct Rules<'a> {
     noise_cut: f64,
     rd_base: f64,
     vqvar: f64,
+    fricramp: f64,
     micro: f64,
     lip: Vec<f32>,
     off: Option<Vec<[[f32; 3]; 3]>>,
@@ -892,6 +896,22 @@ fn amps(r: &Rules, i: usize, u: f64) -> Amps {
                     }
                 }
             }
+            /* o ruído cresce e some aos poucos (até 15 dB abaixo nas bordas),
+               em vez de ligar e desligar junto com a vogal */
+            if r.fricramp > 0.0 && (c == PC_FRICATIVE || c == PC_RHOTIC) {
+                let rp = r.fricramp * dur;
+                let w = (u / rp).min((dur - u) / rp).clamp(0.0, 1.0);
+                let att = (15.0 * (1.0 - w) * (1.0 - w)) as f32;
+                if o.af > 0.0 {
+                    o.af -= att;
+                }
+                if o.ah > 0.0 {
+                    o.ah -= att;
+                }
+                if o.ab > 0.0 {
+                    o.ab -= att;
+                }
+            }
             if c == PC_FRICATIVE && voiced {
                 let vg = en_voicing(r, i, u, dur, true);
                 if vg < 1.0 {
@@ -1375,6 +1395,7 @@ pub fn klatt_render(d: &RoseData, s: &SegVec, cfg: &KlattCfg, out: &mut dyn FnMu
         noise_cut: 0.0,
         rd_base: cfg.rd,
         vqvar: cfg.vqvar,
+        fricramp: cfg.fricramp,
         micro: if cfg.micro > 0.0 { cfg.micro } else { 1.0 },
         lip: vec![0.0; n],
         off: if d.lang == LANG_EN { Some(vec![[[0f32; 3]; 3]; n]) } else { None },
