@@ -30,8 +30,8 @@ k    stop       0  80
 g    stop       1  60
 tS   affricate  0  85
 dZ   affricate  1  75
-f    fricative  0  75
-v    fricative  1  60
+f    fricative  0  82
+v    fricative  1  65
 s    fricative  0  85
 z    fricative  1  75
 S    fricative  0  90
