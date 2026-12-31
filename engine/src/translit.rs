@@ -266,7 +266,9 @@ fn script_of(c: u32) -> i32 {
     if (0x3040..=0x30FF).contains(&c) {
         return SC_KANA;
     }
-    if (0xAC00..=0xD7AF).contains(&c) || (0x1100..=0x11FF).contains(&c) || (0x3130..=0x318F).contains(&c) {
+    if (0xAC00..=0xD7AF).contains(&c) || (0x1100..=0x11FF).contains(&c) || (0x3130..=0x318F).contains(&c)
+        || (0xFFA0..=0xFFDC).contains(&c)
+    {
         return SC_HANGUL;
     }
     if (0x600..=0x6FF).contains(&c) || (0x750..=0x77F).contains(&c) || (0xFB50..=0xFDFF).contains(&c) || (0xFE70..=0xFEFF).contains(&c) {
@@ -572,6 +574,47 @@ fn hangul_word(b: &mut Vec<u32>, c: &[u32], pi: &mut usize) {
     *pi = i;
 }
 
+/// Nome coreano de uma letra solta (jamo), escrito em hangul: ㅇ é 이응 (ieung),
+/// ㄱ é 기역 (giyeok); a vogal se chama pelo próprio som (ㅏ é 아). O nome
+/// passa depois pela mesma romanização das palavras.
+fn jamo_name(c: u32) -> Option<&'static str> {
+    const CONS: [&str; 30] = [
+        "기역", "쌍기역", "기역 시옷", "니은", "니은 지읒", "니은 히읗", "디귿", "쌍디귿", "리을", "리을 기역",
+        "리을 미음", "리을 비읍", "리을 시옷", "리을 티읕", "리을 피읖", "리을 히읗", "미음", "비읍", "쌍비읍",
+        "비읍 시옷", "시옷", "쌍시옷", "이응", "지읒", "쌍지읒", "치읓", "키읔", "티읕", "피읖", "히읗",
+    ];
+    const VOG: [&str; 21] = [
+        "아", "애", "야", "얘", "어", "에", "여", "예", "오", "와", "왜", "외", "요", "우", "워", "웨", "위", "유",
+        "으", "의", "이",
+    ];
+    /* jamo de composição (U+1100...) -> jamo de compatibilidade (U+3131...) */
+    const INI: [u32; 19] = [
+        0x3131, 0x3132, 0x3134, 0x3137, 0x3138, 0x3139, 0x3141, 0x3142, 0x3143, 0x3145, 0x3146, 0x3147, 0x3148,
+        0x3149, 0x314A, 0x314B, 0x314C, 0x314D, 0x314E,
+    ];
+    const FIN: [u32; 27] = [
+        0x3131, 0x3132, 0x3133, 0x3134, 0x3135, 0x3136, 0x3137, 0x3139, 0x313A, 0x313B, 0x313C, 0x313D, 0x313E,
+        0x313F, 0x3140, 0x3141, 0x3142, 0x3144, 0x3145, 0x3146, 0x3147, 0x3148, 0x314A, 0x314B, 0x314C, 0x314D,
+        0x314E,
+    ];
+    let k = match c {
+        0x1100..=0x1112 => INI[(c - 0x1100) as usize],
+        0x1161..=0x1175 => 0x314F + (c - 0x1161),
+        0x11A8..=0x11C2 => FIN[(c - 0x11A8) as usize],
+        0xFFA1..=0xFFBE => 0x3131 + (c - 0xFFA1), /* meia largura: mesma ordem */
+        0xFFC2..=0xFFC7 => 0x314F + (c - 0xFFC2),
+        0xFFCA..=0xFFCF => 0x3155 + (c - 0xFFCA),
+        0xFFD2..=0xFFD7 => 0x315B + (c - 0xFFD2),
+        0xFFDA..=0xFFDC => 0x3161 + (c - 0xFFDA),
+        _ => c,
+    };
+    match k {
+        0x3131..=0x314E => Some(CONS[(k - 0x3131) as usize]),
+        0x314F..=0x3163 => Some(VOG[(k - 0x314F) as usize]),
+        _ => None,
+    }
+}
+
 /// sinais que não quebram um trecho (espaço, pontuação CJK, marcas)
 fn run_glue(c: u32) -> bool {
     c == b' ' as u32
@@ -652,6 +695,22 @@ pub fn translit(d: &RoseData, pc: &mut Vec<u32>) {
                     if s2 == SC_HANGUL && (0xAC00..=0xD7A3).contains(&y) {
                         hangul_word(&mut b, cj, &mut k);
                         continue;
+                    }
+                    if s2 == SC_HANGUL {
+                        if let Some(nm) = jamo_name(y) {
+                            /* letra solta: lê o nome (palavra por palavra do nome) */
+                            let nc: Vec<u32> = nm.chars().map(|ch| ch as u32).collect();
+                            let mut q = 0;
+                            while q < nc.len() {
+                                if nc[q] == b' ' as u32 {
+                                    q += 1;
+                                } else {
+                                    hangul_word(&mut b, &nc, &mut q);
+                                }
+                            }
+                            k += 1;
+                            continue;
+                        }
                     }
                     if s2 == SC_KANA {
                         let k2 = kana_run(&mut b, cj, k);
