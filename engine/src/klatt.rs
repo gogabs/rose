@@ -44,6 +44,9 @@ pub struct KlattCfg {
     /// fração da fricativa (s, x, f, R...) em que o ruído cresce no começo e some
     /// no fim (0 = liga e desliga de uma vez)
     pub fricramp: f64,
+    /// dB a menos na explosão das oclusivas (todas) e só antes de vogal átona final
+    pub burstdb: f64,
+    pub burstfin: f64,
     pub bwscale: f64,
     pub fscale: f64,
     pub gain: f64,
@@ -285,6 +288,8 @@ struct Rules<'a> {
     rd_base: f64,
     vqvar: f64,
     fricramp: f64,
+    burstdb: f64,
+    burstfin: f64,
     micro: f64,
     lip: Vec<f32>,
     off: Option<Vec<[[f32; 3]; 3]>>,
@@ -825,11 +830,32 @@ fn amps(r: &Rules, i: usize, u: f64) -> Amps {
             if u < rel {
                 o.av = if voiced { k.av + (if vg < 1.0 { 20.0f32 * m::log10f(vg + 1e-3f32) } else { 0.0 }) } else { 0.0 };
             } else if u < rel + bu {
-                let dec = (6.0 * (u - rel) / bu) as f32;
+                let mut dec = (6.0 * (u - rel) / bu) as f32 + r.burstdb as f32;
+                /* antes de vogal átona final (pon-TA, cer-TO) a vogal sai fraca e
+                   a explosão inteira soa como estalo */
+                if r.burstfin > 0.0 && i + 1 < r.n && (r.cls[i + 1] == PC_VOWEL || r.cls[i + 1] == PC_NVOWEL) && r.s[i + 1].stress == 0 {
+                    let mut j = i + 2;
+                    let mut fin = true;
+                    while j < r.n && r.s[j].wstart == 0 {
+                        if r.cls[j] == PC_VOWEL || r.cls[j] == PC_NVOWEL {
+                            fin = false;
+                        }
+                        j += 1;
+                    }
+                    if fin {
+                        dec += r.burstfin as f32;
+                    }
+                }
                 o.av = if voiced && vg > 0.5f32 { k.av } else { 0.0 };
                 o.af = k.af - dec;
                 o.ab = if k.ab > 0.0 { k.ab - dec } else { 0.0 };
                 o.a = k.a;
+                let ext = dec - (6.0 * (u - rel) / bu) as f32;
+                for a in o.a.iter_mut() {
+                    if *a > 0.0 {
+                        *a -= ext;
+                    }
+                }
                 o.burst = true;
             } else {
                 o.ah = k.ah;
@@ -1409,6 +1435,8 @@ pub fn klatt_render(d: &RoseData, s: &SegVec, cfg: &KlattCfg, out: &mut dyn FnMu
         rd_base: cfg.rd,
         vqvar: cfg.vqvar,
         fricramp: cfg.fricramp,
+        burstdb: cfg.burstdb,
+        burstfin: cfg.burstfin,
         micro: if cfg.micro > 0.0 { cfg.micro } else { 1.0 },
         lip: vec![0.0; n],
         off: if d.lang == LANG_EN { Some(vec![[[0f32; 3]; 3]; n]) } else { None },

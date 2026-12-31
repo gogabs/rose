@@ -833,6 +833,8 @@ pub fn data_load_voice(d: &mut RoseData, dir: &[u8], name: &[u8], k: &mut KlattC
             b"flutter" => tk.flutter = x,
             b"rough" => tk.rough = x,
             b"fricramp" => tk.fricramp = x,
+            b"burstdb" => tk.burstdb = x,
+            b"burstfin" => tk.burstfin = x,
             b"vqvar" => tk.vqvar = x,
             b"bwscale" => tk.bwscale = x,
             b"fscale" => tk.fscale = x,
