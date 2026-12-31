@@ -21,3 +21,6 @@ p5        4200
 p6        5100
 f3ref     2350
 fricramp  0.3      # ruído das fricativas e do R entra e sai aos poucos (ataque inteiro em começo de palavra)
+dur       final 0.72     # fim de frase menos arrastado
+burstdb   5        # explosão de p/t/k mais fraca (estalava)
+burstfin  3        # e mais ainda antes de átona final (tinTA, cerTO)

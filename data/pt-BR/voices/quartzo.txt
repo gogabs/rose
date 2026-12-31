@@ -28,5 +28,7 @@ dur       nasal 0.96
 dur       liquida 0.96
 dur       rotica 0.94
 dur       semivogal 1.03
-dur       final 1.15
+dur       final 0.83     # 1,15 da gravação x 0,72: fim de frase menos arrastado
 fricramp  0.3      # ruído das fricativas e do R entra e sai aos poucos (ataque inteiro em começo de palavra)
+burstdb   5        # explosão de p/t/k mais fraca (estalava)
+burstfin  3        # e mais ainda antes de átona final (tinTA, cerTO)
