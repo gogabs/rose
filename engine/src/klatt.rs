@@ -777,7 +777,20 @@ fn amps(r: &Rules, i: usize, u: f64) -> Amps {
                 _ => {}
             }
             let mut lim = 0.6;
-            if ss.at(1) == b'_' && ss.at(2) == b'h' {
+            /* coreano: _hh aspirada forte (ㅋ ㅌ ㅍ), _> tensa (ㄲ ㄸ ㅃ), sem sopro */
+            if ss.at(1) == b'_' && ss.at(2) == b'h' && ss.at(3) == b'h' {
+                bu *= 0.8;
+                vot = match ss.at(0) {
+                    b'p' => 82.0,
+                    b't' => 88.0,
+                    _ => 95.0,
+                };
+                lim = 0.8;
+            } else if ss.at(1) == b'_' && ss.at(2) == b'>' {
+                bu *= 0.7;
+                vot = 6.0;
+                lim = 0.25;
+            } else if ss.at(1) == b'_' && ss.at(2) == b'h' {
                 match ss.at(0) {
                     b'p' => {
                         bu = 6.0;
@@ -833,7 +846,14 @@ fn amps(r: &Rules, i: usize, u: f64) -> Amps {
             o
         }
         PC_AFFRICATE => {
-            let clo = dur * 0.45;
+            /* coreano: ㅉ (tS_>) fecha mais e solta curto; ㅊ (tS_hh) termina em sopro */
+            let tense_a = ss.at(2) == b'_' && ss.at(3) == b'>';
+            let asp_a = ss.at(2) == b'_' && ss.at(3) == b'h';
+            let clo = dur * if tense_a { 0.62 } else { 0.45 };
+            if asp_a && u > dur * 0.72 {
+                o.ah = 56.0;
+                return o;
+            }
             if u < clo {
                 o.av = if voiced && en_voicing(r, i, u, clo, false) > 0.5f32 { k.av - 14.0f32 } else { 0.0 };
                 return o;

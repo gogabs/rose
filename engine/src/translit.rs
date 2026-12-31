@@ -533,7 +533,22 @@ fn kana_run(b: &mut Vec<u32>, c: &[u32], i: usize) -> usize {
 
 /* ---------------- coreano: hangul -> romanização ---------------- */
 
+/// Hangul fica como está: a pronúncia é feita em ko.rs, com as regras do coreano.
 fn hangul_word(b: &mut Vec<u32>, c: &[u32], pi: &mut usize) {
+    if std::env::var_os("ROSE_KO_ANTIGO").is_some() {
+        return hangul_word_pt(b, c, pi); /* só para comparar com a leitura antiga */
+    }
+    let mut i = *pi;
+    while i < c.len() && (0xAC00..=0xD7A3).contains(&c[i]) {
+        b.push(c[i]);
+        i += 1;
+    }
+    b.push(b' ' as u32);
+    *pi = i;
+}
+
+/// romanização antiga (lida pelo português): ROSE_KO_ANTIGO=1, para comparar
+fn hangul_word_pt(b: &mut Vec<u32>, c: &[u32], pi: &mut usize) {
     const L: [&str; 19] = [
         "g", "k", "n", "d", "t", "r", "m", "b", "p", "s", "s", "", "dj", "tch", "tch", "k", "t", "p", "r",
     ];
@@ -576,7 +591,7 @@ fn hangul_word(b: &mut Vec<u32>, c: &[u32], pi: &mut usize) {
 
 /// Nome coreano de uma letra solta (jamo), escrito em hangul: ㅇ é 이응 (ieung),
 /// ㄱ é 기역 (giyeok); a vogal se chama pelo próprio som (ㅏ é 아). O nome
-/// passa depois pela mesma romanização das palavras.
+/// é lido depois como qualquer palavra coreana.
 fn jamo_name(c: u32) -> Option<&'static str> {
     const CONS: [&str; 30] = [
         "기역", "쌍기역", "기역 시옷", "니은", "니은 지읒", "니은 히읗", "디귿", "쌍디귿", "리을", "리을 기역",

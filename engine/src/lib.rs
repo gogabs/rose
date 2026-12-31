@@ -16,6 +16,7 @@ mod normalize_en;
 mod numbers;
 mod prosody;
 mod prosody_en;
+mod ko;
 mod translit;
 mod util;
 

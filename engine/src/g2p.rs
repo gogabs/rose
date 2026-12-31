@@ -1092,6 +1092,11 @@ const NOUN_CUES: &[&str] = &[
 ];
 
 pub fn g2p_word_ctx(d: &RoseData, word: &[u8], prev: Option<&[u8]>, out: &mut PhVec) {
+    /* hangul: U+AC00..U+D7A3 começa com EA..ED em UTF-8 */
+    if word.len() >= 3 && (0xEA..=0xED).contains(&word[0]) && utf8_to_cps(word).first().map_or(false, |&c| crate::ko::is_syl(c)) {
+        crate::ko::ko_word(d, word, out);
+        return;
+    }
     if d.lang == LANG_EN {
         crate::g2p_en::g2p_en_word(d, word, out);
         return;
@@ -1127,6 +1132,26 @@ pub fn g2p_word_ctx(d: &RoseData, word: &[u8], prev: Option<&[u8]>, out: &mut Ph
 }
 
 pub fn g2p_postlex(d: &RoseData, p: &mut PhVec) {
+    /* trechos em coreano (TAG_KO) ficam como ko.rs fez; o resto passa pelas regras */
+    if p.iter().any(|x| x.tag & TAG_KO != 0) {
+        let mut o: PhVec = Vec::with_capacity(p.len() + 8);
+        let mut i = 0;
+        while i < p.len() {
+            let ko = p[i].tag & TAG_KO != 0;
+            let mut j = i;
+            while j < p.len() && (p[j].tag & TAG_KO != 0) == ko {
+                j += 1;
+            }
+            let mut seg: PhVec = p[i..j].to_vec();
+            if !ko {
+                g2p_postlex(d, &mut seg);
+            }
+            o.extend(seg);
+            i = j;
+        }
+        *p = o;
+        return;
+    }
     if d.lang == LANG_EN {
         crate::g2p_en::g2p_en_postlex(d, p);
         return;

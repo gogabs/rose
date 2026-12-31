@@ -1189,6 +1189,17 @@ pub fn normalize(d: &RoseData, utf8: &[u8], level: i32, o: &mut ItemVec) {
             i = parse_number(&c, i, &mut pending, o, &mut ctx);
             continue;
         }
+        /* palavra coreana (deixada em hangul pelo translit): ko.rs pronuncia */
+        if crate::ko::is_syl(ch) {
+            let mut j = i;
+            while j < n && crate::ko::is_syl(c[j]) {
+                j += 1;
+            }
+            let w: String = c[i..j].iter().filter_map(|&x| char::from_u32(x)).collect();
+            push_item(o, IT_WORD, w.as_bytes(), 0);
+            i = j;
+            continue;
+        }
         if uc_isalpha(ch) {
             i = parse_word(d, &c, i, &mut pending, o, &mut ctx);
             continue;

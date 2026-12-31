@@ -45,3 +45,24 @@ l    liquid     1  60
 L    liquid     1  85
 r    tap        1  30
 R    rhotic     0  75
+# ---- coreano (só a leitura de hangul gera estes) ----
+# M = ㅡ [ɯ], V = ㅓ [ʌ]; _h = oclusiva com sopro médio (ㄱ ㄷ ㅂ no começo),
+# _hh = aspirada forte (ㅋ ㅌ ㅍ ㅊ), _> = tensa (ㄲ ㄸ ㅃ ㅉ ㅆ), _} = sem soltura (fim de sílaba)
+M    vowel      1  80
+V    vowel      1  95
+h    rhotic     0  65
+p_h  stop       0  85
+t_h  stop       0  80
+k_h  stop       0  85
+p_hh stop       0  100
+t_hh stop       0  95
+k_hh stop       0  100
+p_>  stop       0  115
+t_>  stop       0  110
+k_>  stop       0  115
+p_}  stop       0  70
+t_}  stop       0  65
+k_}  stop       0  70
+tS_hh affricate 0  110
+tS_> affricate  0  115
+s_>  fricative  0  125

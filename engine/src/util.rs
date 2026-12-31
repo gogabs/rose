@@ -200,6 +200,8 @@ pub const TAG_PRECONJ: u8 = 2;
 pub const TAG_CUE: u8 = 4;
 /// começo de palavra que parece verbo (verbos.txt): fim de sujeito longo antes dele
 pub const TAG_VERB: u8 = 8;
+/// fonema de palavra coreana (ko.rs): as regras do português não mexem nele
+pub const TAG_KO: u8 = 16;
 
 #[derive(Clone, Copy, Default, Debug)]
 pub struct Ph {
