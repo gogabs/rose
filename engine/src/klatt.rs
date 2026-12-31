@@ -908,7 +908,13 @@ fn amps(r: &Rules, i: usize, u: f64) -> Amps {
                     || matches!(r.cls[i - 1], PC_PAUSE | PC_STOP | PC_AFFRICATE | PC_FRICATIVE);
                 let wi = if ataque { 1.0 } else { u / rp };
                 let w = wi.min((dur - u) / rp).clamp(0.0, 1.0);
-                let att = (15.0 * (1.0 - w) * (1.0 - w)) as f32;
+                let mut att = (15.0 * (1.0 - w) * (1.0 - w)) as f32;
+                /* F e V: reforço de até 5 dB nos primeiros 25%, para o ataque
+                   aparecer sem subir o volume do resto da consoante */
+                let p0 = r.s[i].s.at(0);
+                if (p0 == b'f' || p0 == b'v') && u < 0.25 * dur {
+                    att -= (5.0 * (1.0 - u / (0.25 * dur))) as f32;
+                }
                 if o.af > 0.0 {
                     o.af -= att;
                 }
