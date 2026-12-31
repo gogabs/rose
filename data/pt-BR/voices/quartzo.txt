@@ -29,3 +29,4 @@ dur       liquida 0.96
 dur       rotica 0.94
 dur       semivogal 1.03
 dur       final 1.15
+fricramp  0.3      # ruído das fricativas e do R entra e sai aos poucos (ataque inteiro em começo de palavra)

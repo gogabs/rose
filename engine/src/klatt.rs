@@ -897,10 +897,15 @@ fn amps(r: &Rules, i: usize, u: f64) -> Amps {
                 }
             }
             /* o ruído cresce e some aos poucos (até 15 dB abaixo nas bordas),
-               em vez de ligar e desligar junto com a vogal */
+               em vez de ligar e desligar junto com a vogal; em começo de palavra
+               ou depois de pausa/oclusiva o ataque fica inteiro (rampa só na saída) */
             if r.fricramp > 0.0 && (c == PC_FRICATIVE || c == PC_RHOTIC) {
                 let rp = r.fricramp * dur;
-                let w = (u / rp).min((dur - u) / rp).clamp(0.0, 1.0);
+                let ataque = r.s[i].wstart != 0
+                    || i == 0
+                    || matches!(r.cls[i - 1], PC_PAUSE | PC_STOP | PC_AFFRICATE | PC_FRICATIVE);
+                let wi = if ataque { 1.0 } else { u / rp };
+                let w = wi.min((dur - u) / rp).clamp(0.0, 1.0);
                 let att = (15.0 * (1.0 - w) * (1.0 - w)) as f32;
                 if o.af > 0.0 {
                     o.af -= att;

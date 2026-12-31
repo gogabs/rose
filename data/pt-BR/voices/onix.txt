@@ -20,3 +20,4 @@ p4        3200
 p5        4200
 p6        5100
 f3ref     2350
+fricramp  0.3      # ruído das fricativas e do R entra e sai aos poucos (ataque inteiro em começo de palavra)
