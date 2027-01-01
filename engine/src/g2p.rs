@@ -647,6 +647,9 @@ pub fn g2p_word(d: &RoseData, word: &[u8], out: &mut PhVec) {
             }
             let final_syl = uk.syl == ns_i - 1;
             let posttonic = uk.syl > st;
+            /* vogal no fim da palavra, ou só com -s depois: leite, cidades, bolo
+               (não em líder, nível, Vítor, bíceps) */
+            let word_final = k + 1 == nu || (k + 2 == nu && is_cons(&u[k + 1], ch(b's')));
 
             /* janela, escola: -ela/-ola tônicos costumam ser abertos */
             let mut open_heur = false;
@@ -715,7 +718,7 @@ pub fn g2p_word(d: &RoseData, word: &[u8], out: &mut PhVec) {
                     b"e~"
                 } else if uk.acc == A_CIRC {
                     b"e"
-                } else if !stressed && final_syl {
+                } else if !stressed && final_syl && word_final {
                     b"i"
                 } else if !stressed
                     && k == 0
@@ -738,7 +741,7 @@ pub fn g2p_word(d: &RoseData, word: &[u8], out: &mut PhVec) {
                     b"o~"
                 } else if uk.acc == A_CIRC {
                     b"o"
-                } else if !stressed && final_syl {
+                } else if !stressed && final_syl && word_final {
                     b"u"
                 } else if open_heur {
                     b"O"
@@ -751,10 +754,6 @@ pub fn g2p_word(d: &RoseData, word: &[u8], out: &mut PhVec) {
                 ph = if nas { b"u~" } else { b"u" };
             }
             pv_push(out, ph, stressed as i32);
-            /* nós -> nóis, três -> treis, paz -> pais, luz -> luis */
-            if stressed && final_syl && !nas && v != ch(b'i') && k + 2 == nu && u[k + 1].typ == U_C && (u[k + 1].c == ch(b's') || u[k + 1].c == ch(b'z')) {
-                pv_push(out, b"j", 0);
-            }
 
             /* -em/-ens -> [ẽj̃], -am -> [ɐ̃w̃] */
             if nas && final_syl && coda_nas >= 0 && uk.acc != A_TILDE && j == k + 1 {
