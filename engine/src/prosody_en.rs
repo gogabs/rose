@@ -596,7 +596,7 @@ pub fn prosody_phrase_en(d: &RoseData, pv: &PhVec, brk: i32, cfg: &ProsodyCfg, o
     for i in 0..n {
         nsyl += isvow(pp(d, pv[i].s.b())) as i32;
     }
-    let mut pm = pause_ms_en(brk) as f64 / rate;
+    let mut pm = pause_ms_en(brk) as f64 / crate::prosody::pause_div(rate);
     pm *= 1.0 + 0.3 * ((if nsyl > 20 { 1.0 } else { nsyl as f64 / 20.0 }) - 0.5);
     if pm < 20.0 {
         pm = 20.0;

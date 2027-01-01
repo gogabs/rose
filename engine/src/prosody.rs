@@ -65,6 +65,18 @@ pub(crate) fn pp<'a>(d: &'a RoseData, s: &[u8]) -> Option<&'a PhDef> {
     }
 }
 
+/// Divisor das pausas: acima de 100% encolhem mais rápido que a fala e, de
+/// 200% em diante, ficam fixas (ponto final em 90 ms, uns 70 de silêncio; as
+/// outras na mesma proporção)
+pub(crate) fn pause_div(rate: f64) -> f64 {
+    const PISO: f64 = 4.0;
+    if rate > 1.0 {
+        m::pow(rate, m::log2(PISO)).min(PISO)
+    } else {
+        rate
+    }
+}
+
 pub(crate) fn pause_ms(brk: i32) -> i32 {
     match brk {
         BRK_QUOTE => 90,
@@ -518,7 +530,7 @@ pub fn prosody_phrase(d: &RoseData, pv: &PhVec, brk: i32, cfg: &ProsodyCfg, out:
         }
     }
 
-    let mut pmf = pause_ms(brk) as f64 / rate;
+    let mut pmf = pause_ms(brk) as f64 / pause_div(rate);
     if cv > 0.0 {
         pmf *= 1.0 + 0.3 * cv * ((if nsyl > 20 { 1.0 } else { nsyl as f64 / 20.0 }) - 0.5);
     }
