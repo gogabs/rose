@@ -870,7 +870,7 @@ fn parse_word(d: &RoseData, c: &[u32], i: usize, pending_cur: &mut i32, o: &mut 
             }
         }
         let h = lower_word(&c[i..j2]);
-        if kv_find(&d.lex, &h).is_some() {
+        if kv_find(&d.lex, &h).is_some() || kv_find(&d.est, &h).is_some() {
             push_item(o, IT_WORD, &h, 0);
             return j2;
         }
@@ -889,6 +889,22 @@ fn parse_word(d: &RoseData, c: &[u32], i: usize, pending_cur: &mut i32, o: &mut 
             low.push(lc);
         }
         sb_putcp(&mut w, lc);
+    }
+
+    /* palavra estrangeira da tabela, antes de virar sigla: DJ, McDonald's */
+    if !d.est.is_empty() {
+        if j + 1 < n && (c[j] == b'\'' as u32 || c[j] == 0x2019) && c[j + 1] == b's' as u32 && (j + 2 >= n || !uc_isalpha(c[j + 2])) {
+            let mut ws = w.clone();
+            ws.push(b's');
+            if kv_find(&d.est, &ws).is_some() {
+                push_item(o, IT_WORD, &ws, 0);
+                return j + 2;
+            }
+        }
+        if kv_find(&d.est, &w).is_some() {
+            push_item(o, IT_WORD, &w, 0);
+            return j;
+        }
     }
 
     /* R$ 10, US$ 5 */

@@ -313,6 +313,27 @@ fn find_sub(h: &[u8], n: &[u8]) -> Option<usize> {
 
 pub fn g2p_word(d: &RoseData, word: &[u8], out: &mut PhVec) {
     let start = out.len();
+    /* estrangeiras.txt: download, site, Google; plural pela forma do singular (sites, games) */
+    let est = kv_find(&d.est, word).map(|v| (v, false)).or_else(|| {
+        if word.len() > 2 && word[word.len() - 1] == b's' {
+            kv_find(&d.est, &word[..word.len() - 1]).map(|v| (v, true))
+        } else {
+            None
+        }
+    });
+    if let Some((lx, plural)) = est {
+        push_lex(lx, out);
+        if plural {
+            pv_push(out, b"s", 0);
+        }
+        for x in &mut out[start..] {
+            x.tag |= TAG_LIT;
+        }
+        if out.len() > start {
+            out[start].wstart = 1;
+        }
+        return;
+    }
     if let Some(lx) = kv_find(&d.lex, word) {
         push_lex(lx, out);
         if out.len() > start {
@@ -1131,14 +1152,16 @@ pub fn g2p_word_ctx(d: &RoseData, word: &[u8], prev: Option<&[u8]>, out: &mut Ph
 }
 
 pub fn g2p_postlex(d: &RoseData, p: &mut PhVec) {
-    /* trechos em coreano (TAG_KO) ficam como ko.rs fez; o resto passa pelas regras */
-    if p.iter().any(|x| x.tag & TAG_KO != 0) {
+    /* trechos em coreano (TAG_KO) ficam como ko.rs fez, e as estrangeiras (TAG_LIT) como a
+       tabela diz; o resto passa pelas regras */
+    const LIT: u8 = TAG_KO | TAG_LIT;
+    if p.iter().any(|x| x.tag & LIT != 0) {
         let mut o: PhVec = Vec::with_capacity(p.len() + 8);
         let mut i = 0;
         while i < p.len() {
-            let ko = p[i].tag & TAG_KO != 0;
+            let ko = p[i].tag & LIT != 0;
             let mut j = i;
-            while j < p.len() && (p[j].tag & TAG_KO != 0) == ko {
+            while j < p.len() && (p[j].tag & LIT != 0) == ko {
                 j += 1;
             }
             let mut seg: PhVec = p[i..j].to_vec();

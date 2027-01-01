@@ -202,6 +202,8 @@ pub const TAG_CUE: u8 = 4;
 pub const TAG_VERB: u8 = 8;
 /// fonema de palavra coreana (ko.rs): as regras do português não mexem nele
 pub const TAG_KO: u8 = 16;
+/// fonema de palavra estrangeira (estrangeiras.txt): transcrição literal, as regras não mexem
+pub const TAG_LIT: u8 = 32;
 
 #[derive(Clone, Copy, Default, Debug)]
 pub struct Ph {

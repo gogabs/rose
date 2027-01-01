@@ -123,6 +123,8 @@ pub struct RoseData {
     pub src_n: i32,
     pub src_len: i32,
     pub lex: KvTab,
+    /// estrangeiras.txt (pt-BR): palavras de fora, transcrição literal
+    pub est: KvTab,
     /// vogais.txt: E/O tônico aberto ou fechado
     pub vq: KvTab,
     /// homografos.txt: vogal tônica de verbo / de nome
@@ -616,6 +618,7 @@ pub fn data_load(dir: &[u8]) -> Result<RoseData, String> {
         src_n: 0,
         src_len: 0,
         lex: KvTab::new(),
+        est: KvTab::new(),
         vq: KvTab::new(),
         hg: KvTab::new(),
         vb: KvTab::new(),
@@ -672,6 +675,7 @@ pub fn data_load(dir: &[u8]) -> Result<RoseData, String> {
         return Err(format!("não foi possível ler {}", String::from_utf8_lossy(&path)));
     }
     d.lex = load_kv(&join(dir, "lexicon.txt"));
+    d.est = load_kv(&join(dir, "estrangeiras.txt"));
     d.vq = load_kv(&join(dir, "vogais.txt"));
     d.hg = load_kv(&join(dir, "homografos.txt"));
     d.vb = load_kv(&join(dir, "verbos.txt"));

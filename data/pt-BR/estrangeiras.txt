@@ -1,0 +1,167 @@
+# Palavras estrangeiras: palavra  fonemas (SAMPA, ' antes da tônica)
+# Transcrição literal: as regras do português não mexem (sem i de apoio, sem
+# t/d virando tch/dj). Escreva o i, o tS e o dZ quando quiser ouvi-los.
+# V = [ʌ] (o "â" de upload, bug). Plural com -s sai da forma do singular.
+# Expressões de duas palavras entram palavra por palavra (home, office).
+
+# ---- informática e internet ----
+download	d a~ w~ n l 'o w d
+upload	V p l 'o w d
+site	s 'a j tS i
+website	w E b s 'a j tS i
+mouse	m 'a w z i
+notebook	n o w t b 'u k i
+laptop	l 'E p t O p
+desktop	d 'E s k t O p
+software	s 'O f t w E R
+hardware	R 'a R d w E R
+online	o~ l 'a j n i
+offline	o f l 'a j n i
+login	l o g 'i~ N
+logout	l o g 'a w tS i
+password	p 'a s w o R d
+link	l 'i~ N k i
+app	'E p i
+smartphone	s m 'a R t f o n i
+tablet	t 'a b l e t
+wi-fi	w a j f 'a j
+bluetooth	b l u t 'u f i
+backup	b e k 'V p i
+browser	b r 'a w z e R
+chrome	k r 'o w m i
+google	g 'u g o w
+youtube	j u t 'u b i
+facebook	f e j s i b 'u k i
+whatsapp	w a t s 'a p i
+instagram	i~ s t a g r 'a~
+windows	w 'i~ n d o w s
+iphone	a j f 'o~ n i
+android	a~ n d r 'O j dZ i
+update	V p d 'e j tS i
+player	p l 'e j e R
+streaming	s t r 'i m i~ N
+hacker	R 'a k e R
+bug	b 'V g i
+cookie	k 'u k i
+post	p 'o w s tS i
+feed	f 'i dZ i
+
+# ---- trabalho e negócios ----
+marketing	m 'a R k e t i~ N
+feedback	f 'i d b E k i
+deadline	d 'E d l a j n i
+meeting	m 'i t i~ N
+call	k 'O w
+home	R 'o w m
+office	'O f i s
+briefing	b r 'i f i~ N
+startup	i s t a R t 'V p i
+freelancer	f r i l 'a~ s e R
+coach	k 'o w t
+networking	n E t w 'o R k i~ N
+job	dZ 'O b i
+business	b 'i z n e s
+manager	m 'e n e dZ e R
+know-how	n o w R 'a w
+workshop	w o R k S 'O p i
+happy	R 'E p i
+hour	'a w a R
+layout	l e j 'a w tS i
+design	d i z 'a j n i
+designer	d i z 'a j n e R
+
+# ---- comércio e consumo ----
+shopping	S 'O p i~ N
+delivery	d e l 'i v e r i
+fast	f 'E s t
+food	f 'u dZ i
+drive-thru	d r a j v t r 'u
+outlet	'a w t l e t
+voucher	v 'a w S e R
+cashback	k 'E S b E k i
+self-service	s E w f s 'E R v i s
+
+# ---- comida e bebida ----
+hot	R 'O t
+dog	d 'O g i
+bacon	b 'e j k o~
+milkshake	m i w k i S 'e j k i
+brownie	b r 'a w n i
+cupcake	k V p k 'e j k i
+donut	d 'o n V tS i
+muffin	m 'V f i~ N
+pizza	p 'i t s 6
+
+# ---- esporte e lazer ----
+videogame	v i dZ i o g 'e j m i
+game	g 'e j m i
+gamer	g 'e j m e R
+skate	i s k 'e j tS i
+playground	p l e j g r 'a~ w~ n dZ i
+fitness	f 'i t n e s
+hobby	R 'O b i
+hobbies	R 'O b i s
+camping	k 'a~ m p i~ N
+ranking	R 'a~ N k i~ N
+round	R 'a~ w~ n dZ i
+
+# ---- cinema, música e TV ----
+trailer	t r 'e j l e R
+spoiler	i s p 'O j l e R
+rap	R 'E p i
+funk	f 'a~ N k i
+hip	R 'i p
+hop	R 'O p i
+playlist	p l 'e j l i s t
+dj	dZ i dZ 'e j
+making	m 'e j k i~ N
+of	'O f i
+remake	R i m 'e j k i
+podcast	p 'O d k E s tS i
+
+# ---- moda e beleza ----
+look	l 'u k i
+fashion	f 'E S o~
+jeans	dZ 'i~ s
+blazer	b l 'e j z e R
+make	m 'e j k i
+
+# ---- casa e dia a dia ----
+freezer	f r 'i z e R
+closet	k l 'o z e t
+hall	R 'O w
+spray	i s p r 'e j
+okay	o k 'e j
+baby	b 'e j b i
+timing	t 'a j m i~ N
+fake	f 'e j k i
+nerd	n 'E R dZ i
+hype	R 'a j p i
+crush	k r 'V S
+
+# ---- marcas ----
+microsoft	m a j k r o s 'O f tS i
+apple	'E p o w
+amazon	'a m a z o~
+nike	n 'a j k i
+mcdonalds	m E k i d 'o~ n a w dZ i s
+ifood	a j f 'u dZ i
+spotify	i s p 'O tS i f a j
+disney	dZ 'i z n e j
+xbox	'E k s b O k s
+playstation	p l e j s t 'e j S o~
+
+# ---- nomes próprios ----
+michael	m 'a j k o w
+william	w 'i l i a~
+jennifer	dZ 'E n i f e R
+steve	i s t 'i v i
+washington	w 'O S i~ n t o~
+wellington	w 'E l i~ n t o~
+jackson	dZ 'E k s o~
+kevin	k 'E v i~ N
+brian	b r 'a j a~
+shakespeare	S 'e j k s p i R
+new	n 'i w
+york	j 'O R k i
+hollywood	R 'O l i v u dZ i
