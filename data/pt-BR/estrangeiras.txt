@@ -10,7 +10,7 @@ upload	V p l 'o w dZ
 site	s 'a j tS i
 website	w E b s 'a j tS i
 mouse	m 'a w z i
-notebook	n o w tS b 'u k
+notebook	n o w tS b 'u k i
 laptop	l E p t 'O p
 desktop	d E s k t 'O p
 software	s 'O f t w E R
@@ -95,13 +95,13 @@ pizza	p 'i t s 6
 videogame	v i dZ i o g 'e j m i
 gamer	g 'e j m e R
 skate	s k 'e j tS i
-playground	p l e j g r 'a w n d
+playground	p l e j g r 'a w n dZ
 fitness	f 'i t n e s
 hobby	R 'O b i
 hobbies	R 'O b i s
 camping	k 'a~ m p i~ N
 ranking	R 'a~ N k i~ N
-round	R 'a w n d
+round	R 'a w n dZ
 
 # ---- cinema, música e TV ----
 trailer	t r 'e j l e R
@@ -110,7 +110,7 @@ rap	R 'E p i
 funk	f 'a~ N k i
 hip	R 'i p
 hop	R 'O p i
-playlist	p l e j l 'i s t
+playlist	p l e j l 'i s tS
 dj	dZ i dZ 'e j
 making	m 'e j k i~ N
 of	'O f i
@@ -131,6 +131,7 @@ hall	R 'O w
 spray	s p r 'e j
 okay	O k 'e j
 ok	O k 'e j
+gay	g 'e j
 baby	b 'e j b i
 timing	t 'a j m i~ N
 fake	f 'e j k i
