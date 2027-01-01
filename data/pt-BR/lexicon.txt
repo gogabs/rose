@@ -1,4 +1,4 @@
-﻿# Léxico de exceções: palavra  fonemas
+# Léxico de exceções: palavra  fonemas
 # Fonemas separados por espaço; ' antes da vogal tônica.
 # Palavra sem ' fica átona (artigos, preposições, pronomes oblíquos).
 
@@ -152,3 +152,5 @@ la	l 6
 los	l u s
 las	l 6 s
 vos	v u s
+# ex (ex-marido, meu ex): ês
+ex	'e s

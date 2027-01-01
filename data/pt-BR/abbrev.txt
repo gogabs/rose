@@ -1,31 +1,6 @@
-# Abreviações: forma (minúscula, com o ponto ou º/ª quando houver)  leitura
-# Sem ponto, só entram formas que nunca são palavras de verdade.
-sr.	senhor
-sra.	senhora
-srs.	senhores
-sras.	senhoras
-srta.	senhorita
-dr.	doutor
-dra.	doutora
-drs.	doutores
-prof.	professor
-profa.	professora
-profs.	professores
-etc.	etcétera
-ex.	exemplo
-pág.	página
-págs.	páginas
-p.	página
-av.	avenida
-tel.	telefone
-cel.	celular
-obs.	observação
-aprox.	aproximadamente
-vs.	versus
-máx.	máximo
-mín.	mínimo
-nº	número
-n°	número
+# Abreviações: forma (minúscula)  leitura
+# Por enquanto só "etc" (sem ponto): o resto é lido como está escrito.
+etc	etcétera
 # siglas que se leem como palavra, fora da regra
 usp	úspi
 ong	ôngui
@@ -99,6 +74,3 @@ lazaro	lázaro
 virginia	virgínia
 video	vídeo
 videos	vídeos
-cap.	capítulo
-vol.	volume
-séc.	século

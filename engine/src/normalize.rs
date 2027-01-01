@@ -415,37 +415,12 @@ fn umlaut_word(low: &[u32], out: &mut Vec<u8>) -> bool {
 
 /* ---- números ---- */
 
-/// Unidade logo depois de um número: 5 m, 2 l, 30 °C, 1 km/h
+/// Símbolo de unidade logo depois de um número: 30 °C. Unidades abreviadas
+/// com letras (km, mg, GB) não são expandidas: são lidas como estão escritas.
 const UNITS: &[(&str, &str, &str)] = &[
-    ("km/h", "quilômetro por hora", "quilômetros por hora"),
     ("°C", "grau célsios", "graus célsios"),
     ("°F", "grau fárenrráit", "graus fárenrráit"),
     ("°", "grau", "graus"),
-    ("km", "quilômetro", "quilômetros"),
-    ("cm", "centímetro", "centímetros"),
-    ("mm", "milímetro", "milímetros"),
-    ("m²", "metro quadrado", "metros quadrados"),
-    ("m³", "metro cúbico", "metros cúbicos"),
-    ("m", "metro", "metros"),
-    ("kg", "quilo", "quilos"),
-    ("mg", "miligrama", "miligramas"),
-    ("g", "grama", "gramas"),
-    ("ml", "mililitro", "mililitros"),
-    ("mL", "mililitro", "mililitros"),
-    ("l", "litro", "litros"),
-    ("L", "litro", "litros"),
-    ("ms", "milissegundo", "milissegundos"),
-    ("min", "minuto", "minutos"),
-    ("s", "segundo", "segundos"),
-    ("TB", "terabáite", "terabáites"),
-    ("GB", "gigabáite", "gigabáites"),
-    ("MB", "megabáite", "megabáites"),
-    ("KB", "quilobáite", "quilobáites"),
-    ("kB", "quilobáite", "quilobáites"),
-    ("GHz", "gigarrértis", "gigarrértis"),
-    ("MHz", "megarrértis", "megarrértis"),
-    ("kHz", "quilorrértis", "quilorrértis"),
-    ("Hz", "rértis", "rértis"),
 ];
 
 pub(crate) fn unit_at(
@@ -915,23 +890,6 @@ fn parse_word(d: &RoseData, c: &[u32], i: usize, pending_cur: &mut i32, o: &mut 
         }
         if k < n && uc_isdigit(c[k]) {
             *pending_cur = if w == b"r" { CUR_BRL } else { CUR_USD };
-            return j + 1;
-        }
-    }
-
-    /* D. Pedro, D. Maria: "dom"/"dona" só antes de nome de nobre conhecido
-       (em "Maria D. Silva" o D. é inicial) */
-    if len == 1 && c[i] == b'D' as u32 && j + 2 < n && c[j] == b'.' as u32 && c[j + 1] == b' ' as u32 && uc_isupper(c[j + 2]) {
-        let mut nx: Vec<u8> = Vec::new();
-        let mut k = j + 2;
-        while k < n && uc_isalpha(c[k]) {
-            sb_putcp(&mut nx, uc_lower(c[k]));
-            k += 1;
-        }
-        let royal = in_list(Some(&nx), ROM_NAMES);
-        let fem = in_list(Some(&nx), ROM_NAMES_F);
-        if royal {
-            push_item(o, IT_WORD, if fem { b"dona" } else { b"dom" }, 0);
             return j + 1;
         }
     }
