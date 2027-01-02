@@ -46,7 +46,6 @@ vinicius	vinícius
 emilia	emília
 cecilia	cecília
 natalia	natália
-valeria	valéria
 eugenio	eugênio
 tania	tânia
 vania	vânia
@@ -66,7 +65,6 @@ victoria	vitória
 andre	andré
 jose	josé
 ines	inês
-tomas	tomás
 nicolas	nícolas
 inacio	inácio
 ignacio	inácio
